@@ -118,7 +118,10 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
   background:rgba(14,14,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .logo img{height:30px;width:auto}
 .nav ul{margin-left:auto;display:flex;gap:30px;list-style:none;font-size:.9rem;color:#c9c9ce}
+.nav ul a{position:relative;padding:6px 0;transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.4,0,.2,1)}
 .nav ul a:hover{color:#fff}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav .btn{min-height:42px;padding:0 20px;font-size:.88rem}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;place-items:center}
 .burger svg{width:24px;height:24px;stroke:#fff;stroke-width:1.6;fill:none}
@@ -411,12 +414,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
 .f-grid .ft{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:18px;font-weight:600}
 .f-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px;color:#c9c9ce;font-size:.92rem}
-.f-grid ul a:hover{color:#fff}
+.f-grid ul a{transition:color .2s}
+.f-grid ul a:hover{color:var(--gold)}
 .f-grid > div:first-child p{color:var(--mut);max-width:320px;margin-top:18px;font-size:.93rem}
 .f-bottom{display:flex;justify-content:space-between;margin-top:40px;color:var(--dim);font-size:.82rem;flex-wrap:wrap;gap:12px}
 
 /* whatsapp flutuante */
-.wa{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:0;background:rgba(18,18,20,.92);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.5);font-size:.82rem;font-weight:500;transition:opacity .3s}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:0;background:rgba(18,18,20,.92);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.5);font-size:.82rem;font-weight:500;transition:opacity .3s}
 .wa.off{opacity:0;pointer-events:none}
 .wa b{width:36px;height:36px;border-radius:0;background:var(--gold);display:grid;place-items:center}
 .wa svg{width:18px;height:18px;fill:#0a0a0a}
@@ -696,9 +700,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         <thead>
           <tr>
             <th scope="col"><span class="upw-cp-sr">Item</span><span class="upw-cp-corner" aria-hidden="true">Valores por mês<br>de veiculação</span></th>
-            <th scope="col" class="upw-cp-plan"><span class="upw-cp-pn">Mensal</span><span class="upw-cp-pp">R$ 590<small>/mês</small></span><a class="upw-cp-cta" data-plano="Mensal" data-meses="1" data-valor="590" href="https://wa.me/5519997179097" target="_blank" rel="noopener noreferrer">Reservar</a></th>
-            <th scope="col" class="upw-cp-plan"><span class="upw-cp-pn">Trimestral</span><span class="upw-cp-pp">R$ 490<small>/mês</small></span><a class="upw-cp-cta" data-plano="Trimestral" data-meses="3" data-valor="490" href="https://wa.me/5519997179097" target="_blank" rel="noopener noreferrer">Reservar</a></th>
-            <th scope="col" class="upw-cp-plan upw-cp-hot"><span class="upw-cp-badge">Melhor valor mensal</span><span class="upw-cp-pn">Semestral</span><span class="upw-cp-pp">R$ 390<small>/mês</small></span><a class="upw-cp-cta" data-plano="Semestral" data-meses="6" data-valor="390" href="https://wa.me/5519997179097" target="_blank" rel="noopener noreferrer">Reservar</a></th>
+            <th scope="col" class="upw-cp-plan"><span class="upw-cp-pn">Mensal</span><span class="upw-cp-pp">R$ 590<small>/mês</small></span><a class="upw-cp-cta" data-plano="Mensal" data-meses="1" data-valor="590" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Mensal%20%28R%24%20590/m%C3%AAs%2C%201%20m%C3%AAs%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Reservar</a></th>
+            <th scope="col" class="upw-cp-plan"><span class="upw-cp-pn">Trimestral</span><span class="upw-cp-pp">R$ 490<small>/mês</small></span><a class="upw-cp-cta" data-plano="Trimestral" data-meses="3" data-valor="490" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Trimestral%20%28R%24%20490/m%C3%AAs%2C%203%20meses%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Reservar</a></th>
+            <th scope="col" class="upw-cp-plan upw-cp-hot"><span class="upw-cp-badge">Melhor valor mensal</span><span class="upw-cp-pn">Semestral</span><span class="upw-cp-pp">R$ 390<small>/mês</small></span><a class="upw-cp-cta" data-plano="Semestral" data-meses="6" data-valor="390" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Semestral%20%28R%24%20390/m%C3%AAs%2C%206%20meses%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Reservar</a></th>
           </tr>
         </thead>
         <tbody>
@@ -839,7 +843,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
       <div><p class="ft">Navegação</p><ul><li><a href="#painel">O painel</a></li><li><a href="#simular">Simular</a></li><li><a href="#planos">Planos</a></li><li><a href="#ponto">O ponto</a></li></ul></div>
       <div><p class="ft">Contato</p><ul><li><a href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando!%20Quero%20saber%20sobre%20anunciar%20no%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li>Fernando</li><li>(19) 99717-9097</li></ul></div>
     </div>
-    <div class="f-bottom"><span>PRIME OUTDOORS © <span id="ano">2026</span></span><span>Mídia em LED. Presença em grande escala.</span></div>
+    <div class="f-bottom"><span>PRIME OUTDOORS © <span id="ano">2026</span></span><span>Painel de LED · 6 × 2 m · 12 m²</span></div>
   </div>
 </footer>
 
