@@ -198,18 +198,22 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .summary .note{margin-top:14px}
 
 /* o ponto */
-#ponto{padding:24px 0}
-.ponto-grid{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:clamp(32px,5vw,88px);align-items:center;padding-right:clamp(20px,4vw,64px)}
-.ponto-img{position:relative}
-.ponto-img img{width:100%;height:auto}
-.ponto-img::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,transparent 45%,rgba(5,5,5,.6) 75%,#050505 100%),linear-gradient(180deg,#050505 0%,transparent 16%,transparent 74%,#050505 100%)}
-.ponto-glow{position:absolute;left:16%;top:34%;width:76%;height:30%;pointer-events:none;background:radial-gradient(closest-side,rgba(233,185,83,.26),transparent);mix-blend-mode:screen}
+#ponto{padding:72px 0}
+.ponto-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,4vw,64px);align-items:center}
+.ponto-frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:#07080c;box-shadow:var(--depth-sh)}
+.ponto-canvas{position:absolute;left:0;width:100%;top:-40.5%;aspect-ratio:1000/1333;transform-origin:50% 48%;will-change:transform}
+.ponto-canvas img{width:100%;height:100%;display:block}
+.ponto-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(ellipse 85% 75% at 50% 45%,transparent 55%,rgba(5,5,5,.75) 100%),linear-gradient(180deg,transparent 70%,rgba(5,5,5,.85) 100%)}
+.ponto-glow{position:absolute;left:14%;top:33%;width:80%;height:32%;pointer-events:none;background:radial-gradient(closest-side,rgba(233,185,83,.3),transparent);mix-blend-mode:screen;animation:respira 4.5s ease-in-out infinite}
+@keyframes respira{0%,100%{opacity:.55}50%{opacity:1}}
 .ponto-led{position:absolute;left:26.2%;top:42.8%;width:55.3%;height:10.6%;background:#060504;display:flex;align-items:center;justify-content:center;container-type:size;opacity:0;transition:opacity .6s;overflow:hidden;box-shadow:0 0 0 1px rgba(233,185,83,.55)}
 .ponto-led.on{opacity:1}
 .ponto-led::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.45) 0 1px,transparent 1px 3px)}
 .ponto-led b{font-family:var(--cond);font-weight:500;text-transform:uppercase;font-size:58cqh;letter-spacing:.05em;white-space:nowrap;color:var(--c,var(--gold));text-shadow:0 0 16px rgba(233,185,83,.5)}
-.ponto-cap{position:absolute;left:clamp(20px,4vw,64px);bottom:18px;z-index:2;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#a1a1a8}
+.ponto-cap{position:absolute;left:22px;right:22px;bottom:16px;z-index:4;display:flex;justify-content:space-between;gap:12px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#c9c9ce}
+.ponto-cap em{font-style:normal;color:var(--gold)}
+.fx-reduzido .ponto-glow{animation:none}
 .ponto-grid h2{margin-bottom:18px}
 .svc{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .svc:last-of-type{border-bottom:1px solid var(--line)}
@@ -270,13 +274,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 /* letreiro de LED no menu (assinatura: sua marca em todo lugar) */
 .ledmini{position:relative;width:190px;height:34px;background:#000;overflow:hidden;box-shadow:inset 0 0 0 1px #1f1f22;margin-left:auto}
 .ledmini::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px);pointer-events:none}
-.ledmini span{position:absolute;top:50%;left:0;white-space:nowrap;transform:translateY(-50%);font-family:var(--cond);font-weight:500;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 8px rgba(233,185,83,.6);animation:letreiro 9s linear infinite;padding-left:100%}
-@keyframes letreiro{to{transform:translate(-100%,-50%)}}
-.fx-reduzido .ledmini span{animation:none;padding-left:10px}
+.ledmini span{position:absolute;top:50%;left:0;white-space:nowrap;transform:translateY(-50%);font-family:var(--cond);font-weight:500;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 8px rgba(233,185,83,.6);animation:letreiro 14s linear infinite}
+@keyframes letreiro{from{transform:translate(0,-50%)}to{transform:translate(-50%,-50%)}}
+.fx-reduzido .ledmini span{animation:none;left:10px}
 .brandword{color:var(--gold)}
 
 /* pico: o rodízio */
-#rodizio .fx-palco{align-items:center}
+#rodizio .fx-palco{align-items:center;pointer-events:none}
+#rodizio .rod{pointer-events:auto}
 .rod{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;width:100%}
 .rod h2{margin-bottom:28px}
 .rod-lines{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
@@ -325,8 +330,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .hero{min-height:auto;padding:130px 0 40px}
   .facts div{padding-right:0;margin-right:28px}
   .measure,.sim-grid,.plans,.ponto-grid,.cta-grid{grid-template-columns:1fr}
-  .ponto-grid{padding:0 0 0 0;gap:28px}
-  .ponto-grid>div:last-child{padding:0 20px}
+  .ponto-grid{gap:28px}
+  #ponto{padding:48px 0}
   .nav{min-height:58px}
   .drawing{padding:34px 40px 28px 22px}
   .steps{grid-template-columns:1fr}
@@ -354,7 +359,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     <li><a href="#ponto">O ponto</a></li>
     <li><a href="#faq">Dúvidas</a></li>
   </ul>
-  <span class="ledmini" aria-hidden="true"><span id="ledTxt">Sua marca aqui · PRIME OUTDOORS</span></span>
+  <span class="ledmini" aria-hidden="true"><span id="ledTxt">Sua marca aqui · PRIME OUTDOORS · Sua marca aqui · PRIME OUTDOORS · </span></span>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
 </header>
@@ -536,12 +541,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 
 <!-- O PONTO -->
 <section id="ponto">
-  <div class="ponto-grid">
-    <div class="ponto-img" data-fx="esquerda">
-      <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina à noite com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI" width="1000" height="1333" loading="lazy">
-      <span class="ponto-glow" aria-hidden="true"></span>
-      <span class="ponto-led" id="pontoLed" aria-hidden="true"><b></b></span>
-      <span class="ponto-cap">Visualização ilustrativa do ponto</span>
+  <div class="wrap ponto-grid">
+    <div class="ponto-frame" data-fx="surgir">
+      <div class="ponto-canvas" id="pontoCanvas">
+        <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina à noite com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI" width="1000" height="1333" loading="lazy">
+        <span class="ponto-glow" aria-hidden="true"></span>
+        <span class="ponto-led" id="pontoLed" aria-hidden="true"><b></b></span>
+      </div>
+      <span class="ponto-cap"><span>O ponto</span><em>Painel 6 × 2 m</em></span>
     </div>
     <div>
       <span class="label">Do digital para a rua</span>
@@ -674,7 +681,7 @@ backBtn.onclick=()=>{simBig.classList.remove('on');vid.play();backBtn.hidden=tru
 const ledTxt=$('#ledTxt');
 function assinatura(){
   const n=st.name;
-  ledTxt.textContent=n?n+' · no telão da PRIME OUTDOORS':'Sua marca aqui · PRIME OUTDOORS';
+  const lt=(n?n+' · no telão da PRIME OUTDOORS':'Sua marca aqui · PRIME OUTDOORS')+'\u2003·\u2003';ledTxt.textContent=lt+lt;
   const pl=$('#pontoLed');pl.classList.toggle('on',!!n);pl.querySelector('b').textContent=n;pl.style.setProperty('--c',st.c==='#0a0a0a'?'#f4f4f5':st.c);
   $$('[data-brand]').forEach((el,i)=>{el.textContent=n||(el.closest('h2')&&el.closest('#contato')?'sua marca':'Sua marca')});
 }
@@ -699,6 +706,25 @@ function rodizio(){
   rodN.textContent=Math.round(Math.min(Math.max(prog/.92,0),1)*108);
   [.04,.3,.55,.85].forEach((lim,i)=>lines[i].classList.toggle('on',prog>=lim));
 }
+
+/* pico encosta nos blocos vizinhos: tira o vazio do palco acima e abaixo do conteúdo */
+function ajustaPico(){
+  if(reduz){rod.style.margin='';return}
+  const pal=rod.querySelector('.fx-palco'),inner=rod.querySelector('.rod');
+  const m=Math.max(0,(pal.clientHeight-inner.offsetHeight)/2-40);
+  rod.style.marginTop=-m+'px';rod.style.marginBottom=-m+'px';
+}
+ajustaPico();addEventListener('resize',ajustaPico);addEventListener('load',ajustaPico);
+
+/* foto do ponto: aproxima devagar conforme a rolagem */
+const canvas=$('#pontoCanvas'),frame=canvas.parentElement;
+function zoomPonto(){
+  if(reduz)return;
+  const r=frame.getBoundingClientRect(),k=Math.min(Math.max((innerHeight-r.top)/(innerHeight+r.height),0),1);
+  canvas.style.transform='translateY('+((.5-k)*24).toFixed(1)+'px) scale('+(1.14-.14*k).toFixed(3)+')';
+}
+if(!reduz){addEventListener('scroll',()=>requestAnimationFrame(zoomPonto),{passive:true});zoomPonto()}
+
 if(reduz){rodizio()}else{addEventListener('scroll',()=>requestAnimationFrame(rodizio),{passive:true});addEventListener('resize',rodizio);rodizio()}
 
 /* planos */
