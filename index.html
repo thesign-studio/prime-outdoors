@@ -75,7 +75,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .btn{transition:background .2s,color .2s,box-shadow .2s,transform .12s}
 .btn:active{transform:scale(.98)}
 .btn:active::after{transform:translateX(7px)}
-.opt:active,.period:active{transform:scale(.99)}
+.opt:active{transform:scale(.99)}
 .btn.noarrow::after{content:none}
 .btn-w{background:var(--gold);color:#0a0a0a}
 .btn-w:hover{background:#f4f4f5}
@@ -172,35 +172,95 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .pain{padding-bottom:24px}
 .pain h2{max-width:1100px}
 
-/* planos */
+/* planos: tabela comparativa (adaptada ao preto e ouro, cantos retos) */
 .plans-sec{padding-top:24px}
 .plans-sec.plans-after{padding-top:84px}
-.plans-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px;flex-wrap:wrap}
-.plans{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
-.periods{display:flex;flex-direction:column;gap:12px}
-.period{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 20px;padding:26px 30px;cursor:pointer;border:0;text-align:left;color:var(--tx);font-family:inherit;background:var(--depth-bg);box-shadow:var(--depth-sh);transition:transform .2s,box-shadow .2s}
-.period:hover{transform:translateX(4px)}
-.period::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .2s}
-.period[aria-pressed="true"]{background:linear-gradient(160deg,#2a2416 0%,#17150f 60%,#0e0d0a 100%)}
-.period[aria-pressed="true"]::before{background:var(--gold)}
-.period h3{font-size:1.9rem;font-weight:300;text-transform:uppercase}
-.period p{color:var(--mut);font-size:.92rem;grid-column:1}
-.period .pp{grid-row:1/3;grid-column:2;text-align:right;font-family:var(--cond);font-weight:300;font-size:2.4rem;line-height:1}
-.period .pp small{display:block;font-family:"Barlow",sans-serif;font-size:.78rem;color:var(--mut);margin-top:6px}
-.tag{display:inline-block;margin-left:10px;vertical-align:middle;font-family:"Barlow",sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;background:var(--gold);color:#111}
-.summary{padding:36px 38px;display:flex;flex-direction:column}
-.summary .big{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}
-.summary .big i{font-style:normal;color:var(--mut)}
-.summary .big b{font-family:var(--cond);font-weight:200;font-size:clamp(4.2rem,8vw,6.4rem);line-height:.9;color:var(--gold)}
-.rows{margin:24px 0;border-top:1px solid var(--line)}
-.rows div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
-.rows dt{color:var(--mut)}
-.rows dd{font-weight:500;text-align:right;white-space:nowrap}
-.rows .save dd{color:var(--gold)}
-.check{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:500;margin-bottom:24px}
+.upw-pr-cmp{position:relative;container-type:inline-size}
+.upw-cp-head{display:grid;gap:18px 56px;align-items:end;margin:0 0 32px}
+.upw-cp-head .lead{max-width:34em}
+.upw-cp-diff{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:18px 0 0;padding:0 16px 0 8px;border:0;border-radius:0;background:var(--depth-bg);box-shadow:var(--depth-sh);color:var(--tx);font:500 .95rem/1 "Barlow",sans-serif;cursor:pointer;transition:box-shadow .2s}
+.upw-cp-diff:hover{box-shadow:var(--depth-sh),inset 0 -2px 0 var(--gold)}
+.upw-cp-sw{position:relative;flex:none;width:40px;height:24px;background:#2a2a2e;transition:background-color .35s}
+.upw-cp-sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:#f4f4f5;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.upw-cp-diff[aria-pressed="true"] .upw-cp-sw{background:#3a3220}
+.upw-cp-diff[aria-pressed="true"] .upw-cp-sw::after{transform:translateX(16px);background:var(--gold)}
+.upw-pr-cmp:not(.upw-cp-js) .upw-cp-diff{display:none}
+
+.upw-cp-box{position:relative;overflow-x:auto;background:var(--depth-bg);box-shadow:var(--depth-sh)}
+.upw-cp-js .upw-cp-box{overflow:visible}
+.upw-cp-frame{position:absolute;top:0;bottom:0;left:0;z-index:0;display:none;width:10px;pointer-events:none;background:linear-gradient(180deg,#2a2416 0%,#1a160e 55%,#120f09 100%);box-shadow:0 30px 60px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(233,185,83,.25);will-change:transform,width}
+.upw-cp-frame::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold)}
+.upw-cp-js .upw-cp-frame{display:block}
+.upw-cp-t{position:relative;z-index:1;width:100%;min-width:640px;margin:0;border:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.upw-cp-js .upw-cp-t{min-width:0}
+.upw-cp-t th,.upw-cp-t td{padding:14px 18px;border:0;border-bottom:1px solid var(--line);color:var(--mut);font:400 .95rem/1.35 "Barlow",sans-serif;text-align:center;vertical-align:middle;transition:color .4s,padding .5s cubic-bezier(.65,0,.35,1),border-color .4s,background-color .3s}
+.upw-cp-t tbody th{width:34%;color:var(--tx);font-weight:500;text-align:left}
+.upw-cp-t thead th{position:relative;padding:44px 16px 24px;border-bottom-color:rgba(255,255,255,.14);vertical-align:top}
+.upw-cp-t thead th:first-child{width:31%;text-align:left;vertical-align:bottom}
+.upw-cp-t tr:last-child>*{border-bottom:0}
+.upw-cp-t .upw-cp-cat th{padding:24px 18px 8px;color:var(--gold);font:500 .7rem/1.2 "Barlow",sans-serif;letter-spacing:.18em;text-align:left;text-transform:uppercase}
+.upw-cp-c{display:block;overflow:hidden;max-height:80px;transition:max-height .5s cubic-bezier(.65,0,.35,1),opacity .35s}
+.upw-cp-pn,.upw-cp-pick{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;margin:0;padding:0 8px;border:0;background:none;color:var(--tx);font:400 1.6rem/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;cursor:pointer}
+.upw-cp-pick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.upw-cp-pick::before{content:"";width:9px;height:9px;border:1.5px solid currentColor;opacity:.45;transition:background-color .3s,opacity .3s}
+.upw-cp-pick[aria-pressed="true"]::before{background:var(--gold);border-color:var(--gold);opacity:1}
+.upw-cp-pp{display:block;margin:8px 0 0;color:var(--tx);font:200 2.6rem/1 var(--cond);font-variant-numeric:tabular-nums}
+.upw-cp-pp small{margin-left:4px;font:400 .8rem/1 "Barlow",sans-serif;color:var(--mut)}
+.upw-cp-corner{display:block;color:var(--mut);font:400 .82rem/1.4 "Barlow",sans-serif}
+.upw-cp-badge{position:absolute;left:50%;top:14px;z-index:1;transform:translateX(-50%);white-space:nowrap;padding:5px 8px;background:var(--gold);color:#111;font:600 .62rem/1 "Barlow",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.upw-cp-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:16px 0 0;padding:0 18px;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:var(--tx);font:500 .95rem/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;transition:background-color .3s,color .3s,box-shadow .3s,transform .12s}
+.upw-cp-cta::after{content:"\2192";font-family:"Barlow",sans-serif;letter-spacing:0;transition:transform .2s}
+.upw-cp-cta:hover::after{transform:translateX(4px)}
+.upw-cp-cta:active{transform:scale(.98)}
+.upw-cp-cta:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* coluna em foco: fica sobre o bloco dourado escuro */
+.upw-cp-t .upw-cp-on{color:var(--tx);border-bottom-color:rgba(233,185,83,.14)}
+.upw-cp-on .upw-cp-pp{color:var(--gold)}
+.upw-cp-on .upw-cp-cta{background:var(--gold);box-shadow:none;color:#0a0a0a}
+.upw-cp-ck{display:inline-block;width:22px;height:22px;vertical-align:middle;fill:none;stroke:#c9c9ce;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.upw-cp-ck circle{fill:rgba(255,255,255,.06);stroke:none;transition:fill .4s}
+.upw-cp-on .upw-cp-ck{stroke:var(--gold)}
+.upw-cp-on .upw-cp-ck circle{fill:rgba(233,185,83,.14)}
+.upw-cp-no{display:inline-block;width:14px;height:2px;vertical-align:middle;background:currentColor;opacity:.35}
+.upw-cp-val{font-weight:500}
+.upw-cp-t tbody tr:not(.upw-cp-cat):hover>*{background-color:rgba(255,255,255,.025)}
+.upw-cp-info{-webkit-appearance:none;appearance:none;display:inline-block;min-height:32px;margin:-6px 0;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:underline dotted rgba(255,255,255,.3);text-underline-offset:4px;cursor:help}
+.upw-cp-info:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.upw-cp-tip{position:absolute;left:0;top:0;z-index:5;display:block;max-width:290px;padding:12px 14px;pointer-events:none;opacity:0;background:#f4f4f5;color:#111;font:400 .85rem/1.45 "Barlow",sans-serif;box-shadow:0 20px 40px -16px rgba(0,0,0,.8);transform:translate(var(--upw-tx,0px),calc(var(--upw-ty,0px) + 6px));transition:opacity .25s,transform .35s cubic-bezier(.4,0,.2,1)}
+.upw-cp-tip.upw-cp-tipon{opacity:1;transform:translate(var(--upw-tx,0px),var(--upw-ty,0px))}
+.upw-cp-tip::before{content:"";position:absolute;left:18px;top:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.upw-cp-tip b{display:block;margin-bottom:3px;color:#8a6a24;font:600 .66rem/1.2 "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.upw-cp-only .upw-cp-same>*{padding-top:0;padding-bottom:0;border-bottom-color:transparent}
+.upw-cp-only .upw-cp-same .upw-cp-c{max-height:0;opacity:0}
+.upw-cp-foot{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:18px}
+.upw-cp-foot .check{margin:0}
+.upw-cp-foot .note{max-width:52em}
+.check{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:500}
 .check input{width:20px;height:20px;accent-color:var(--gold)}
-.summary .btn{width:100%}
-.summary .note{margin-top:14px}
+.upw-cp-seg{display:none}
+.upw-cp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.upw-cp-hide{display:none}
+@container (min-width:900px){.upw-cp-head{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@container (max-width:639.98px){
+  .upw-cp-js .upw-cp-seg{position:relative;display:grid;grid-template-columns:repeat(var(--upw-n,3),minmax(0,1fr));gap:4px;margin:0 0 10px;padding:4px;background:#111113}
+  .upw-cp-seg button{-webkit-appearance:none;appearance:none;position:relative;z-index:1;min-height:44px;padding:0 6px;border:0;background:none;color:var(--mut);font:500 1rem/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:color .35s}
+  .upw-cp-seg button[aria-pressed="true"]{color:#0a0a0a}
+  .upw-cp-segk{position:absolute;top:4px;bottom:4px;left:4px;background:var(--gold);transition:transform .45s cubic-bezier(.4,0,.2,1)}
+  .upw-cp-t th,.upw-cp-t td{padding-left:12px;padding-right:12px}
+  .upw-cp-t thead th:first-child{width:50%}
+  .upw-cp-pp{font-size:2.2rem}
+}
+/* entrada: só com o script */
+.upw-cp-js .upw-cp-r{opacity:0;transform:translateY(20px)}
+.upw-cp-go .upw-cp-r{opacity:1;transform:none;transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--upw-d,0) * 80ms)}
+.upw-cp-js .upw-cp-t tbody tr>*>.upw-cp-c{opacity:0;transform:translateY(8px)}
+.upw-cp-go .upw-cp-t tbody tr>*>.upw-cp-c{opacity:1;transform:none;transition:opacity .45s,transform .45s cubic-bezier(.4,0,.2,1),max-height .5s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--upw-i,0) * 35ms + 350ms)}
+.upw-pr-cmp.upw-cp-done .upw-cp-t tbody tr>*>.upw-cp-c{transition-delay:0s}
+.upw-cp-scan{position:absolute;left:0;right:0;top:0;z-index:2;display:block;height:70px;pointer-events:none;opacity:0;background:linear-gradient(transparent,rgba(233,185,83,.16),transparent)}
+@media (prefers-reduced-motion:reduce){
+  .upw-cp-js .upw-cp-r,.upw-cp-js .upw-cp-t tbody tr>*>.upw-cp-c{transform:none!important}
+  .upw-cp-c,.upw-cp-segk,.upw-cp-sw::after,.upw-cp-tip{transition:none!important}
+}
 
 /* o ponto */
 #ponto{padding:72px 0}
@@ -333,15 +393,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .nav.open .btn{order:3;display:inline-flex;margin:0 0 10px}
   .hero{min-height:auto;padding:130px 0 40px}
   .facts div{padding-right:0;margin-right:28px}
-  .measure,.sim-grid,.plans,.ponto-grid,.cta-grid{grid-template-columns:1fr}
+  .measure,.sim-grid,.ponto-grid,.cta-grid{grid-template-columns:1fr}
   .ponto-grid{gap:28px}
   #ponto{padding:48px 0}
   .nav{min-height:58px}
   .drawing{padding:34px 40px 28px 22px}
   .steps{grid-template-columns:1fr}
   .freq{grid-template-columns:1fr 1fr}
-  .stage,.ctrl,.summary,.cta-box,.form{padding:24px}
-  .period{padding:22px}
+  .stage,.ctrl,.cta-box,.form{padding:24px}
   .form{grid-template-columns:1fr}
   .svc{grid-template-columns:1fr;gap:4px}
   .f-grid{grid-template-columns:1fr 1fr}
@@ -513,34 +572,52 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   </div>
 </section>
 
-<!-- PLANOS -->
-<section id="planos" class="plans-sec plans-after">
+<!-- PLANOS: tabela comparativa (base: componente "Preços Comparativo Interativo", Upward Creative Academy, adaptado à PRIME) -->
+<section id="planos" class="plans-sec plans-after upw-pr-cmp" data-piloto="1">
   <div class="wrap">
-    <div class="plans-head">
-      <h2>Seu espaço. <span class="gold">Seu plano.</span></h2>
-      <span class="note">Valores por mês de veiculação.</span>
+    <div class="upw-cp-head">
+      <div>
+        <span class="label upw-cp-r">Planos de veiculação</span>
+        <h2 class="upw-cp-r" style="--upw-d:1">Seu espaço. <span class="gold">Seu plano.</span></h2>
+      </div>
+      <div class="upw-cp-r" style="--upw-d:2">
+        <p class="lead">Passe o mouse para comparar, toque num item para ver o que ele inclui e escolha por quanto tempo sua marca fica no telão.</p>
+        <button class="upw-cp-diff" type="button" aria-pressed="false"><span class="upw-cp-sw" aria-hidden="true"></span>Mostrar só as diferenças</button>
+      </div>
     </div>
-    <div class="plans">
-      <div class="periods" role="group" aria-label="Escolha o período">
-        <button class="period" type="button" data-p="mensal" aria-pressed="false"><h3>Mensal</h3><p>Flexibilidade para começar. 1 mês.</p><span class="pp">R$ 590<small>por mês</small></span></button>
-        <button class="period" type="button" data-p="trimestral" aria-pressed="false"><h3>Trimestral</h3><p>Mais tempo para ser lembrado. 3 meses.</p><span class="pp">R$ 490<small>por mês</small></span></button>
-        <button class="period" type="button" data-p="semestral" aria-pressed="true"><h3>Semestral <span class="tag">Melhor valor mensal</span></h3><p>Continuidade para sua marca. 6 meses.</p><span class="pp">R$ 390<small>por mês</small></span></button>
-      </div>
-      <div class="summary depth" aria-live="polite" data-rv>
-        <span class="label" id="sName">Plano semestral</span>
-        <div class="big"><i>R$</i><b id="sPrice">390</b><i>/mês</i></div>
-        <dl class="rows">
-          <div><dt>Período</dt><dd id="sMonths">6 meses</dd></div>
-          <div><dt>Total da veiculação</dt><dd id="sTotal">R$ 2.340</dd></div>
-          <div class="save" id="sSaveRow"><dt>Economia em relação ao mensal</dt><dd id="sSave">R$ 1.200</dd></div>
-          <div><dt>Exibições previstas no período</dt><dd id="sShows">cerca de 19.440</dd></div>
-        </dl>
-        <label class="check"><input type="checkbox" id="addArt"> Incluir criação da arte por R$ 80</label>
-        <a class="btn btn-w" id="sBtn" href="https://wa.me/5519997179097" target="_blank" rel="noopener noreferrer">Reservar o plano semestral pelo WhatsApp</a>
-        <p class="note">Anúncio de 10 segundos. Exibições previstas com o painel ligado 12 horas por dia; a programação efetiva pode alterar a frequência.</p>
-      </div>
+
+    <div class="upw-cp-box upw-cp-r" style="--upw-d:3">
+      <table class="upw-cp-t">
+        <caption class="upw-cp-sr">Comparação dos planos Mensal, Trimestral e Semestral</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="upw-cp-sr">Item</span><span class="upw-cp-corner" aria-hidden="true">Valores por mês<br>de veiculação</span></th>
+            <th scope="col" class="upw-cp-plan"><span class="upw-cp-pn">Mensal</span><span class="upw-cp-pp">R$ 590<small>/mês</small></span><a class="upw-cp-cta" data-plano="Mensal" data-meses="1" data-valor="590" href="https://wa.me/5519997179097" target="_blank" rel="noopener noreferrer">Reservar</a></th>
+            <th scope="col" class="upw-cp-plan"><span class="upw-cp-pn">Trimestral</span><span class="upw-cp-pp">R$ 490<small>/mês</small></span><a class="upw-cp-cta" data-plano="Trimestral" data-meses="3" data-valor="490" href="https://wa.me/5519997179097" target="_blank" rel="noopener noreferrer">Reservar</a></th>
+            <th scope="col" class="upw-cp-plan upw-cp-hot"><span class="upw-cp-badge">Melhor valor mensal</span><span class="upw-cp-pn">Semestral</span><span class="upw-cp-pp">R$ 390<small>/mês</small></span><a class="upw-cp-cta" data-plano="Semestral" data-meses="6" data-valor="390" href="https://wa.me/5519997179097" target="_blank" rel="noopener noreferrer">Reservar</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="upw-cp-cat"><th colspan="4" scope="colgroup">Veiculação</th></tr>
+          <tr data-info="Cada anúncio tem 10 segundos e entra no rodízio do painel de 6 × 2 m."><th scope="row">Anúncio de 10 segundos</th><td>sim</td><td>sim</td><td>sim</td></tr>
+          <tr data-info="Por quanto tempo seu anúncio fica no rodízio do telão."><th scope="row">Período</th><td>1 mês</td><td>3 meses</td><td>6 meses</td></tr>
+          <tr data-info="Com o painel ligado 12 horas por dia, sua vez chega a cada 6 minutos e 40 segundos."><th scope="row">Exibições por dia</th><td>cerca de 108</td><td>cerca de 108</td><td>cerca de 108</td></tr>
+          <tr data-info="Previsão de 3.240 exibições a cada 30 dias. Estimativa para 40 anúncios de 10 s em sequência; a programação efetiva pode alterar."><th scope="row">Exibições no período</th><td>3.240</td><td>9.720</td><td>19.440</td></tr>
+          <tr data-info="Tempo total da sua marca no telão: cerca de 9 horas por mês de veiculação."><th scope="row">Presença na tela</th><td>9 h</td><td>27 h</td><td>54 h</td></tr>
+          <tr class="upw-cp-cat"><th colspan="4" scope="colgroup">Investimento</th></tr>
+          <tr data-info="Valor por mês multiplicado pelos meses do plano."><th scope="row">Total da veiculação</th><td>R$ 590</td><td>R$ 1.470</td><td>R$ 2.340</td></tr>
+          <tr data-info="Quanto você deixa de pagar em comparação com o mesmo período no plano mensal (R$ 590 por mês)."><th scope="row">Economia sobre o mensal</th><td>não</td><td>R$ 300</td><td>R$ 1.200</td></tr>
+          <tr class="upw-cp-cat"><th colspan="4" scope="colgroup">Arte</th></tr>
+          <tr data-info="Envie sua arte pronta ou contrate a criação com a PRIME, cobrada à parte."><th scope="row">Criação da arte</th><td>Opcional, R$ 80</td><td>Opcional, R$ 80</td><td>Opcional, R$ 80</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="upw-cp-foot upw-cp-r" style="--upw-d:4">
+      <label class="check"><input type="checkbox" id="addArt"> Incluir a criação da arte (R$ 80) no pedido</label>
+      <p class="note">Exibições e presença na tela são estimativas com o painel ligado 12 horas por dia; a programação efetiva pode alterar a frequência.</p>
     </div>
   </div>
+  <p class="upw-cp-sr" aria-live="polite"></p>
 </section>
 
 <!-- O PONTO -->
@@ -711,25 +788,164 @@ function rodizio(prog){
   [.06,.32,.58,.86].forEach((lim,i)=>lines[i].classList.toggle('on',prog>=lim));
 }
 
-/* planos */
-const P={mensal:{n:'mensal',m:1,v:590},trimestral:{n:'trimestral',m:3,v:490},semestral:{n:'semestral',m:6,v:390}};
-const brl=n=>'R$ '+n.toLocaleString('pt-BR');
-let plano='semestral';const art=$('#addArt');
-function plan(){
-  const p=P[plano],total=p.m*p.v,save=p.m*P.mensal.v-total;
-  $('#sName').textContent='Plano '+p.n;$('#sPrice').textContent=p.v;
-  $('#sMonths').textContent=p.m+(p.m>1?' meses':' mês');
-  $('#sTotal').textContent=brl(total)+(art.checked?' + R$ 80 da arte':'');
-  $('#sSaveRow').hidden=save<=0;$('#sSave').textContent=brl(save);
-  $('#sShows').textContent='cerca de '+(3240*p.m).toLocaleString('pt-BR');
-  const b=$('#sBtn');b.textContent='Reservar o plano '+p.n+' pelo WhatsApp';
-  let t='Olá, Fernando! Tenho interesse no plano '+p.n[0].toUpperCase()+p.n.slice(1)+' (R$ '+p.v+'/mês, '+$('#sMonths').textContent+') do painel de LED da PRIME OUTDOORS.';
-  if(st.name)t+=' Minha marca: '+st.name+'.';
-  t+=art.checked?' Quero incluir a criação da arte (R$ 80).':' Vou enviar a minha arte.';
-  b.href=wa(t);
+/* planos: tabela comparativa (base: "Preços Comparativo Interativo", Upward Creative Academy; adaptado) */
+(function(){
+  var CK='<svg class="upw-cp-ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.2 3.2L17.2 8.6" pathLength="1"/></svg>';
+  function mq(q){return !!(window.matchMedia&&matchMedia(q).matches)}
+  function cl(v,a,b){return v<a?a:v>b?b:v}
+  var root=document.querySelector('.upw-pr-cmp');if(!root)return;
+  function q(s){return root.querySelector(s)}
+  function qa(s,el){return Array.prototype.slice.call((el||root).querySelectorAll(s))}
+  var box=q('.upw-cp-box'),table=q('.upw-cp-t'),diff=q('.upw-cp-diff'),live=q('p.upw-cp-sr'),heads=qa('thead .upw-cp-plan');
+  var still=mq('(prefers-reduced-motion: reduce)'),n=heads.length;
+  root.classList.add('upw-cp-js');root.style.setProperty('--upw-n',n);
+
+  /* células: sim/não viram ícones; conteúdo embrulhado para poder recolher */
+  var rows=qa('tbody tr'),COL=[];for(var k=0;k<=n;k++)COL.push([]);
+  rows.forEach(function(tr,ri){
+    var cells=Array.prototype.slice.call(tr.children),vals=[];
+    cells.forEach(function(c,ci){
+      var t=c.textContent.trim(),low=t.toLowerCase();
+      if(ci&&!tr.classList.contains('upw-cp-cat')){
+        if(low==='sim')c.innerHTML=CK+'<span class="upw-cp-sr">Incluso</span>';
+        else if(low==='não'||low==='nao')c.innerHTML='<span class="upw-cp-no" aria-hidden="true"></span><span class="upw-cp-sr">Não se aplica</span>';
+        else{c.innerHTML='<span class="upw-cp-val"></span>';c.firstChild.textContent=t}
+        vals.push(low);
+      }
+      var w=document.createElement('div');w.className='upw-cp-c';
+      while(c.firstChild)w.appendChild(c.firstChild);
+      c.appendChild(w);c.style.setProperty('--upw-i',ri);
+      if(!tr.classList.contains('upw-cp-cat'))COL[ci].push(c);
+    });
+    if(vals.length&&vals.every(function(v){return v===vals[0]}))tr.classList.add('upw-cp-same');
+    var info=tr.getAttribute('data-info'),th=tr.querySelector('th');
+    if(info&&th){var b=document.createElement('button'),w2=th.firstChild;b.type='button';b.className='upw-cp-info';b.setAttribute('aria-expanded','false');while(w2.firstChild)b.appendChild(w2.firstChild);w2.appendChild(b);tr._b=b}
+  });
+  heads.forEach(function(h,i){
+    COL[i+1].unshift(h);
+    var nm=h.querySelector('.upw-cp-pn');
+    if(nm){var b=document.createElement('button');b.type='button';b.className='upw-cp-pick';b.setAttribute('aria-pressed','false');b.textContent=nm.textContent;nm.parentNode.replaceChild(b,nm);h._pick=b;b.addEventListener('click',function(){mine();choose(i,2)})}
+  });
+  /* título de grupo some junto quando todas as linhas dele são iguais */
+  var grp=null,allSame=true;
+  rows.concat([null]).forEach(function(tr){
+    if(!tr||tr.classList.contains('upw-cp-cat')){if(grp&&allSame)grp.classList.add('upw-cp-same');grp=tr;allSame=true;return}
+    if(!tr.classList.contains('upw-cp-same'))allSame=false;
+  });
+  var hot=Math.max(0,heads.findIndex(function(h){return h.classList.contains('upw-cp-hot')}));
+
+  /* bloco dourado escuro que desliza até a coluna em foco (mola amortecida, sem repique) */
+  var frame=document.createElement('span'),scan=document.createElement('span'),tip=document.createElement('div');
+  frame.className='upw-cp-frame';scan.className='upw-cp-scan';tip.className='upw-cp-tip';
+  [frame,scan,tip].forEach(function(e){e.setAttribute('aria-hidden','true')});
+  box.insertBefore(frame,box.firstChild);box.appendChild(scan);box.appendChild(tip);
+  var fx=0,fw=10,vx=0,vw=0,tx=0,tw=10,raf=0,last=0,sel=hot,foc=-1,visible=false,entered=false,narrow=false;
+  function target(i){var h=heads[i];if(!h)return;tx=h.offsetLeft;tw=h.offsetWidth}
+  function paint(){frame.style.transform='translate3d('+fx.toFixed(1)+'px,0,0)';frame.style.width=Math.max(10,fw).toFixed(1)+'px'}
+  function loop(now){
+    raf=0;var dt=Math.min(.034,Math.max(.001,(now-last)/1000));last=now;
+    vx+=((tx-fx)*210-vx*30)*dt;fx+=vx*dt;vw+=((tw-fw)*210-vw*30)*dt;fw+=vw*dt;paint();
+    if(Math.abs(tx-fx)+Math.abs(tw-fw)>.3||Math.abs(vx)+Math.abs(vw)>2)raf=requestAnimationFrame(loop);else{fx=tx;fw=tw;paint()}
+  }
+  function wake(){if(still||!visible){fx=tx;fw=tw;paint();return}if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
+  function focusCol(i,redraw){
+    if(i===foc)return;foc=i;
+    COL.forEach(function(list,ci){list.forEach(function(c){c.classList.toggle('upw-cp-on',ci===i+1)})});
+    if(narrow)applyNarrow();target(i);wake();
+    if(redraw!==false&&!still&&entered)COL[i+1].forEach(function(c,r){
+      var p=c.querySelector('.upw-cp-ck path');if(p&&p.animate)p.animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:420,delay:60+r*40,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'});
+    });
+  }
+  function choose(i,how){
+    sel=i;heads.forEach(function(h,k){if(h._pick)h._pick.setAttribute('aria-pressed',String(k===i))});
+    segBtns.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i))});
+    segK.style.transform='translateX('+(i*100)+'%) translateX('+(i*4)+'px)';
+    focusCol(i);
+    if(how===2&&live)live.textContent='Plano '+heads[i]._pick.textContent+' em destaque.';
+  }
+
+  /* celular: seletor e um plano por vez */
+  var seg=document.createElement('div'),segK=document.createElement('span'),segBtns=[];
+  seg.className='upw-cp-seg';seg.setAttribute('role','group');seg.setAttribute('aria-label','Plano mostrado');segK.className='upw-cp-segk';
+  segK.style.width='calc((100% - 8px - '+(n-1)*4+'px) / '+n+')';seg.appendChild(segK);
+  heads.forEach(function(h,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=h._pick.textContent;b.addEventListener('click',function(){mine();choose(i,2)});seg.appendChild(b);segBtns.push(b)});
+  box.parentNode.insertBefore(seg,box);
+  var cats=qa('tbody .upw-cp-cat > *');cats.forEach(function(c){c._span=c.colSpan});
+  function applyNarrow(){COL.forEach(function(list,ci){if(ci)list.forEach(function(c){c.classList.toggle('upw-cp-hide',narrow&&ci!==foc+1)})});cats.forEach(function(c){c.colSpan=narrow?2:c._span})}
+  function measure(){var nw=root.clientWidth<640;if(nw!==narrow){narrow=nw;applyNarrow()}target(foc<0?sel:foc);fx=tx;fw=tw;paint()}
+  var sx=null;
+  box.addEventListener('touchstart',function(e){if(narrow&&e.touches.length===1)sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+  box.addEventListener('touchend',function(e){if(!sx||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){mine();choose(cl(sel+(dx<0?1:-1),0,n-1),2)}},{passive:true});
+
+  /* mouse: foco segue a coluna; explicação do item */
+  var hold=0,tipRow=null;
+  table.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse'||narrow)return;hold=performance.now()+3500;
+    var cell=e.target.closest&&e.target.closest('td, th'),i=cell?cell.cellIndex:-1;
+    if(cell&&i>0&&!cell.hasAttribute('colspan'))focusCol(i-1);
+    var tr=e.target.closest&&e.target.closest('tr');
+    showTip(tr&&tr.getAttribute('data-info')&&e.target.closest('th')?tr:null);
+  },{passive:true});
+  table.addEventListener('pointerleave',function(){if(!narrow)focusCol(sel,false);showTip(null)},{passive:true});
+  function showTip(tr,keep){
+    if(tr===tipRow&&!keep)return;
+    if(tipRow&&tipRow._b)tipRow._b.setAttribute('aria-expanded','false');
+    tipRow=tr;if(!tr){tip.classList.remove('upw-cp-tipon');return}
+    var th=tr.querySelector('th'),b=tr._b||th,bb=box.getBoundingClientRect(),r=b.getBoundingClientRect();
+    tip.innerHTML='<b></b>';tip.firstChild.textContent=th.textContent.trim();tip.appendChild(document.createTextNode(tr.getAttribute('data-info')));
+    tip.style.setProperty('--upw-tx',(r.left-bb.left).toFixed(0)+'px');tip.style.setProperty('--upw-ty',(r.bottom-bb.top+10).toFixed(0)+'px');
+    tip.classList.add('upw-cp-tipon');if(tr._b)tr._b.setAttribute('aria-expanded','true');
+  }
+  rows.forEach(function(tr){if(!tr._b)return;
+    tr._b.addEventListener('click',function(){mine();showTip(tipRow===tr?null:tr)});
+    tr._b.addEventListener('focus',function(){var v=true;try{v=tr._b.matches(':focus-visible')}catch(x){}if(v)showTip(tr)});
+    tr._b.addEventListener('blur',function(){if(tipRow===tr)showTip(null)});
+  });
+  root.addEventListener('keydown',function(e){if(e.key==='Escape')showTip(null)});
+
+  /* só as diferenças */
+  function setDiff(v,how){root.classList.toggle('upw-cp-only',v);diff.setAttribute('aria-pressed',String(v));if(how===2&&live)live.textContent=v?'Mostrando só o que muda entre os planos.':'Mostrando todos os itens.';showTip(null)}
+  diff.addEventListener('click',function(){mine();setDiff(!root.classList.contains('upw-cp-only'),2)});
+
+  /* piloto automático: passeia pelos planos até a pessoa mexer */
+  var auto=root.getAttribute('data-piloto')!=='0',touched=false,at=0,step=0,ROUTE=[];
+  for(k=0;k<n;k++)if(k!==hot)ROUTE.push(['f',k]);
+  ROUTE.push(['f',hot],['d',1],['s'],['d',0],['s']);
+  function mine(){touched=true;clearTimeout(at)}
+  function plan(ms){clearTimeout(at);if(auto&&!touched&&!still)at=setTimeout(pilot,ms)}
+  function pilot(){
+    if(!visible||document.hidden||performance.now()<hold)return plan(1300);
+    var s=ROUTE[step++%ROUTE.length];
+    if(s[0]==='f'){if(narrow)choose(s[1],1);else focusCol(s[1])}else if(s[0]==='d')setDiff(!!s[1],1);
+    plan(s[0]==='d'?2600:2200);
+  }
+  choose(hot,0);
+  if(window.ResizeObserver)new ResizeObserver(measure).observe(root);else addEventListener('resize',measure);
+  measure();
+  new IntersectionObserver(function(en){
+    for(var i=0;i<en.length;i++)if(en[i].isIntersecting&&en[i].intersectionRatio>.1&&!entered){
+      entered=true;root.classList.add('upw-cp-go');
+      setTimeout(function(){root.classList.add('upw-cp-done');measure()},2200);
+      if(!still&&scan.animate)scan.animate([{opacity:0,transform:'translateY(0)'},{opacity:1,offset:.15},{opacity:0,transform:'translateY('+Math.max(200,box.offsetHeight-70)+'px)'}],{duration:1500,delay:400,easing:'cubic-bezier(.4,0,.2,1)'});
+      plan(3400);
+    }
+    visible=en[en.length-1].isIntersecting;if(!visible){cancelAnimationFrame(raf);raf=0}
+  },{threshold:[0,.1,.25]}).observe(root);
+  document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(raf);raf=0}});
+})();
+
+/* botões "Reservar": abrem o WhatsApp com o plano, a marca digitada e a escolha da arte */
+const art=$('#addArt');
+function linksPlanos(){
+  $$('.upw-cp-cta').forEach(a=>{
+    const m=+a.dataset.meses,v=+a.dataset.valor;
+    let t='Olá, Fernando! Tenho interesse no plano '+a.dataset.plano+' (R$ '+v+'/mês, '+m+(m>1?' meses':' mês')+') do painel de LED da PRIME OUTDOORS.';
+    if(st.name)t+=' Minha marca: '+st.name+'.';
+    t+=art.checked?' Quero incluir a criação da arte (R$ 80).':' Vou enviar a minha arte.';
+    a.href=wa(t);
+  });
 }
-$$('.period').forEach(b=>b.addEventListener('click',()=>{$$('.period').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');plano=b.dataset.p;plan()}));
-art.addEventListener('change',plan);brand.addEventListener('input',plan);plan();
+art.addEventListener('change',linksPlanos);brand.addEventListener('input',linksPlanos);linksPlanos();
 
 /* formulário vai para o WhatsApp */
 $('#form').addEventListener('submit',e=>{
