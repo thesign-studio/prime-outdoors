@@ -4,11 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>PRIME OUTDOORS | Mídia em LED. Presença em grande escala.</title>
-<meta name="description" content="Painel de LED de 6 × 2 m em esquina de grande movimento. Anúncios de 10 segundos a partir de R$ 390/mês. Simule sua marca no telão.">
+<title>PRIME OUTDOORS | Anuncie em painel de LED de 6 × 2 m</title>
+<meta name="description" content="Painel de LED de 6 × 2 m numa esquina de movimento. Anúncio de 10 segundos, cerca de 108 exibições por dia, a partir de R$ 390 por mês. Simule sua marca.">
+<link rel="canonical" href="https://thesign-studio.github.io/prime-outdoors/">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="PRIME OUTDOORS">
+<meta property="og:title" content="PRIME OUTDOORS | Anuncie em painel de LED de 6 × 2 m">
+<meta property="og:description" content="Anúncio de 10 segundos no telão de LED, a partir de R$ 390 por mês. Simule sua marca no painel.">
+<meta property="og:url" content="https://thesign-studio.github.io/prime-outdoors/">
+<meta property="og:image" content="https://thesign-studio.github.io/prime-outdoors/assets/og-prime-outdoors.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Telão de LED da PRIME OUTDOORS: Se você está vendo, todo mundo está vendo.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"PRIME OUTDOORS","url":"https://thesign-studio.github.io/prime-outdoors/","logo":"https://thesign-studio.github.io/prime-outdoors/assets/icon-512.png","description":"Mídia em painel de LED de 6 × 2 m. Anúncios de 10 segundos com planos mensal, trimestral e semestral.","contactPoint":{"@type":"ContactPoint","telephone":"+55-19-99717-9097","contactType":"sales","availableLanguage":"Portuguese"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#050505; --bg2:#0d0d0e; --card:#141416; --line:rgba(255,255,255,.09);
@@ -18,8 +37,11 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 16px;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:"Rethink Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--tx);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,video{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
@@ -27,19 +49,20 @@ section{position:relative;padding:84px 0}
 main,footer{position:relative;z-index:1}
 
 /* tipografia */
-h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02}
-h1{font-size:clamp(3rem,8.6vw,7.2rem)}
-h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
-h3{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
+h1,h2,h3,.bignum,.price b,.fq b,.specs b,.sim b{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1}
+h1{font-size:clamp(3.2rem,8.4vw,7.4rem)}
+h2{font-size:clamp(2.5rem,5.6vw,4.8rem)}
+h3{font-size:1.5rem;letter-spacing:0;line-height:1.15}
 .grad{color:var(--gold)}
 .grey{color:#6e6e74}
 .lead{color:var(--mut);font-size:1.12rem;max-width:520px}
 .eyebrow{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .pill{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.note{color:var(--dim);font-size:.82rem}
+.note{color:#7c7c83;font-size:.86rem}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font-weight:600;font-size:.95rem;transition:transform .25s,background .25s,box-shadow .25s;cursor:pointer;border:0;font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font-weight:600;font-size:.95rem;transition:background .2s,color .2s;min-height:44px;cursor:pointer;border:0;font-family:inherit}
 .btn-w{background:#fff;color:#0a0a0a}
 .btn-w:hover{background:var(--gold)}
 .btn-o{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx)}
@@ -55,10 +78,11 @@ h3{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
 .nav ul{display:flex;gap:30px;list-style:none;font-size:.88rem;color:#c9c9ce}
 .nav ul a:hover{color:#fff}
 .nav .btn{padding:10px 20px;font-size:.85rem}
-.burger{display:none;background:none;border:0;color:#fff;font-size:1.4rem;padding:6px 14px;cursor:pointer}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;place-items:center}
+.burger svg{width:24px;height:24px;stroke:#fff;stroke-width:1.8;fill:none}
 
 /* hero */
-.hero{min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 0 40px;overflow:hidden}
+.hero{min-height:78vh;min-height:78svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 0 40px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:-1;
   background:
    radial-gradient(600px 380px at 50% 30%,rgba(233,185,83,.08),transparent 70%),
@@ -93,8 +117,8 @@ h3{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
 @keyframes blink{50%{opacity:.25}}
 
 /* specs */
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:1040px;margin:36px auto 0}
-.specs div{padding:26px;background:var(--card);text-align:left}
+.specs{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;max-width:1040px;margin:32px auto 0}
+.specs div{text-align:center}
 .specs b{display:block;font-size:2.4rem;letter-spacing:-.04em;font-weight:600;line-height:1}
 .specs span{color:var(--mut);font-size:.85rem}
 
@@ -114,7 +138,7 @@ h3{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
 .field{flex:1;background:#1c1c1f;border:1px solid transparent;border-radius:0;padding:15px 18px;color:var(--tx);font-family:inherit;font-size:.95rem;min-width:0}
 .field:focus{outline:none;border-color:#555}
 .swatches{display:flex;gap:12px;margin:26px 0 8px}
-.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
 .sw.on{outline-color:#fff}
 .sim-box .actions{display:flex;gap:18px;align-items:center;margin-top:26px;flex-wrap:wrap}
 .mini{margin-top:22px;aspect-ratio:3/1;position:relative;overflow:hidden}
@@ -205,7 +229,7 @@ details p{color:var(--mut);margin-top:14px;max-width:560px}
 /* footer */
 footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
-.f-grid h4{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:18px;font-weight:600}
+.f-grid .ft{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:18px;font-weight:600}
 .f-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px;color:#c9c9ce;font-size:.92rem}
 .f-grid ul a:hover{color:#fff}
 .f-grid > div:first-child p{color:var(--mut);max-width:320px;margin-top:18px;font-size:.93rem}
@@ -216,21 +240,24 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .wa b{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .wa svg{width:18px;height:18px;fill:#0a0a0a}
 .wa .dot{width:7px;height:7px;border-radius:50%;background:#3ddc84}
+.wa{transition:opacity .3s}
+.wa.off{opacity:0;pointer-events:none}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.track{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* responsivo */
 @media (max-width:900px){
   section{padding:56px 0}
   .nav ul,.nav .btn{display:none}
-  .burger{display:block}
+  .burger{display:grid}
   .nav.open{border-radius:26px;flex-wrap:wrap}
+  .nav.open .burger{order:1}
+  .nav.open ul{order:2}
+  .nav.open .btn{order:3}
   .nav.open ul{display:flex;flex-direction:column;width:100%;gap:18px;padding:20px 0 10px}
   .nav.open .btn{display:inline-flex;margin:0 0 10px}
-  .plans,.freq,.specs{grid-template-columns:1fr}
+  .plans,.freq{grid-template-columns:1fr}
+  .specs{gap:28px}
 
 
   .freq{grid-template-columns:1fr 1fr}
@@ -243,14 +270,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .f-grid > div:first-child{grid-column:1/-1}
   .form{grid-template-columns:1fr}
   .facts{gap:16px}
-  .live{top:8px;right:8px;font-size:.55rem;padding:4px 8px}
 }
 </style>
 </head>
 <body>
 
-<nav class="nav" id="nav">
-  <a href="#topo" class="logo"><img src="assets/prime-logo-futuro.webp" alt="PRIME OUTDOORS" width="90" height="30"></a>
+<a class="skip" href="#topo">Pular para o conteúdo</a>
+<header>
+<nav class="nav" id="nav" aria-label="Menu principal">
+  <a href="#topo" class="logo" aria-label="PRIME OUTDOORS, voltar ao início"><img src="assets/prime-outdoors-logo.webp" alt="PRIME OUTDOORS" width="90" height="30"></a>
   <ul>
     <li><a href="#painel">O painel</a></li>
     <li><a href="#simular">Simular</a></li>
@@ -259,8 +287,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     <li><a href="#faq">Dúvidas</a></li>
   </ul>
   <a href="#simular" class="btn btn-w">Simule sua marca</a>
-  <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
+</header>
 
 <main id="topo">
 
@@ -268,23 +297,23 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <section class="hero">
 
   <div class="wrap">
-    <span class="pill rv">Mídia real. Possibilidades digitais.</span>
-    <h1 class="rv">A cidade é o palco.<br><span class="grad">O destaque é seu.</span></h1>
-    <p class="lead rv">Sua marca em grande escala, no mundo real. Um painel de LED de 12 m² numa esquina de movimento, com planos a partir de R$ 390 por mês.</p>
-    <div class="ctas rv">
+    <span class="pill">A cidade é o palco. O destaque é seu.</span>
+    <h1>Sua marca no telão de LED.<br><span class="grad">A partir de R$ 390 por mês.</span></h1>
+    <p class="lead">Painel de 6 × 2 m numa esquina de movimento. Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
+    <div class="ctas">
       <a href="#simular" class="btn btn-w">Simule sua marca</a>
-      <a href="#planos" class="btn btn-o">Ver planos</a>
+      <a href="#planos" class="btn btn-o">Ver planos e preços</a>
     </div>
-    <div class="facts rv"><span>Painel 6 × 2 m</span><span>12 m² de LED</span><span>Anúncios de 10 segundos</span></div>
+    <div class="facts"><span>Painel 6 × 2 m</span><span>12 m² de LED</span><span>Anúncios de 10 segundos</span></div>
   </div>
 </section>
 
 <!-- O PAINEL -->
 <section class="screen-sec" id="painel">
   <div class="wrap">
-    <span class="pill rv">Prime / LED Experience</span>
-    <h2 class="rv">Se você está vendo,<br><span class="grey">todo mundo está vendo.</span></h2>
-    <div class="billboard rv">
+    <span class="pill">O telão</span>
+    <h2>Se você está vendo,<br><span class="grey">todo mundo está vendo.</span></h2>
+    <div class="billboard">
       <div class="panel"><div class="panel-in" id="telao">
                 <video id="campanha" autoplay muted loop playsinline poster="assets/prime-campanha.webp" aria-label="Se você está vendo, todo mundo está vendo. PRIME OUTDOORS.">
           <source src="assets/prime-campanha.mp4" type="video/mp4">
@@ -293,11 +322,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
       </div></div>
       <div class="pole"></div>
     </div>
-    <div class="panel-ctrl rv">
+    <div class="panel-ctrl">
       <button class="btn btn-o" id="pauseBtn" type="button">Pausar anúncio</button>
       <button class="btn btn-o" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
     </div>
-    <div class="specs rv">
+    <div class="specs">
       <div><b>6 × 2 m</b><span>Largura × altura</span></div>
       <div><b>12 m²</b><span>Área em LED</span></div>
       <div><b>10 s</b><span>Tempo do anúncio</span></div>
@@ -309,11 +338,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <section id="simular">
   <div class="wrap sim-grid">
     <div>
-      <span class="eyebrow rv">Imagine sua campanha</span>
-      <h2 class="rv">O próximo destaque<br><span class="grad">pode ser você.</span></h2>
-      <p class="lead rv">Experimente sua marca no telão. Um primeiro olhar para uma grande ideia.</p>
+      <span class="eyebrow">Simulador</span>
+      <h2>O próximo destaque<br><span class="grad">pode ser você.</span></h2>
+      <p class="lead">Digite o nome da sua marca, escolha a cor e veja como ela fica no painel.</p>
     </div>
-    <div class="sim-box rv">
+    <div class="sim-box">
       <label for="brand">Nome da sua marca</label>
       <div class="row">
         <input class="field" id="brand" maxlength="22" placeholder="Sua marca aqui" autocomplete="off">
@@ -338,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <!-- FRASE -->
 <section class="pain">
   <div class="wrap">
-    <h2 class="rv">Uma esquina. <em>Várias oportunidades de ser visto.</em> <span class="grad">Sua marca na paisagem da cidade.</span></h2>
+    <h2>Quem passa pela esquina <em>vê sua marca</em> <span class="grad">a cada 6 minutos e 40 segundos.</span></h2>
   </div>
 </section>
 
@@ -346,31 +375,31 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <section id="planos">
   <div class="wrap">
     <div class="plans-head">
-      <h2 class="rv">Seu espaço.<br><span class="grad">Seu plano.</span></h2>
-      <span class="eyebrow rv">Planos de veiculação</span>
+      <h2>Seu espaço.<br><span class="grad">Seu plano.</span></h2>
+      <span class="eyebrow">Planos de veiculação</span>
     </div>
     <div class="plans">
-      <div class="plan rv">
+      <div class="plan">
         <small>1 mês</small><h3>Mensal</h3><p>Flexibilidade para começar.</p>
         <div class="price"><i>R$</i><b>590</b><i>/mês</i></div>
         <ul><li>Anúncio de 10 segundos</li><li>Veiculação por 1 mês</li></ul>
-        <a class="btn btn-o plan-btn" data-plano="Mensal (R$ 590/mês, 1 mês)" href="#">Escolher mensal</a>
+        <a class="btn btn-o plan-btn" data-plano="Mensal (R$ 590/mês, 1 mês)" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Mensal%20%28R%24%20590/m%C3%AAs%2C%201%20m%C3%AAs%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Escolher mensal</a>
       </div>
-      <div class="plan rv">
+      <div class="plan">
         <small>3 meses</small><h3>Trimestral</h3><p>Mais tempo para ser lembrado.</p>
         <div class="price"><i>R$</i><b>490</b><i>/mês</i></div>
         <ul><li>Anúncio de 10 segundos</li><li>Veiculação por 3 meses</li></ul>
-        <a class="btn btn-o plan-btn" data-plano="Trimestral (R$ 490/mês, 3 meses)" href="#">Escolher trimestral</a>
+        <a class="btn btn-o plan-btn" data-plano="Trimestral (R$ 490/mês, 3 meses)" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Trimestral%20%28R%24%20490/m%C3%AAs%2C%203%20meses%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Escolher trimestral</a>
       </div>
-      <div class="plan best rv">
+      <div class="plan best">
         <span class="badge">Melhor valor mensal</span>
         <small>6 meses</small><h3>Semestral</h3><p>Continuidade para sua marca.</p>
         <div class="price"><i>R$</i><b class="grad">390</b><i>/mês</i></div>
         <ul><li>Anúncio de 10 segundos</li><li>Veiculação por 6 meses</li></ul>
-        <a class="btn btn-w plan-btn" data-plano="Semestral (R$ 390/mês, 6 meses)" href="#">Escolher semestral</a>
+        <a class="btn btn-w plan-btn" data-plano="Semestral (R$ 390/mês, 6 meses)" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Semestral%20%28R%24%20390/m%C3%AAs%2C%206%20meses%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Escolher semestral</a>
       </div>
     </div>
-    <div class="extra rv">
+    <div class="extra">
       <label class="check"><input type="checkbox" id="addArt"> Precisa da arte? Incluir criação por R$ 80.</label>
       <span class="note">Valores por mês de veiculação. Criação opcional, cobrada separadamente.</span>
     </div>
@@ -380,23 +409,23 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <!-- O PONTO -->
 <section id="ponto">
   <div class="wrap ponto-grid">
-    <div class="rv">
+    <div>
       <div class="ponto-img">
-        <img src="assets/fachada.png" alt="Fachada de esquina com painel de LED ANUNCIE AQUI, em simulação de acabamento" loading="lazy">
+        <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI, em simulação de acabamento" width="1000" height="1333" loading="lazy">
         <span>O ponto / Prime Outdoors</span>
       </div>
       <p class="note" style="margin-top:12px">Visualização ilustrativa do acabamento da fachada.</p>
     </div>
     <div>
-      <span class="eyebrow rv">Do digital para a rua</span>
-      <h2 class="rv">Faça seu<br><span class="grad">orçamento.</span></h2>
-      <p class="lead rv">Uma esquina. Várias oportunidades de ser visto. Um painel plano de grande formato para colocar sua marca na paisagem da cidade.</p>
-      <div class="specs-list rv">
+      <span class="eyebrow">Do digital para a rua</span>
+      <h2>Faça seu<br><span class="grad">orçamento.</span></h2>
+      <p class="lead">Uma esquina. Várias oportunidades de ser visto. Um painel plano de grande formato para colocar sua marca na paisagem da cidade.</p>
+      <div class="specs-list">
         <div class="svc"><small>Formato do painel</small><b>6 m de largura × 2 m de altura</b></div>
         <div class="svc"><small>Área em LED</small><b>12 m²</b></div>
         <div class="svc"><small>A sua mensagem</small><b>Uma ideia clara. Em grande escala.</b></div>
       </div>
-      <a href="#planos" class="btn btn-w rv">Encontrar meu plano</a>
+      <a href="#planos" class="btn btn-w">Encontrar meu plano</a>
     </div>
   </div>
 </section>
@@ -405,8 +434,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <section id="processo">
   <div class="wrap process-grid">
     <div class="process-left">
-      <span class="eyebrow rv">Da ideia à rua</span>
-      <h2 class="rv">Simples de começar.<br><span class="grad">Grande para aparecer.</span></h2>
+      <span class="eyebrow">Da ideia à rua</span>
+      <h2>Simples de começar.<br><span class="grad">Grande para aparecer.</span></h2>
       <div class="bignum grey" id="bignum">01</div>
       <div class="bar"><i id="bar"></i></div>
     </div>
@@ -421,15 +450,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <!-- FREQUÊNCIA -->
 <section>
   <div class="wrap">
-    <span class="eyebrow rv">Frequência do anúncio</span>
-    <h2 class="rv" style="margin-top:14px">Sua marca na tela<br><span class="grad">o dia inteiro.</span></h2>
+    <span class="eyebrow">Frequência do anúncio</span>
+    <h2 style="margin-top:14px">Sua marca na tela<br><span class="grad">12 horas por dia.</span></h2>
     <div class="freq">
-      <div class="fq rv"><b>6min40</b><p>É o intervalo aproximado entre uma exibição e outra no rodízio.</p></div>
-      <div class="fq rv"><b>108</b><p>exibições por dia, com o painel ligado 12 horas.</p></div>
-      <div class="fq rv"><b class="grad">3.240</b><p>exibições previstas em 30 dias de veiculação.</p></div>
-      <div class="fq rv"><b>9 h</b><p>de presença da sua marca na tela por mês.</p></div>
+      <div class="fq"><b>6min40</b><p>É o intervalo aproximado entre uma exibição e outra no rodízio.</p></div>
+      <div class="fq"><b>108</b><p>exibições por dia, com o painel ligado 12 horas.</p></div>
+      <div class="fq"><b class="grad">3.240</b><p>exibições previstas em 30 dias de veiculação.</p></div>
+      <div class="fq"><b>9 h</b><p>de presença da sua marca na tela por mês.</p></div>
     </div>
-    <p class="note freq-note rv">Estimativa para 40 anúncios de 10 segundos em sequência, sem intervalos. A programação efetiva pode alterar a frequência.</p>
+    <p class="note freq-note">Estimativa para 40 anúncios de 10 segundos em sequência, sem intervalos. A programação efetiva pode alterar a frequência.</p>
   </div>
 </section>
 
@@ -437,10 +466,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <section id="faq">
   <div class="wrap faq-grid">
     <div>
-      <span class="eyebrow rv">Dúvidas</span>
-      <h2 class="rv" style="margin-top:14px">Tudo o que você<br><span class="grad">precisa saber.</span></h2>
+      <span class="eyebrow">Dúvidas</span>
+      <h2 style="margin-top:14px">Perguntas de quem<br><span class="grad">vai anunciar.</span></h2>
     </div>
-    <div class="rv">
+    <div>
       <details><summary>Quanto tempo dura o anúncio?</summary><p>Cada anúncio tem 10 segundos e entra no rodízio do painel, aparecendo aproximadamente a cada 6 minutos e 40 segundos.</p></details>
       <details><summary>Quantas vezes minha marca aparece?</summary><p>A previsão é de 108 exibições por dia e 3.240 em 30 dias, com o painel ligado 12 horas por dia. A programação efetiva pode alterar a frequência.</p></details>
       <details><summary>Qual o tamanho do painel?</summary><p>É um painel plano de LED com 6 m de largura por 2 m de altura, somando 12 m² de tela.</p></details>
@@ -454,15 +483,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <!-- CTA + FORM -->
 <section class="cta" id="contato">
   <div class="wrap">
-    <span class="pill rv">Sua próxima campanha começa aqui</span>
-    <h2 class="rv">Coloque sua marca<br><span class="grad">em cena.</span></h2>
-    <p class="lead rv">Quer reservar um espaço ou tirar dúvidas sobre os planos?</p>
-    <div class="ctas rv">
-      <a href="https://wa.me/5519997179097" target="_blank" rel="noopener" class="btn btn-w">Fale com nosso consultor</a>
-      <a href="#form" class="btn btn-o">Montar meu pedido</a>
+    <span class="pill">Sua próxima campanha começa aqui</span>
+    <h2>Coloque sua marca<br><span class="grad">em cena.</span></h2>
+    <p class="lead">Quer reservar um espaço ou tirar dúvidas sobre os planos?</p>
+    <div class="ctas">
+      <a href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando!%20Quero%20saber%20sobre%20anunciar%20no%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer" class="btn btn-w">Fale com nosso consultor</a>
+      <a href="#form" class="btn btn-o">Preencher o pedido</a>
     </div>
-    <p class="note who rv">WhatsApp do Fernando · (19) 99717-9097</p>
-    <form class="form rv" id="form">
+    <p class="note who">WhatsApp do Fernando · (19) 99717-9097</p>
+    <form class="form" id="form">
       <input class="field" name="nome" required placeholder="Seu nome" aria-label="Nome">
       <input class="field" name="marca" placeholder="Nome da sua marca" aria-label="Marca">
       <select class="field" name="plano" id="planoSel" aria-label="Plano">
@@ -482,24 +511,25 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <footer>
   <div class="wrap">
     <div class="f-grid">
-      <div><a href="#topo" class="logo"><img src="assets/prime-logo-futuro.webp" alt="PRIME OUTDOORS" width="105" height="35" loading="lazy"></a><p>Mídia em LED. Presença em grande escala.</p></div>
-      <div><h4>Navegação</h4><ul><li><a href="#painel">O painel</a></li><li><a href="#simular">Simular</a></li><li><a href="#planos">Planos</a></li><li><a href="#ponto">O ponto</a></li></ul></div>
-      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5519997179097" target="_blank" rel="noopener">WhatsApp</a></li><li>Fernando</li><li>(19) 99717-9097</li></ul></div>
+      <div><a href="#topo" class="logo"><img src="assets/prime-outdoors-logo.webp" alt="PRIME OUTDOORS" width="105" height="35" loading="lazy"></a><p>Mídia em LED. Presença em grande escala.</p></div>
+      <div><p class="ft">Navegação</p><ul><li><a href="#painel">O painel</a></li><li><a href="#simular">Simular</a></li><li><a href="#planos">Planos</a></li><li><a href="#ponto">O ponto</a></li></ul></div>
+      <div><p class="ft">Contato</p><ul><li><a href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando!%20Quero%20saber%20sobre%20anunciar%20no%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li>Fernando</li><li>(19) 99717-9097</li></ul></div>
     </div>
     <div class="f-bottom"><span>PRIME OUTDOORS © <span id="ano"></span></span><span>Mídia em LED. Presença em grande escala.</span></div>
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/5519997179097" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><span class="dot"></span>Fale conosco<b><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></b></a>
+<a class="wa" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando!%20Quero%20saber%20sobre%20anunciar%20no%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp"><span class="dot"></span>Fale conosco<b><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></b></a>
 
 <script>
 const WA='5519997179097';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 document.getElementById('ano').textContent=new Date().getFullYear();
 
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* botão do WhatsApp some no contato e no rodapé */
+const waBtn=document.querySelector('.wa'),hide=new Set();
+const wo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hide.add(e.target):hide.delete(e.target));waBtn.classList.toggle('off',hide.size>0)},{threshold:.15});
+['contato'].forEach(id=>wo.observe(document.getElementById(id)));wo.observe(document.querySelector('footer'));
 
 /* processo */
 const steps=[...document.querySelectorAll('.step')],num=document.getElementById('bignum'),bar=document.getElementById('bar');
@@ -507,7 +537,9 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){steps.
 steps.forEach(s=>so.observe(s));steps[0].classList.add('on');
 
 /* menu mobile */
-document.querySelectorAll('.nav ul a,.nav .btn').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+const navEl=document.getElementById('nav'),burger=document.querySelector('.burger');
+burger.addEventListener('click',()=>{const o=navEl.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+document.querySelectorAll('.nav ul a,.nav .btn').forEach(a=>a.addEventListener('click',()=>{navEl.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
 
 /* telão: pausar vídeo */
 const vid=document.getElementById('campanha'),pauseBtn=document.getElementById('pauseBtn');
