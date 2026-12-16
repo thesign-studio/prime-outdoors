@@ -288,7 +288,13 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .svc b{font-weight:500}
 .specs-list{margin:24px 0 28px}
 
-/* passos */
+/* passos: foto dos bastidores do painel como marca d'água */
+#processo{position:relative;isolation:isolate;overflow:hidden;padding:104px 0}
+.marca-agua{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.marca-agua img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:70% 50%;opacity:.32;will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%,#000 100%),linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 45%,#000 100%),linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-composite:intersect}
+#processo .step{background:linear-gradient(160deg,rgba(28,28,32,.86) 0%,rgba(18,18,20,.9) 55%,rgba(12,12,13,.94) 100%);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
 .step{padding:32px 30px 34px}
 .step .n{display:block;font-family:var(--cond);font-weight:200;font-size:3.4rem;line-height:1;color:var(--gold);margin-bottom:26px}
@@ -396,6 +402,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .measure,.sim-grid,.ponto-grid,.cta-grid{grid-template-columns:1fr}
   .ponto-grid{gap:28px}
   #ponto{padding:48px 0}
+  #processo{padding:64px 0}
+  .marca-agua img{object-position:78% 50%;opacity:.26}
   .nav{min-height:58px}
   .drawing{padding:34px 40px 28px 22px}
   .steps{grid-template-columns:1fr}
@@ -647,6 +655,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 
 <!-- PASSOS -->
 <section id="processo">
+  <div class="marca-agua" aria-hidden="true"><img src="assets/estrutura-painel-led.webp" alt="" width="1600" height="900" loading="lazy"></div>
   <div class="wrap">
     <span class="label">Da ideia à rua</span>
     <h2>Simples de começar. <span class="gold">Grande para aparecer.</span></h2>
@@ -1006,6 +1015,9 @@ mm.add({movimento:'(prefers-reduced-motion: no-preference)',reduz:'(prefers-redu
   /* fundo puxa para o preto quente enquanto o rodízio está na tela */
   ScrollTrigger.create({trigger:'#rodizio',start:'top 60%',end:'bottom 40%',
     onToggle:s=>gsap.to(document.body,{backgroundColor:s.isActive?'#0c0a06':'#050505',duration:D.destaque,overwrite:true})});
+
+  /* marca d'água dos passos: desliza devagar contra a rolagem */
+  gsap.fromTo('.marca-agua img',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'#processo',start:'top bottom',end:'bottom top',scrub:.6}});
 
   /* foto do ponto: aproxima devagar enquanto está na tela; brilho só roda quando visível */
   gsap.fromTo('#pontoCanvas',{scale:1.14,y:14},{scale:1,y:-14,ease:'none',
