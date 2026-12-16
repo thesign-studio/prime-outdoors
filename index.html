@@ -59,7 +59,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 /* evita o topo piscar antes da entrada animada */
-.anim .hero .label,.anim .hero h1,.anim .hero .lead,.anim .hero .ctas,.anim .hero .facts div{visibility:hidden}
+.anim .hero .hero-tag,.anim .hero h1,.anim .hero .lead,.anim .hero .ctas,.anim .hero .facts>span,.anim .hero-scroll{visibility:hidden}
 html{scroll-behavior:smooth;background:#050505}
 /* trava a rolagem lateral sem quebrar as cenas presas (clip não cria área de rolagem) */
 main,header,footer{overflow-x:clip;max-width:100%}
@@ -112,20 +112,31 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .burger svg{width:24px;height:24px;stroke:#fff;stroke-width:1.6;fill:none}
 
 /* topo */
-.hero{min-height:74vh;min-height:74svh;display:flex;align-items:flex-end;padding:130px 0 40px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(700px 420px at 30% 55%,rgba(233,185,83,.07),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 2px,transparent 2px 8px),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 2px,transparent 2px 8px);
-  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 35% 55%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 75% 85% at 35% 55%,#000 15%,transparent 75%)}
-.hero>.wrap{position:relative;z-index:1}
-.hero .wrap{width:100%}
-.hero h1{margin:6px 0 26px}
-.hero .lead{margin-bottom:26px}
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 0 96px;overflow:hidden}
+.hero .wrap{width:100%;position:relative;z-index:2}
+.hero-foto{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transform-origin:50% 60%;will-change:transform}
+.hero-foto::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 55% at 50% 48%,rgba(5,5,5,.55),transparent 75%),linear-gradient(180deg,rgba(5,5,5,.7) 0%,transparent 22%,transparent 70%,#050505 100%)}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.7;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 8px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 8px);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 10%,transparent 75%)}
+.hero h1 .hl{display:block;text-wrap:balance}
+.hero-tag{display:inline-flex;align-items:center;gap:14px;padding:11px 18px;background:rgba(5,5,5,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e9e9ec}
+.hero-tag i{width:6px;height:6px;background:var(--gold);box-shadow:0 0 10px rgba(233,185,83,.9)}
+.hero h1{margin:30px auto 28px;font-size:clamp(2.6rem,7.1vw,8.2rem);font-weight:200;line-height:.92;letter-spacing:0;text-shadow:0 10px 60px rgba(0,0,0,.6)}
+.hero .lead{margin:0 auto 34px;max-width:620px;font-size:clamp(1.05rem,1.4vw,1.3rem);color:#cfcfd4}
+.hero .ctas{justify-content:center}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;gap:0;margin-top:36px;border-top:1px solid var(--line)}
-.facts div{padding:20px 40px 0 0;margin-right:40px}
-.facts b{display:block;font-family:var(--cond);font-weight:300;font-size:2rem;line-height:1}
-.facts span{font-size:.82rem;color:var(--mut)}
-.facts b span{font-size:inherit;color:inherit}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;margin-top:52px;font-size:.76rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8e8e95}
+.facts span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:12px;vertical-align:middle;background:var(--gold);opacity:.8}
+.facts b{font-weight:600;color:#e9e9ec}
+.facts b span::before{content:none}
+.hero-scroll{position:absolute;left:clamp(20px,4vw,64px);bottom:92px;z-index:2;display:flex;align-items:center;gap:14px;font-size:.68rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#7c7c83}
+.hero-scroll i{position:relative;width:44px;height:1px;background:rgba(255,255,255,.18);overflow:hidden}
+.hero-scroll i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);animation:rolar 2.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes rolar{60%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.hero-scroll i::after{animation:none;transform:none}}
 
 /* telão */
 .screen-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
@@ -414,8 +425,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .nav.open .burger{order:1}
   .nav.open ul{order:2;margin-left:0;display:flex;flex-direction:column;width:100%;gap:18px;padding:20px 0 10px}
   .nav.open .btn{order:3;display:inline-flex;margin:0 0 10px}
-  .hero{min-height:auto;padding:130px 0 40px}
-  .facts div{padding-right:0;margin-right:28px}
+  .hero{min-height:92svh;padding:110px 0 88px}
+  .hero h1{font-size:11.5vw;margin:24px auto 22px}
+  .hero-tag{font-size:.64rem;letter-spacing:.14em;padding:9px 12px}
+  .facts{gap:8px 20px;font-size:.66rem;letter-spacing:.14em;margin-top:36px}
+  .hero-scroll{display:none}
   .measure,.sim-grid,.ponto-grid,.cta-grid{grid-template-columns:1fr}
   .ponto-grid{gap:28px}
   #ponto{padding:48px 0}
@@ -456,21 +470,23 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 
 <!-- TOPO -->
 <section class="hero">
+  <div class="hero-foto" aria-hidden="true"><img src="assets/topo-luzes-cidade.webp" srcset="assets/topo-luzes-cidade-900.webp 900w, assets/topo-luzes-cidade.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></div>
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="label" data-rv>A cidade é o palco. O destaque é seu.</span>
-    <h1 data-rv>Sua marca no telão de LED.<br><span class="gold">A partir de R$ 390 por mês.</span></h1>
-    <p class="lead" data-rv>Painel de 6 × 2 m numa esquina de movimento. Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
-    <div class="ctas" data-rv>
+    <span class="hero-tag"><i></i>A cidade é o palco · Painel de LED 6 × 2 m</span>
+    <h1><span class="hl">Sua marca no telão de LED.</span> <span class="hl gold">A partir de R$&nbsp;390 por mês.</span></h1>
+    <p class="lead">Uma esquina de movimento e uma tela de 12 m². Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
+    <div class="ctas">
       <a href="#simular" class="btn btn-w">Simule sua marca</a>
       <a href="#planos" class="btn btn-o">Ver planos e preços</a>
     </div>
     <div class="facts">
-      <div><b>6 × 2 m</b><span>Painel de LED</span></div>
-      <div><b><span data-count="10">10</span> s</b><span>Por anúncio</span></div>
-      <div><b><span data-count="12">12</span> h</b><span>Ligado por dia</span></div>
+      <span><b><span data-count="10">10</span> s</b> por anúncio</span>
+      <span><b>108</b> exibições por dia</span>
+      <span><b><span data-count="12">12</span> h</b> ligado por dia</span>
     </div>
   </div>
+  <div class="hero-scroll" aria-hidden="true"><i></i>Role</div>
 </section>
 
 <!-- O TELÃO -->
@@ -1007,11 +1023,15 @@ mm.add({movimento:'(prefers-reduced-motion: no-preference)',reduz:'(prefers-redu
 
   /* topo: entra em sequência ao abrir (total < 0,5 s entre o primeiro e o último) */
   const topo=gsap.timeline({defaults:{duration:D.destaque}});
-  topo.fromTo('.hero .label',{autoAlpha:0,y:12},{autoAlpha:1,y:0})
-      .fromTo('.hero h1',{autoAlpha:0,y:24},{autoAlpha:1,y:0},'-=.55')
+  topo.fromTo('.hero-foto img',{scale:1.14},{scale:1.06,duration:1.8,ease:'power2.out'},0)
+      .fromTo('.hero .hero-tag',{autoAlpha:0,y:12},{autoAlpha:1,y:0},.1)
+      .fromTo('.hero h1',{autoAlpha:0,y:28},{autoAlpha:1,y:0},'-=.55')
       .fromTo('.hero .lead',{autoAlpha:0,y:16},{autoAlpha:1,y:0},'-=.55')
       .fromTo('.hero .ctas',{autoAlpha:0,y:16},{autoAlpha:1,y:0},'-=.55')
-      .fromTo('.hero .facts div',{autoAlpha:0,y:12},{autoAlpha:1,y:0,stagger:.06},'-=.5');
+      .fromTo('.hero .facts>span',{autoAlpha:0,y:10},{autoAlpha:1,y:0,stagger:.06},'-=.5')
+      .fromTo('.hero-scroll',{autoAlpha:0},{autoAlpha:1},'-=.3');
+  /* fundo do topo: afunda devagar e escurece ao rolar */
+  gsap.to('.hero-foto',{yPercent:18,opacity:.35,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}});
   $$('[data-count]').forEach(el=>{
     const fim=+el.dataset.count,o={v:0};
     topo.to(o,{v:fim,duration:.9,ease:'power1.out',snap:{v:1},onUpdate:()=>el.textContent=o.v},'-=.5');
