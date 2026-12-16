@@ -146,7 +146,31 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .panel-in video{width:100%;height:100%;object-fit:cover}
 .led::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.45;
   background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 1px,transparent 1px 4px)}
-.pole{width:28px;height:56px;margin:0 auto;background:linear-gradient(90deg,#0c0c0d,#26262a,#0c0c0d)}
+/* selo "ao vivo" no canto do telão (também pausa) */
+.panel{position:relative}
+.live{position:absolute;top:18px;right:18px;z-index:6;display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:0 13px;border:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#f4f4f5;font:600 .68rem/1 "Barlow",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.live:hover{background:rgba(0,0,0,.9)}
+.live i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px rgba(255,59,59,.9);animation:aoVivo 1.3s ease-in-out infinite}
+.live[data-estado="pausado"] i{background:#8e8e95;box-shadow:none;animation:none}
+.live[data-estado="simulacao"] i{background:var(--gold);box-shadow:0 0 10px rgba(233,185,83,.9)}
+@keyframes aoVivo{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+/* bloco único: medidas + simulador */
+.console{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);margin-top:14px}
+.c-med{padding:34px 36px;border-right:1px solid var(--line)}
+.c-med .dw{margin:30px 26px 26px 0}
+.c-specs{margin:0;border-top:1px solid var(--line)}
+.c-specs div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.c-specs dt{color:var(--mut);font-size:.9rem}
+.c-specs dd{font-family:var(--cond);font-weight:300;font-size:1.7rem;line-height:1}
+.c-sim{padding:34px 38px;display:flex;flex-direction:column;gap:20px}
+.c-title{font-weight:300;font-size:clamp(1.8rem,2.6vw,2.6rem);text-transform:uppercase;margin-top:-6px}
+.c-lb{display:block;font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.c-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c-opts{display:grid;grid-template-columns:1.1fr 1.4fr .9fr;gap:18px;align-items:start}
+.c-opts .opts.cols{grid-template-columns:repeat(5,1fr)}
+.c-opts .opts.aligns{grid-template-columns:1fr}
+.c-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .panel-ctrl{display:flex;gap:10px;flex-wrap:wrap}
 
 /* arte simulada */
@@ -319,7 +343,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 /* passos: foto dos bastidores do painel como marca d'água */
 #processo{position:relative;isolation:isolate;overflow:hidden;padding:104px 0}
 .marca-agua{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.marca-agua img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:70% 50%;opacity:.32;will-change:transform;
+.marca-agua img{position:absolute;inset:-16% 0;width:100%;height:132%;object-fit:cover;object-position:70% 50%;opacity:.32;will-change:transform;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%,#000 100%),linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent 0%,#000 45%,#000 100%),linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-composite:intersect}
 #processo .step{background:linear-gradient(160deg,rgba(28,28,32,.86) 0%,rgba(18,18,20,.9) 55%,rgba(12,12,13,.94) 100%);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -430,7 +454,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .hero-tag{font-size:.64rem;letter-spacing:.14em;padding:9px 12px}
   .facts{gap:8px 20px;font-size:.66rem;letter-spacing:.14em;margin-top:36px}
   .hero-scroll{display:none}
-  .measure,.sim-grid,.ponto-grid,.cta-grid{grid-template-columns:1fr}
+  .measure,.sim-grid,.ponto-grid,.cta-grid,.console,.c-fields,.c-opts{grid-template-columns:1fr}
+  .c-med{border-right:0;border-bottom:1px solid var(--line);padding:24px}
+  .c-sim{padding:24px}
+  .c-opts .opts.aligns{grid-template-columns:1fr 1fr}
+  .live{top:8px;right:8px;min-height:28px;padding:0 9px;font-size:.58rem}
   .ponto-grid{gap:28px}
   #ponto{padding:48px 0}
   #processo{padding:64px 0}
@@ -489,7 +517,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   <div class="hero-scroll" aria-hidden="true"><i></i>Role</div>
 </section>
 
-<!-- O TELÃO -->
+<!-- O TELÃO (telão, medidas e simulador num bloco só) -->
 <section id="painel" style="padding-top:24px">
   <div class="wrap">
     <div class="screen-head">
@@ -497,22 +525,20 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         <span class="label">O telão</span>
         <h2>Se você está vendo, <span class="dim">todo mundo está vendo.</span></h2>
       </div>
-      <div class="panel-ctrl">
-        <button class="btn btn-o noarrow" id="pauseBtn" type="button">Pausar anúncio</button>
-        <button class="btn btn-o noarrow" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
-      </div>
+      <p class="lead" style="max-width:380px">Veja a campanha que está no ar ou coloque a sua marca no painel logo abaixo.</p>
     </div>
     <div class="billboard" data-rv>
       <div class="panel"><div class="panel-in led" id="telao">
         <video id="campanha" class="video-preguicoso" muted loop playsinline preload="none" width="1920" height="640" poster="assets/prime-campanha-1920.webp" data-src="assets/prime-campanha-web.mp4" aria-label="Se você está vendo, todo mundo está vendo. PRIME OUTDOORS.">
         </video>
         <div class="sim" id="simBig"><small>PRIME OUTDOORS</small><b class="simName">Sua marca</b><span class="simTag">Em grande escala.</span></div>
-      </div></div>
-      <div class="pole"></div>
+      </div>
+      <button class="live" id="liveBtn" type="button" aria-label="Pausar o anúncio"><i></i><span>Ao vivo</span></button>
+      </div>
     </div>
 
-    <div class="measure">
-      <div class="drawing depth" data-rv>
+    <div class="console depth" id="simular" data-rv>
+      <div class="c-med">
         <span class="label">Medidas do painel</span>
         <div class="dw" aria-label="Painel de 6 metros de largura por 2 metros de altura, 12 metros quadrados">
           <div class="dw-w">6 m</div>
@@ -520,64 +546,55 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
           <div class="dw-area">12 m²</div>
           <div class="dw-h">2 m</div>
         </div>
+        <dl class="c-specs">
+          <div><dt>Área em LED</dt><dd>12 m²</dd></div>
+          <div><dt>Cada anúncio</dt><dd>10 s</dd></div>
+          <div><dt>Formato da arte</dt><dd>3:1</dd></div>
+        </dl>
       </div>
-      <div class="specs">
-        <div class="spec depth" data-rv><b>12 m²</b><span>Área em LED,<br>painel plano</span></div>
-        <div class="spec depth" data-rv><b>10 s</b><span>Duração de<br>cada anúncio</span></div>
-        <div class="spec depth" data-rv><b>3:1</b><span>Formato da arte<br>(largura × altura)</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SIMULADOR -->
-<section id="simular">
-  <div class="wrap">
-    <span class="label">Simulador</span>
-    <h2>O próximo destaque <span class="gold">pode ser você.</span></h2>
-    <div class="sim-grid">
-      <div class="stage depth">
-        <div class="panel"><div class="panel-in led">
-          <div class="sim" id="simPreview"><small>PRIME OUTDOORS</small><b class="simName">Sua marca</b><span class="simTag">Em grande escala.</span></div>
-        </div></div>
-        <div class="stage-foot">
-          <span class="note">Simulação ilustrativa. Criação de arte contratada à parte.</span>
-          <button class="btn btn-w" id="showBtn" type="button">Ver no telão</button>
-        </div>
-      </div>
-      <div class="ctrl depth" data-rv>
-        <div>
-          <label class="label" for="brand">Nome da sua marca</label>
-          <input class="field" id="brand" maxlength="20" placeholder="Sua marca aqui" autocomplete="off">
-        </div>
-        <div>
-          <label class="label" for="tagline">Frase</label>
-          <input class="field" id="tagline" maxlength="34" placeholder="Em grande escala." autocomplete="off">
-        </div>
-        <div>
-          <span class="label" id="lbBg">Fundo</span>
-          <div class="opts bgs" role="group" aria-labelledby="lbBg">
-            <button class="opt" type="button" data-bg="preto" aria-pressed="true"><span class="thumb"><span class="sim" data-bg="preto"></span></span>Preto</button>
-            <button class="opt" type="button" data-bg="noite" aria-pressed="false"><span class="thumb"><span class="sim" data-bg="noite"></span></span>Noite</button>
-            <button class="opt" type="button" data-bg="dourado" aria-pressed="false"><span class="thumb"><span class="sim" data-bg="dourado"></span></span>Dourado</button>
+      <div class="c-sim">
+        <span class="label">Simulador</span>
+        <h3 class="c-title">O próximo destaque <span class="gold">pode ser você.</span></h3>
+        <div class="c-fields">
+          <div>
+            <label class="c-lb" for="brand">Nome da sua marca</label>
+            <input class="field" id="brand" maxlength="20" placeholder="Sua marca aqui" autocomplete="off">
+          </div>
+          <div>
+            <label class="c-lb" for="tagline">Frase</label>
+            <input class="field" id="tagline" maxlength="34" placeholder="Em grande escala." autocomplete="off">
           </div>
         </div>
-        <div>
-          <span class="label" id="lbCor">Cor do nome</span>
-          <div class="opts cols" role="group" aria-labelledby="lbCor">
-            <button class="opt" type="button" data-c="#e9b953" aria-pressed="true"><span class="chip" style="background:#e9b953"></span>Ouro</button>
-            <button class="opt" type="button" data-c="#f4f4f5" aria-pressed="false"><span class="chip" style="background:#f4f4f5"></span>Branco</button>
-            <button class="opt" type="button" data-c="#0a0a0a" aria-pressed="false"><span class="chip" style="background:#0a0a0a;box-shadow:inset 0 0 0 1px #333"></span>Preto</button>
-            <button class="opt" type="button" data-c="#5fd38d" aria-pressed="false"><span class="chip" style="background:#5fd38d"></span>Verde</button>
-            <button class="opt" type="button" data-c="#ff6b6b" aria-pressed="false"><span class="chip" style="background:#ff6b6b"></span>Vermelho</button>
+        <div class="c-opts">
+          <div>
+            <span class="c-lb" id="lbBg">Fundo</span>
+            <div class="opts bgs" role="group" aria-labelledby="lbBg">
+              <button class="opt" type="button" data-bg="preto" aria-pressed="true"><span class="thumb"><span class="sim" data-bg="preto"></span></span>Preto</button>
+              <button class="opt" type="button" data-bg="noite" aria-pressed="false"><span class="thumb"><span class="sim" data-bg="noite"></span></span>Noite</button>
+              <button class="opt" type="button" data-bg="dourado" aria-pressed="false"><span class="thumb"><span class="sim" data-bg="dourado"></span></span>Dourado</button>
+            </div>
+          </div>
+          <div>
+            <span class="c-lb" id="lbCor">Cor do nome</span>
+            <div class="opts cols" role="group" aria-labelledby="lbCor">
+              <button class="opt" type="button" data-c="#e9b953" aria-pressed="true"><span class="chip" style="background:#e9b953"></span>Ouro</button>
+              <button class="opt" type="button" data-c="#f4f4f5" aria-pressed="false"><span class="chip" style="background:#f4f4f5"></span>Branco</button>
+              <button class="opt" type="button" data-c="#0a0a0a" aria-pressed="false"><span class="chip" style="background:#0a0a0a;box-shadow:inset 0 0 0 1px #333"></span>Preto</button>
+              <button class="opt" type="button" data-c="#5fd38d" aria-pressed="false"><span class="chip" style="background:#5fd38d"></span>Verde</button>
+              <button class="opt" type="button" data-c="#ff6b6b" aria-pressed="false"><span class="chip" style="background:#ff6b6b"></span>Vermelho</button>
+            </div>
+          </div>
+          <div>
+            <span class="c-lb" id="lbAl">Posição do texto</span>
+            <div class="opts aligns" role="group" aria-labelledby="lbAl">
+              <button class="opt" type="button" data-align="esquerda" aria-pressed="true">À esquerda</button>
+              <button class="opt" type="button" data-align="centro" aria-pressed="false">Centralizado</button>
+            </div>
           </div>
         </div>
-        <div>
-          <span class="label" id="lbAl">Posição do texto</span>
-          <div class="opts aligns" role="group" aria-labelledby="lbAl">
-            <button class="opt" type="button" data-align="esquerda" aria-pressed="true">À esquerda</button>
-            <button class="opt" type="button" data-align="centro" aria-pressed="false">Centralizado</button>
-          </div>
+        <div class="c-foot">
+          <span class="note">A prévia aparece no telão acima. Simulação ilustrativa; criação de arte contratada à parte.</span>
+          <button class="btn btn-o noarrow" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
         </div>
       </div>
     </div>
@@ -776,7 +793,8 @@ const wo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hide.add(e
 wo.observe($('#contato'));wo.observe($('footer'));
 
 /* vídeo do telão */
-const vid=$('#campanha'),pauseBtn=$('#pauseBtn'),backBtn=$('#backBtn'),simBig=$('#simBig');
+const vid=$('#campanha'),liveBtn=$('#liveBtn'),backBtn=$('#backBtn'),simBig=$('#simBig');
+const estadoTelao=e=>{liveBtn.dataset.estado=e;liveBtn.querySelector('span').textContent=e==='simulacao'?'Sua marca':e==='pausado'?'Pausado':'Ao vivo';liveBtn.setAttribute('aria-label',e==='simulacao'?'Voltar ao anúncio da Prime':e==='pausado'?'Retomar o anúncio':'Pausar o anúncio')};
 vid.muted=true;
 /* carrega e toca perto da tela; pausa ao sair (respeita o botão Pausar) */
 let pausadoPeloUsuario=false;
@@ -787,7 +805,7 @@ let pausadoPeloUsuario=false;
   /* só depois que a página abriu, para não disputar com o topo */
   if(document.readyState==='complete')observar();else addEventListener('load',observar);
 })();
-pauseBtn.onclick=()=>{if(vid.paused){pausadoPeloUsuario=false;vid.play();pauseBtn.textContent='Pausar anúncio'}else{pausadoPeloUsuario=true;vid.pause();pauseBtn.textContent='Retomar anúncio'}};
+liveBtn.onclick=()=>{if(simBig.classList.contains('on')){voltarAnuncio();return}if(vid.paused){pausadoPeloUsuario=false;vid.play().catch(()=>{});estadoTelao('ao-vivo')}else{pausadoPeloUsuario=true;vid.pause();estadoTelao('pausado')}};
 
 /* simulador */
 const st={name:'',tag:'',bg:'preto',c:'#e9b953',align:'esquerda'};
@@ -797,15 +815,17 @@ function draw(){
   let c=st.c;
   if(st.bg==='dourado'&&c==='#e9b953')c='#0a0a0a';
   if(st.bg!=='dourado'&&c==='#0a0a0a')c='#f4f4f5';
-  [$('#simPreview'),simBig,$('#simRod')].forEach(s=>{s.dataset.bg=st.bg;s.dataset.align=st.align;s.style.setProperty('--c',c);s.querySelector('.simName').textContent=name;s.querySelector('.simTag').textContent=tag});
+  [simBig,$('#simRod')].forEach(s=>{s.dataset.bg=st.bg;s.dataset.align=st.align;s.style.setProperty('--c',c);s.querySelector('.simName').textContent=name;s.querySelector('.simTag').textContent=tag});
 }
-brand.addEventListener('input',()=>{st.name=brand.value.trim();draw()});
-tagline.addEventListener('input',()=>{st.tag=tagline.value.trim();draw()});
-function group(sel,key,attr){$$(sel).forEach(b=>b.addEventListener('click',()=>{$$(sel).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st[key]=b.dataset[attr];draw();assinatura()}))}
+/* qualquer mexida no simulador mostra a prévia no próprio telão */
+function mostrarSimulacao(){if(simBig.classList.contains('on'))return;simBig.classList.add('on');vid.pause();backBtn.hidden=false;estadoTelao('simulacao')}
+function voltarAnuncio(){simBig.classList.remove('on');backBtn.hidden=true;if(!pausadoPeloUsuario)vid.play().catch(()=>{});estadoTelao(pausadoPeloUsuario?'pausado':'ao-vivo')}
+brand.addEventListener('input',()=>{st.name=brand.value.trim();draw();mostrarSimulacao()});
+tagline.addEventListener('input',()=>{st.tag=tagline.value.trim();draw();mostrarSimulacao()});
+function group(sel,key,attr){$$(sel).forEach(b=>b.addEventListener('click',()=>{$$(sel).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st[key]=b.dataset[attr];draw();assinatura();mostrarSimulacao()}))}
 group('.bgs .opt','bg','bg');group('.cols .opt','c','c');group('.aligns .opt','align','align');
 draw();
-$('#showBtn').onclick=()=>{draw();simBig.classList.add('on');vid.pause();backBtn.hidden=false;pauseBtn.hidden=true;$('#painel').scrollIntoView({behavior:'smooth'})};
-backBtn.onclick=()=>{simBig.classList.remove('on');vid.play();backBtn.hidden=true;pauseBtn.hidden=false;pauseBtn.textContent='Pausar anúncio'};
+backBtn.onclick=voltarAnuncio;
 
 
 /* assinatura: a marca digitada aparece no letreiro, no pico e no fechamento */
@@ -1059,10 +1079,10 @@ mm.add({movimento:'(prefers-reduced-motion: no-preference)',reduz:'(prefers-redu
   rodizio(0);
   /* fundo puxa para o preto quente enquanto o rodízio está na tela */
   ScrollTrigger.create({trigger:'#rodizio',start:'top 60%',end:'bottom 40%',
-    onToggle:s=>gsap.to(document.body,{backgroundColor:s.isActive?'#0c0a06':'#050505',duration:D.destaque,overwrite:true})});
+    onToggle:s=>gsap.to(document.body,{backgroundColor:s.isActive?'#000000':'#050505',duration:D.destaque,overwrite:true})});
 
   /* marca d'água dos passos: desliza devagar contra a rolagem */
-  gsap.fromTo('.marca-agua img',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'#processo',start:'top bottom',end:'bottom top',scrub:.6}});
+  gsap.fromTo('.marca-agua img',{yPercent:-12},{yPercent:12,ease:'none',scrollTrigger:{trigger:'#processo',start:'top bottom',end:'bottom top',scrub:.6}});
 
   /* foto do ponto: aproxima devagar enquanto está na tela; brilho só roda quando visível */
   gsap.fromTo('#pontoCanvas',{scale:1.14,y:14},{scale:1,y:-14,ease:'none',
