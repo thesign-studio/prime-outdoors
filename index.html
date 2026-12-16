@@ -27,206 +27,206 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400;500;600&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050505; --bg2:#0d0d0e; --card:#141416; --line:rgba(255,255,255,.09);
-  --tx:#f4f4f5; --mut:#9a9aa1; --dim:#5d5d63; --gold:#e9b953;
-  --r:22px; --wrap:1180px;
-  /* troque para usar outros arquivos (ex.: assets/fachada.png) */
+  --bg:#050505; --line:rgba(255,255,255,.08);
+  --tx:#f4f4f5; --mut:#a1a1a8; --dim:#6b6b72; --gold:#e9b953; --gold2:#b98a2c;
+  --wrap:1180px;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  /* card com profundidade: luz no topo, degradê e sombra, sem contorno */
+  --depth-bg:linear-gradient(160deg,#1c1c20 0%,#121214 55%,#0c0c0d 100%);
+  --depth-sh:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -28px rgba(0,0,0,.95),0 10px 22px -12px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 16px;font-weight:600}
-.skip:focus{top:12px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,video{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
 section{position:relative;padding:84px 0}
-main,footer{position:relative;z-index:1}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 16px;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-/* tipografia */
-h1,h2,h3,.bignum,.price b,.fq b,.specs b,.sim b{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
-h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1}
-h1{font-size:clamp(3.2rem,8.4vw,7.4rem)}
-h2{font-size:clamp(2.5rem,5.6vw,4.8rem)}
-h3{font-size:1.5rem;letter-spacing:0;line-height:1.15}
-.grad{color:var(--gold)}
-.grey{color:#6e6e74}
-.lead{color:var(--mut);font-size:1.12rem;max-width:520px}
-.eyebrow{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.pill{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+/* tipografia: títulos finos e em maiúsculas */
+h1,h2,h3,.cond{font-family:var(--cond)}
+h1,h2{font-weight:300;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+h1{font-size:clamp(2.6rem,6.2vw,5.6rem);font-weight:200}
+h2{font-size:clamp(2.1rem,4.6vw,4rem)}
+h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
+.gold{color:var(--gold)}
+.dim{color:#5f5f66}
+.lead{color:var(--mut);font-size:1.1rem;max-width:540px;font-weight:300}
+.label{display:block;font-size:.74rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .note{color:#7c7c83;font-size:.86rem}
+.depth{background:var(--depth-bg);box-shadow:var(--depth-sh)}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font-weight:600;font-size:.95rem;transition:background .2s,color .2s;min-height:44px;cursor:pointer;border:0;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:99px;font-weight:500;font-size:.95rem;transition:background .2s,color .2s;cursor:pointer;border:0;font-family:inherit}
 .btn-w{background:#fff;color:#0a0a0a}
 .btn-w:hover{background:var(--gold)}
-.btn-o{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx)}
-.btn-o:hover{background:rgba(255,255,255,.1)}
-.link{font-size:.9rem;font-weight:600;display:inline-flex;gap:8px;align-items:center}
-.link span{transition:transform .25s}.link:hover span{transform:translateX(4px)}
+.btn-o{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--tx)}
+.btn-o:hover{background:rgba(255,255,255,.08)}
 
-/* nav */
-.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:min(1060px,calc(100% - 28px));
-  display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:99px;
-  background:rgba(18,18,20,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
+/* menu */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 28px));
+  display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 22px;border-radius:99px;
+  background:rgba(14,14,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .logo img{height:30px;width:auto}
-.nav ul{display:flex;gap:30px;list-style:none;font-size:.88rem;color:#c9c9ce}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:.9rem;color:#c9c9ce}
 .nav ul a:hover{color:#fff}
-.nav .btn{padding:10px 20px;font-size:.85rem}
-.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;place-items:center}
-.burger svg{width:24px;height:24px;stroke:#fff;stroke-width:1.8;fill:none}
+.nav .btn{min-height:42px;padding:0 20px;font-size:.88rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;place-items:center}
+.burger svg{width:24px;height:24px;stroke:#fff;stroke-width:1.6;fill:none}
 
-/* hero */
-.hero{min-height:78vh;min-height:78svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 0 40px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-1;
-  background:
-   radial-gradient(600px 380px at 50% 30%,rgba(233,185,83,.08),transparent 70%),
-   repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),
-   repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px);
-  mask-image:radial-gradient(ellipse at center,#000 10%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at center,#000 10%,transparent 72%)}
-.hero h1{margin:18px 0 22px}
-.hero .lead{margin:0 auto 30px;text-align:center}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.facts{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:40px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* topo */
+.hero{min-height:84vh;min-height:84svh;display:flex;align-items:flex-end;padding:150px 0 56px}
+.hero h1{margin:6px 0 26px}
+.hero .lead{margin-bottom:32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.facts div{padding:20px 40px 0 0;margin-right:40px}
+.facts b{display:block;font-family:var(--cond);font-weight:300;font-size:2rem;line-height:1}
+.facts span{font-size:.82rem;color:var(--mut)}
 
-/* painel / telão */
-.screen-sec{text-align:center;padding-top:20px}
-.screen-sec h2{margin:14px 0 36px}
-.billboard{max-width:1040px;margin:0 auto;position:relative}
-.panel{aspect-ratio:3/1;border-radius:4px;border:1px solid #2a2a2e;background:#000;padding:8px;box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 0 8px #111}
-.panel-in{width:100%;height:100%;border-radius:0;overflow:hidden;position:relative;background:#000}
-.panel-in video,.panel-in img.poster{width:100%;height:100%;object-fit:cover}
-.panel-in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.5;
-  background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 4px)}
-.sim{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;justify-content:center;padding:0 7%;text-align:left;
-  background:radial-gradient(circle at 80% 50%,rgba(255,255,255,.08),transparent 60%),linear-gradient(120deg,#0a0a0b,#18181b)}
-.sim.on{display:flex}
-.sim small{font-size:clamp(.5rem,1vw,.72rem);letter-spacing:.24em;color:#bdbdc2;text-transform:uppercase}
-.sim b{font-size:clamp(1.8rem,6.4vw,5.4rem);letter-spacing:-.04em;line-height:1;margin:.12em 0;color:var(--simc,var(--gold));text-transform:uppercase;word-break:break-word}
-.sim span{font-size:clamp(.7rem,1.6vw,1.2rem);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.live{position:absolute;top:16px;right:16px;z-index:5;font-size:.66rem;font-weight:700;letter-spacing:.14em;background:#000;border:1px solid #333;padding:6px 12px;border-radius:99px;display:flex;align-items:center;gap:7px}
-.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff3b3b;animation:blink 1.4s infinite}
-.pole{width:30px;height:60px;margin:0 auto;background:linear-gradient(90deg,#0c0c0d,#26262a,#0c0c0d)}
-.panel-ctrl{margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.panel-ctrl .btn{padding:10px 18px;font-size:.82rem}
-@keyframes blink{50%{opacity:.25}}
+/* telão */
+.screen-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.billboard{position:relative}
+.panel{aspect-ratio:3/1;background:#000;padding:8px;box-shadow:0 0 0 1px #1c1c1f,0 50px 120px -40px rgba(0,0,0,1),0 0 120px -40px rgba(233,185,83,.25)}
+.panel-in{width:100%;height:100%;overflow:hidden;position:relative;background:#000}
+.panel-in video{width:100%;height:100%;object-fit:cover}
+.led::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.45;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 1px,transparent 1px 4px)}
+.pole{width:28px;height:56px;margin:0 auto;background:linear-gradient(90deg,#0c0c0d,#26262a,#0c0c0d)}
+.panel-ctrl{display:flex;gap:10px;flex-wrap:wrap}
 
-/* specs */
-.specs{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;max-width:1040px;margin:32px auto 0}
-.specs div{text-align:center}
-.specs b{display:block;font-size:2.4rem;letter-spacing:-.04em;font-weight:600;line-height:1}
-.specs span{color:var(--mut);font-size:.85rem}
+/* arte simulada */
+.sim{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:0 7%;container-type:size;--c:var(--gold)}
+.sim small{font-size:4.2cqh;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.sim b{font-family:var(--cond);font-weight:300;text-transform:uppercase;font-size:30cqh;line-height:.95;letter-spacing:.02em;margin:.1em 0 .14em;color:var(--c);word-break:break-word}
+.sim span{font-size:7cqh;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.sim[data-align="centro"]{align-items:center;text-align:center}
+.sim[data-bg="preto"]{background:radial-gradient(circle at 80% 50%,rgba(255,255,255,.07),transparent 60%),linear-gradient(120deg,#060607,#17171a)}
+.sim[data-bg="noite"]{background:radial-gradient(ellipse 60% 90% at 78% 110%,rgba(233,185,83,.55),transparent 65%),radial-gradient(ellipse 40% 60% at 95% 0%,rgba(120,150,255,.18),transparent 70%),linear-gradient(170deg,#07080c,#151109)}
+.sim[data-bg="dourado"]{background:linear-gradient(115deg,#9c7121,#f3d27c 45%,#c4942f 75%,#8a6219);color:#0a0a0a}
+#simBig{display:none}#simBig.on{display:flex}
 
-/* marquee */
-.marquee{padding:50px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
-.track{display:flex;gap:70px;width:max-content;animation:scroll 36s linear infinite}
-.track span{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;color:#4b4b51;white-space:nowrap}
-.track span:nth-child(odd){color:#77777e}
-@keyframes scroll{to{transform:translateX(-50%)}}
+/* medidas do painel */
+.measure{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:40px}
+.drawing{padding:40px 48px 36px}
+.dw{position:relative;margin:28px 26px 0 0}
+.dw-box{aspect-ratio:3/1;border:1px solid rgba(233,185,83,.7);background:repeating-linear-gradient(90deg,rgba(233,185,83,.07) 0 1px,transparent 1px 12px),repeating-linear-gradient(0deg,rgba(233,185,83,.07) 0 1px,transparent 1px 12px)}
+.dw-w{position:absolute;left:0;right:0;top:-24px;display:flex;align-items:center;gap:10px;font-family:var(--cond);font-weight:300;font-size:1.05rem;color:var(--gold)}
+.dw-w::before,.dw-w::after{content:"";flex:1;height:1px;background:rgba(233,185,83,.5)}
+.dw-h{position:absolute;top:0;bottom:0;right:-26px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--cond);font-weight:300;font-size:1.05rem;color:var(--gold);width:20px}
+.dw-h::before,.dw-h::after{content:"";flex:1;width:1px;background:rgba(233,185,83,.5)}
+.dw-area{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--cond);font-weight:200;font-size:clamp(2rem,4vw,3.4rem);letter-spacing:.04em}
+.specs{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+.spec{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.spec b{font-family:var(--cond);font-weight:300;font-size:2.4rem;line-height:1}
+.spec span{color:var(--mut);font-size:.92rem;text-align:right}
 
 /* simulador */
-.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.sim-grid h2{margin:14px 0 18px}
-.sim-box{padding:30px;background:var(--card)}
-.sim-box label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
-.row{display:flex;gap:10px}
-.field{flex:1;background:#1c1c1f;border:1px solid transparent;border-radius:0;padding:15px 18px;color:var(--tx);font-family:inherit;font-size:.95rem;min-width:0}
-.field:focus{outline:none;border-color:#555}
-.swatches{display:flex;gap:12px;margin:26px 0 8px}
-.sw{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
-.sw.on{outline-color:#fff}
-.sim-box .actions{display:flex;gap:18px;align-items:center;margin-top:26px;flex-wrap:wrap}
-.mini{margin-top:22px;aspect-ratio:3/1;position:relative;overflow:hidden}
-.mini .sim{display:flex}
-.mini .sim b{font-size:clamp(1.3rem,3vw,2.5rem)}
-.mini .sim small{font-size:.58rem}
-.mini .sim span{font-size:.7rem}
+.sim-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:36px;align-items:start}
+.stage{padding:34px}
+.stage .panel{box-shadow:0 0 0 1px #1c1c1f,0 30px 60px -30px #000}
+.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.ctrl{padding:30px;display:flex;flex-direction:column;gap:24px}
+.ctrl .label{color:var(--mut);margin-bottom:10px}
+.field{width:100%;background:#0b0b0c;border:1px solid transparent;border-radius:0;padding:14px 16px;color:var(--tx);font-family:inherit;font-size:1rem;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.field:focus{outline:none;border-color:rgba(233,185,83,.5)}
+.opts{display:grid;gap:8px}
+.opts.bgs{grid-template-columns:repeat(3,1fr)}
+.opts.cols{grid-template-columns:repeat(5,1fr)}
+.opts.aligns{grid-template-columns:1fr 1fr}
+.opt{background:#0b0b0c;border:0;color:var(--mut);font-family:inherit;font-size:.82rem;cursor:pointer;padding:8px;min-height:44px;display:flex;flex-direction:column;gap:7px;align-items:stretch;text-align:left;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);transition:box-shadow .2s,color .2s}
+.opt:hover{color:#fff}
+.opt[aria-pressed="true"]{color:#fff;box-shadow:inset 0 0 0 1px var(--gold),0 0 0 3px rgba(233,185,83,.12)}
+.opt .thumb{aspect-ratio:3/1;position:relative;overflow:hidden}
+.opt .thumb .sim{padding:0 8%}
+.opt .chip{height:22px}
+.opts.aligns .opt{align-items:center;justify-content:center;flex-direction:row}
 
-/* frase */
-.pain{text-align:center}
-.pain h2{max-width:900px;margin:0 auto}
-.pain h2 em{font-style:normal;color:var(--dim)}
+/* frase da esquina */
+.pain{padding-bottom:24px}
+.pain h2{max-width:1100px}
 
 /* planos */
-.plans-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px;flex-wrap:wrap}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.plan{padding:30px;background:var(--card);display:flex;flex-direction:column;position:relative}
-.plan.best{background:#1d1a12}
-.plan .badge{position:absolute;top:22px;right:22px;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;background:var(--gold);color:#111}
-.plan small{font-size:.7rem;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
-.plan h3{font-size:1.9rem;margin:10px 0 8px;letter-spacing:-.03em}
-.plan p{color:var(--mut);font-size:.94rem}
-.price{margin:22px 0 4px;display:flex;align-items:baseline;gap:6px}
-.price i{font-style:normal;color:var(--mut);font-size:1rem}
-.price b{font-size:3.6rem;letter-spacing:-.05em;line-height:1;font-weight:600}
-.plan ul{list-style:none;color:var(--mut);font-size:.9rem;margin:14px 0 24px;display:flex;flex-direction:column;gap:4px}
-.plan .btn{margin-top:auto;justify-content:center}
-.extra{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 26px;background:var(--card)}
-.check{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600}
+.plans-sec{padding-top:24px}
+.plans-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px;flex-wrap:wrap}
+.plans{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
+.periods{display:flex;flex-direction:column;gap:12px}
+.period{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 20px;padding:26px 30px;cursor:pointer;border:0;text-align:left;color:var(--tx);font-family:inherit;background:var(--depth-bg);box-shadow:var(--depth-sh);transition:transform .2s,box-shadow .2s}
+.period:hover{transform:translateX(4px)}
+.period::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .2s}
+.period[aria-pressed="true"]{background:linear-gradient(160deg,#2a2416 0%,#17150f 60%,#0e0d0a 100%)}
+.period[aria-pressed="true"]::before{background:var(--gold)}
+.period h3{font-size:1.9rem;font-weight:300;text-transform:uppercase}
+.period p{color:var(--mut);font-size:.92rem;grid-column:1}
+.period .pp{grid-row:1/3;grid-column:2;text-align:right;font-family:var(--cond);font-weight:300;font-size:2.4rem;line-height:1}
+.period .pp small{display:block;font-family:"Barlow",sans-serif;font-size:.78rem;color:var(--mut);margin-top:6px}
+.tag{display:inline-block;margin-left:10px;vertical-align:middle;font-family:"Barlow",sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;background:var(--gold);color:#111}
+.summary{padding:36px 38px;display:flex;flex-direction:column}
+.summary .big{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}
+.summary .big i{font-style:normal;color:var(--mut)}
+.summary .big b{font-family:var(--cond);font-weight:200;font-size:clamp(4.2rem,8vw,6.4rem);line-height:.9;color:var(--gold)}
+.rows{margin:24px 0;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.rows dt{color:var(--mut)}
+.rows dd{font-weight:500;text-align:right;white-space:nowrap}
+.rows .save dd{color:var(--gold)}
+.check{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:500;margin-bottom:24px}
 .check input{width:20px;height:20px;accent-color:var(--gold)}
+.summary .btn{width:100%}
+.summary .note{margin-top:14px}
 
 /* o ponto */
-.ponto-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-.ponto-img{overflow:hidden;position:relative}
-.ponto-img img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.ponto-img span{position:absolute;left:16px;bottom:16px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.75);padding:7px 12px}
-.ponto-grid h2{margin:14px 0 18px}
-.svc{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.ponto-grid{display:grid;grid-template-columns:minmax(0,480px) 1fr;gap:64px;align-items:center}
+.ponto-img img{width:100%;height:auto;box-shadow:var(--depth-sh)}
+.ponto-img p{margin-top:12px}
+.ponto-grid h2{margin-bottom:18px}
+.svc{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .svc:last-of-type{border-bottom:1px solid var(--line)}
-.svc small{font-size:.7rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
-.svc b{font-size:1.15rem;font-weight:600}
-.specs-list{margin:26px 0 28px}
+.svc small{font-size:.72rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.svc b{font-weight:500}
+.specs-list{margin:24px 0 28px}
 
-/* processo */
-.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.process-left{position:sticky;top:130px;align-self:start}
-.process-left h2{margin:14px 0 28px}
-.bignum{font-size:clamp(6rem,13vw,10rem);font-weight:700;letter-spacing:-.06em;line-height:.9}
-.bar{height:2px;background:var(--line);width:220px;margin-top:30px;position:relative}
-.bar i{position:absolute;left:0;top:0;height:100%;background:var(--gold);width:33%;transition:width .5s}
-.steps{display:flex;flex-direction:column;gap:10px;padding:20px 0}
-.step{padding:30px;background:var(--card);opacity:.35;transition:opacity .5s}
-.step.on{opacity:1}
-.step small{font-size:.68rem;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
-.step h3{font-size:1.7rem;margin:10px 0 10px;letter-spacing:-.03em}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.step{padding:32px 30px 34px}
+.step .n{display:block;font-family:var(--cond);font-weight:200;font-size:3.4rem;line-height:1;color:var(--gold);margin-bottom:26px}
+.step h3{margin-bottom:10px}
 .step p{color:var(--mut);font-size:.95rem}
 
 /* frequência */
-.freq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:32px}
-.fq{padding:28px;background:var(--card)}
-.fq b{display:block;font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-.05em;line-height:1;font-weight:600;margin-bottom:14px}
+.freq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.fq{padding:28px}
+.fq b{display:block;font-family:var(--cond);font-weight:200;font-size:clamp(2.8rem,4.4vw,3.8rem);line-height:1;margin-bottom:14px}
 .fq p{color:var(--mut);font-size:.92rem}
 .freq-note{margin-top:16px}
 
-/* faq */
-.faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
+/* dúvidas */
+.faq-list{margin-top:28px;max-width:900px}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 details:first-child{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:1.08rem}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:500;font-size:1.08rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:400;font-size:1.4rem;line-height:1;transition:transform .3s;color:var(--mut)}
+summary::after{content:"+";font-weight:300;font-size:1.4rem;line-height:1;transition:transform .3s;color:var(--mut)}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mut);margin-top:14px;max-width:560px}
+details p{color:var(--mut);margin-top:12px;max-width:640px}
 
-/* cta */
-.cta{text-align:center;overflow:hidden}
-.cta h2{font-size:clamp(2.6rem,6.4vw,5.4rem);max-width:980px;margin:14px auto 18px}
-.cta .lead{margin:0 auto 28px;text-align:center}
-.cta .who{margin-top:14px}
-
-/* form */
-.form{max-width:620px;margin:40px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
-.form .field{width:100%}
-.form textarea{grid-column:1/-1;min-height:110px;resize:vertical}
+/* chamada final */
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:stretch}
+.cta-box{padding:36px 38px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.cta-box .who{color:var(--mut)}
+.form{padding:36px 38px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form textarea{grid-column:1/-1;min-height:100px;resize:vertical}
 .form select{grid-column:1/-1}
-.form .btn{grid-column:1/-1;justify-content:center}
+.form .btn{grid-column:1/-1}
 
-/* footer */
+/* rodapé */
 footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
 .f-grid .ft{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:18px;font-weight:600}
@@ -236,45 +236,41 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .f-bottom{display:flex;justify-content:space-between;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);color:var(--dim);font-size:.82rem;flex-wrap:wrap;gap:12px}
 
 /* whatsapp flutuante */
-.wa{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:99px;background:rgba(18,18,20,.85);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:.82rem;font-weight:600}
+.wa{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:99px;background:rgba(18,18,20,.88);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.5);font-size:.82rem;font-weight:500;transition:opacity .3s}
+.wa.off{opacity:0;pointer-events:none}
 .wa b{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .wa svg{width:18px;height:18px;fill:#0a0a0a}
 .wa .dot{width:7px;height:7px;border-radius:50%;background:#3ddc84}
-.wa{transition:opacity .3s}
-.wa.off{opacity:0;pointer-events:none}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* responsivo */
+/* celular */
 @media (max-width:900px){
   section{padding:56px 0}
   .nav ul,.nav .btn{display:none}
   .burger{display:grid}
   .nav.open{border-radius:26px;flex-wrap:wrap}
   .nav.open .burger{order:1}
-  .nav.open ul{order:2}
-  .nav.open .btn{order:3}
-  .nav.open ul{display:flex;flex-direction:column;width:100%;gap:18px;padding:20px 0 10px}
-  .nav.open .btn{display:inline-flex;margin:0 0 10px}
-  .plans,.freq{grid-template-columns:1fr}
-  .specs{gap:28px}
-
-
+  .nav.open ul{order:2;display:flex;flex-direction:column;width:100%;gap:18px;padding:20px 0 10px}
+  .nav.open .btn{order:3;display:inline-flex;margin:0 0 10px}
+  .hero{min-height:auto;padding:130px 0 40px}
+  .facts div{padding-right:0;margin-right:28px}
+  .measure,.sim-grid,.plans,.ponto-grid,.cta-grid{grid-template-columns:1fr}
+  .drawing{padding:34px 40px 28px 22px}
+  .steps{grid-template-columns:1fr}
   .freq{grid-template-columns:1fr 1fr}
-  .sim-grid,.ponto-grid,.process-grid,.faq-grid{grid-template-columns:1fr;gap:50px}
-  .svc{grid-template-columns:1fr;gap:6px}
-  .process-left{position:static}
-  .bignum,.bar{display:none}
-  .step{opacity:1}
+  .stage,.ctrl,.summary,.cta-box,.form{padding:24px}
+  .period{padding:22px}
+  .form{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr;gap:4px}
   .f-grid{grid-template-columns:1fr 1fr}
   .f-grid > div:first-child{grid-column:1/-1}
-  .form{grid-template-columns:1fr}
-  .facts{gap:16px}
+  .pain{padding-bottom:16px}
+  .plans-sec{padding-top:16px}
 }
 </style>
 </head>
 <body>
-
 <a class="skip" href="#topo">Pular para o conteúdo</a>
 <header>
 <nav class="nav" id="nav" aria-label="Menu principal">
@@ -293,72 +289,115 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 
 <main id="topo">
 
-<!-- HERO -->
+<!-- TOPO -->
 <section class="hero">
-
   <div class="wrap">
-    <span class="pill">A cidade é o palco. O destaque é seu.</span>
-    <h1>Sua marca no telão de LED.<br><span class="grad">A partir de R$ 390 por mês.</span></h1>
+    <span class="label">A cidade é o palco. O destaque é seu.</span>
+    <h1>Sua marca no telão de LED.<br><span class="gold">A partir de R$ 390 por mês.</span></h1>
     <p class="lead">Painel de 6 × 2 m numa esquina de movimento. Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
     <div class="ctas">
       <a href="#simular" class="btn btn-w">Simule sua marca</a>
       <a href="#planos" class="btn btn-o">Ver planos e preços</a>
     </div>
-    <div class="facts"><span>Painel 6 × 2 m</span><span>12 m² de LED</span><span>Anúncios de 10 segundos</span></div>
+    <div class="facts">
+      <div><b>6 × 2 m</b><span>Painel de LED</span></div>
+      <div><b>10 s</b><span>Por anúncio</span></div>
+      <div><b>12 h</b><span>Ligado por dia</span></div>
+    </div>
   </div>
 </section>
 
-<!-- O PAINEL -->
-<section class="screen-sec" id="painel">
+<!-- O TELÃO -->
+<section id="painel" style="padding-top:24px">
   <div class="wrap">
-    <span class="pill">O telão</span>
-    <h2>Se você está vendo,<br><span class="grey">todo mundo está vendo.</span></h2>
+    <div class="screen-head">
+      <div>
+        <span class="label">O telão</span>
+        <h2>Se você está vendo, <span class="dim">todo mundo está vendo.</span></h2>
+      </div>
+      <div class="panel-ctrl">
+        <button class="btn btn-o" id="pauseBtn" type="button">Pausar anúncio</button>
+        <button class="btn btn-o" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
+      </div>
+    </div>
     <div class="billboard">
-      <div class="panel"><div class="panel-in" id="telao">
-                <video id="campanha" autoplay muted loop playsinline poster="assets/prime-campanha.webp" aria-label="Se você está vendo, todo mundo está vendo. PRIME OUTDOORS.">
+      <div class="panel"><div class="panel-in led" id="telao">
+        <video id="campanha" autoplay muted loop playsinline poster="assets/prime-campanha.webp" aria-label="Se você está vendo, todo mundo está vendo. PRIME OUTDOORS.">
           <source src="assets/prime-campanha.mp4" type="video/mp4">
         </video>
-        <div class="sim" id="simBig"><small>PRIME OUTDOORS</small><b class="simName">Sua marca</b><span>Em grande escala.</span></div>
+        <div class="sim" id="simBig"><small>PRIME OUTDOORS</small><b class="simName">Sua marca</b><span class="simTag">Em grande escala.</span></div>
       </div></div>
       <div class="pole"></div>
     </div>
-    <div class="panel-ctrl">
-      <button class="btn btn-o" id="pauseBtn" type="button">Pausar anúncio</button>
-      <button class="btn btn-o" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
-    </div>
-    <div class="specs">
-      <div><b>6 × 2 m</b><span>Largura × altura</span></div>
-      <div><b>12 m²</b><span>Área em LED</span></div>
-      <div><b>10 s</b><span>Tempo do anúncio</span></div>
+
+    <div class="measure">
+      <div class="drawing depth">
+        <span class="label">Medidas do painel</span>
+        <div class="dw" aria-label="Painel de 6 metros de largura por 2 metros de altura, 12 metros quadrados">
+          <div class="dw-w">6 m</div>
+          <div class="dw-box"></div>
+          <div class="dw-area">12 m²</div>
+          <div class="dw-h">2 m</div>
+        </div>
+      </div>
+      <div class="specs">
+        <div class="spec depth"><b>12 m²</b><span>Área em LED,<br>painel plano</span></div>
+        <div class="spec depth"><b>10 s</b><span>Duração de<br>cada anúncio</span></div>
+        <div class="spec depth"><b>3:1</b><span>Formato da arte<br>(largura × altura)</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SIMULAR -->
+<!-- SIMULADOR -->
 <section id="simular">
-  <div class="wrap sim-grid">
-    <div>
-      <span class="eyebrow">Simulador</span>
-      <h2>O próximo destaque<br><span class="grad">pode ser você.</span></h2>
-      <p class="lead">Digite o nome da sua marca, escolha a cor e veja como ela fica no painel.</p>
-    </div>
-    <div class="sim-box">
-      <label for="brand">Nome da sua marca</label>
-      <div class="row">
-        <input class="field" id="brand" maxlength="22" placeholder="Sua marca aqui" autocomplete="off">
+  <div class="wrap">
+    <span class="label">Simulador</span>
+    <h2>O próximo destaque <span class="gold">pode ser você.</span></h2>
+    <div class="sim-grid">
+      <div class="stage depth">
+        <div class="panel"><div class="panel-in led">
+          <div class="sim" id="simPreview"><small>PRIME OUTDOORS</small><b class="simName">Sua marca</b><span class="simTag">Em grande escala.</span></div>
+        </div></div>
+        <div class="stage-foot">
+          <span class="note">Simulação ilustrativa. Criação de arte contratada à parte.</span>
+          <button class="btn btn-w" id="showBtn" type="button">Ver no telão</button>
+        </div>
       </div>
-      <label style="margin-top:24px">Escolha a cor</label>
-      <div class="swatches" role="radiogroup" aria-label="Cor da marca">
-        <button class="sw on" style="background:#e9b953" data-c="#e9b953" aria-label="Dourado" type="button"></button>
-        <button class="sw" style="background:#5fd38d" data-c="#5fd38d" aria-label="Verde" type="button"></button>
-        <button class="sw" style="background:#6f9bff" data-c="#6f9bff" aria-label="Azul" type="button"></button>
-        <button class="sw" style="background:#ff7d8f" data-c="#ff7d8f" aria-label="Rosa" type="button"></button>
-        <button class="sw" style="background:#f4f4f5" data-c="#f4f4f5" aria-label="Branco" type="button"></button>
-      </div>
-      <div class="mini"><div class="sim"><small>Prévia do seu anúncio · 3:1</small><b class="simName">Sua marca</b><span>Em grande escala.</span></div></div>
-      <div class="actions">
-        <button class="btn btn-w" id="showBtn" type="button">Ver no telão</button>
-        <span class="note">Simulação ilustrativa. Criação de arte contratada à parte.</span>
+      <div class="ctrl depth">
+        <div>
+          <label class="label" for="brand">Nome da sua marca</label>
+          <input class="field" id="brand" maxlength="20" placeholder="Sua marca aqui" autocomplete="off">
+        </div>
+        <div>
+          <label class="label" for="tagline">Frase</label>
+          <input class="field" id="tagline" maxlength="34" placeholder="Em grande escala." autocomplete="off">
+        </div>
+        <div>
+          <span class="label" id="lbBg">Fundo</span>
+          <div class="opts bgs" role="group" aria-labelledby="lbBg">
+            <button class="opt" type="button" data-bg="preto" aria-pressed="true"><span class="thumb"><span class="sim" data-bg="preto"></span></span>Preto</button>
+            <button class="opt" type="button" data-bg="noite" aria-pressed="false"><span class="thumb"><span class="sim" data-bg="noite"></span></span>Noite</button>
+            <button class="opt" type="button" data-bg="dourado" aria-pressed="false"><span class="thumb"><span class="sim" data-bg="dourado"></span></span>Dourado</button>
+          </div>
+        </div>
+        <div>
+          <span class="label" id="lbCor">Cor do nome</span>
+          <div class="opts cols" role="group" aria-labelledby="lbCor">
+            <button class="opt" type="button" data-c="#e9b953" aria-pressed="true"><span class="chip" style="background:#e9b953"></span>Ouro</button>
+            <button class="opt" type="button" data-c="#f4f4f5" aria-pressed="false"><span class="chip" style="background:#f4f4f5"></span>Branco</button>
+            <button class="opt" type="button" data-c="#0a0a0a" aria-pressed="false"><span class="chip" style="background:#0a0a0a;box-shadow:inset 0 0 0 1px #333"></span>Preto</button>
+            <button class="opt" type="button" data-c="#5fd38d" aria-pressed="false"><span class="chip" style="background:#5fd38d"></span>Verde</button>
+            <button class="opt" type="button" data-c="#ff6b6b" aria-pressed="false"><span class="chip" style="background:#ff6b6b"></span>Vermelho</button>
+          </div>
+        </div>
+        <div>
+          <span class="label" id="lbAl">Posição do texto</span>
+          <div class="opts aligns" role="group" aria-labelledby="lbAl">
+            <button class="opt" type="button" data-align="esquerda" aria-pressed="true">À esquerda</button>
+            <button class="opt" type="button" data-align="centro" aria-pressed="false">Centralizado</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -367,41 +406,36 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <!-- FRASE -->
 <section class="pain">
   <div class="wrap">
-    <h2>Quem passa pela esquina <em>vê sua marca</em> <span class="grad">a cada 6 minutos e 40 segundos.</span></h2>
+    <h2>Quem passa pela esquina vê sua marca <span class="gold">a cada 6 minutos e 40 segundos.</span></h2>
   </div>
 </section>
 
 <!-- PLANOS -->
-<section id="planos">
+<section id="planos" class="plans-sec">
   <div class="wrap">
     <div class="plans-head">
-      <h2>Seu espaço.<br><span class="grad">Seu plano.</span></h2>
-      <span class="eyebrow">Planos de veiculação</span>
+      <h2>Seu espaço. <span class="gold">Seu plano.</span></h2>
+      <span class="note">Valores por mês de veiculação.</span>
     </div>
     <div class="plans">
-      <div class="plan">
-        <small>1 mês</small><h3>Mensal</h3><p>Flexibilidade para começar.</p>
-        <div class="price"><i>R$</i><b>590</b><i>/mês</i></div>
-        <ul><li>Anúncio de 10 segundos</li><li>Veiculação por 1 mês</li></ul>
-        <a class="btn btn-o plan-btn" data-plano="Mensal (R$ 590/mês, 1 mês)" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Mensal%20%28R%24%20590/m%C3%AAs%2C%201%20m%C3%AAs%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Escolher mensal</a>
+      <div class="periods" role="group" aria-label="Escolha o período">
+        <button class="period" type="button" data-p="mensal" aria-pressed="false"><h3>Mensal</h3><p>Flexibilidade para começar. 1 mês.</p><span class="pp">R$ 590<small>por mês</small></span></button>
+        <button class="period" type="button" data-p="trimestral" aria-pressed="false"><h3>Trimestral</h3><p>Mais tempo para ser lembrado. 3 meses.</p><span class="pp">R$ 490<small>por mês</small></span></button>
+        <button class="period" type="button" data-p="semestral" aria-pressed="true"><h3>Semestral <span class="tag">Melhor valor mensal</span></h3><p>Continuidade para sua marca. 6 meses.</p><span class="pp">R$ 390<small>por mês</small></span></button>
       </div>
-      <div class="plan">
-        <small>3 meses</small><h3>Trimestral</h3><p>Mais tempo para ser lembrado.</p>
-        <div class="price"><i>R$</i><b>490</b><i>/mês</i></div>
-        <ul><li>Anúncio de 10 segundos</li><li>Veiculação por 3 meses</li></ul>
-        <a class="btn btn-o plan-btn" data-plano="Trimestral (R$ 490/mês, 3 meses)" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Trimestral%20%28R%24%20490/m%C3%AAs%2C%203%20meses%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Escolher trimestral</a>
+      <div class="summary depth" aria-live="polite">
+        <span class="label" id="sName">Plano semestral</span>
+        <div class="big"><i>R$</i><b id="sPrice">390</b><i>/mês</i></div>
+        <dl class="rows">
+          <div><dt>Período</dt><dd id="sMonths">6 meses</dd></div>
+          <div><dt>Total da veiculação</dt><dd id="sTotal">R$ 2.340</dd></div>
+          <div class="save" id="sSaveRow"><dt>Economia em relação ao mensal</dt><dd id="sSave">R$ 1.200</dd></div>
+          <div><dt>Exibições previstas no período</dt><dd id="sShows">cerca de 19.440</dd></div>
+        </dl>
+        <label class="check"><input type="checkbox" id="addArt"> Incluir criação da arte por R$ 80</label>
+        <a class="btn btn-w" id="sBtn" href="https://wa.me/5519997179097" target="_blank" rel="noopener noreferrer">Reservar o plano semestral pelo WhatsApp</a>
+        <p class="note">Anúncio de 10 segundos. Exibições previstas com o painel ligado 12 horas por dia; a programação efetiva pode alterar a frequência.</p>
       </div>
-      <div class="plan best">
-        <span class="badge">Melhor valor mensal</span>
-        <small>6 meses</small><h3>Semestral</h3><p>Continuidade para sua marca.</p>
-        <div class="price"><i>R$</i><b class="grad">390</b><i>/mês</i></div>
-        <ul><li>Anúncio de 10 segundos</li><li>Veiculação por 6 meses</li></ul>
-        <a class="btn btn-w plan-btn" data-plano="Semestral (R$ 390/mês, 6 meses)" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20interesse%20no%20plano%20Semestral%20%28R%24%20390/m%C3%AAs%2C%206%20meses%29%20do%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">Escolher semestral</a>
-      </div>
-    </div>
-    <div class="extra">
-      <label class="check"><input type="checkbox" id="addArt"> Precisa da arte? Incluir criação por R$ 80.</label>
-      <span class="note">Valores por mês de veiculação. Criação opcional, cobrada separadamente.</span>
     </div>
   </div>
 </section>
@@ -409,16 +443,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <!-- O PONTO -->
 <section id="ponto">
   <div class="wrap ponto-grid">
-    <div>
-      <div class="ponto-img">
-        <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI, em simulação de acabamento" width="1000" height="1333" loading="lazy">
-        <span>O ponto / Prime Outdoors</span>
-      </div>
-      <p class="note" style="margin-top:12px">Visualização ilustrativa do acabamento da fachada.</p>
+    <div class="ponto-img">
+      <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI, em simulação de acabamento" width="1000" height="1333" loading="lazy">
+      <p class="note">Visualização ilustrativa do acabamento da fachada.</p>
     </div>
     <div>
-      <span class="eyebrow">Do digital para a rua</span>
-      <h2>Faça seu<br><span class="grad">orçamento.</span></h2>
+      <span class="label">Do digital para a rua</span>
+      <h2>Faça seu <span class="gold">orçamento.</span></h2>
       <p class="lead">Uma esquina. Várias oportunidades de ser visto. Um painel plano de grande formato para colocar sua marca na paisagem da cidade.</p>
       <div class="specs-list">
         <div class="svc"><small>Formato do painel</small><b>6 m de largura × 2 m de altura</b></div>
@@ -430,46 +461,40 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   </div>
 </section>
 
-<!-- PROCESSO -->
+<!-- PASSOS -->
 <section id="processo">
-  <div class="wrap process-grid">
-    <div class="process-left">
-      <span class="eyebrow">Da ideia à rua</span>
-      <h2>Simples de começar.<br><span class="grad">Grande para aparecer.</span></h2>
-      <div class="bignum grey" id="bignum">01</div>
-      <div class="bar"><i id="bar"></i></div>
-    </div>
+  <div class="wrap">
+    <span class="label">Da ideia à rua</span>
+    <h2>Simples de começar. <span class="gold">Grande para aparecer.</span></h2>
     <div class="steps">
-      <div class="step" data-n="01"><small>Plano</small><h3>Escolha seu espaço.</h3><p>Escolha por quanto tempo veicular seu anúncio de 10 segundos: 1, 3 ou 6 meses.</p></div>
-      <div class="step" data-n="02"><small>Arte</small><h3>Dê vida à sua ideia.</h3><p>Envie sua arte pronta ou contrate a criação com a PRIME por R$ 80.</p></div>
-      <div class="step" data-n="03"><small>No ar</small><h3>Prepare-se para aparecer.</h3><p>Confirme os detalhes e a disponibilidade de veiculação com o nosso consultor.</p></div>
+      <div class="step depth"><span class="n">01</span><h3>Escolha seu espaço</h3><p>Escolha por quanto tempo veicular seu anúncio de 10 segundos: 1, 3 ou 6 meses.</p></div>
+      <div class="step depth"><span class="n">02</span><h3>Dê vida à sua ideia</h3><p>Envie sua arte pronta ou contrate a criação com a PRIME por R$ 80.</p></div>
+      <div class="step depth"><span class="n">03</span><h3>Prepare-se para aparecer</h3><p>Confirme os detalhes e a disponibilidade de veiculação com o nosso consultor.</p></div>
     </div>
   </div>
 </section>
 
 <!-- FREQUÊNCIA -->
-<section>
+<section style="padding-top:24px">
   <div class="wrap">
-    <span class="eyebrow">Frequência do anúncio</span>
-    <h2 style="margin-top:14px">Sua marca na tela<br><span class="grad">12 horas por dia.</span></h2>
+    <span class="label">Frequência do anúncio</span>
+    <h2>Sua marca na tela <span class="gold">12 horas por dia.</span></h2>
     <div class="freq">
-      <div class="fq"><b>6min40</b><p>É o intervalo aproximado entre uma exibição e outra no rodízio.</p></div>
-      <div class="fq"><b>108</b><p>exibições por dia, com o painel ligado 12 horas.</p></div>
-      <div class="fq"><b class="grad">3.240</b><p>exibições previstas em 30 dias de veiculação.</p></div>
-      <div class="fq"><b>9 h</b><p>de presença da sua marca na tela por mês.</p></div>
+      <div class="fq depth"><b>6min40</b><p>É o intervalo aproximado entre uma exibição e outra no rodízio.</p></div>
+      <div class="fq depth"><b>108</b><p>exibições por dia, com o painel ligado 12 horas.</p></div>
+      <div class="fq depth"><b class="gold">3.240</b><p>exibições previstas em 30 dias de veiculação.</p></div>
+      <div class="fq depth"><b>9 h</b><p>de presença da sua marca na tela por mês.</p></div>
     </div>
     <p class="note freq-note">Estimativa para 40 anúncios de 10 segundos em sequência, sem intervalos. A programação efetiva pode alterar a frequência.</p>
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq">
-  <div class="wrap faq-grid">
-    <div>
-      <span class="eyebrow">Dúvidas</span>
-      <h2 style="margin-top:14px">Perguntas de quem<br><span class="grad">vai anunciar.</span></h2>
-    </div>
-    <div>
+<!-- DÚVIDAS -->
+<section id="faq" style="padding-top:24px">
+  <div class="wrap">
+    <span class="label">Dúvidas</span>
+    <h2>Perguntas de quem <span class="gold">vai anunciar.</span></h2>
+    <div class="faq-list">
       <details><summary>Quanto tempo dura o anúncio?</summary><p>Cada anúncio tem 10 segundos e entra no rodízio do painel, aparecendo aproximadamente a cada 6 minutos e 40 segundos.</p></details>
       <details><summary>Quantas vezes minha marca aparece?</summary><p>A previsão é de 108 exibições por dia e 3.240 em 30 dias, com o painel ligado 12 horas por dia. A programação efetiva pode alterar a frequência.</p></details>
       <details><summary>Qual o tamanho do painel?</summary><p>É um painel plano de LED com 6 m de largura por 2 m de altura, somando 12 m² de tela.</p></details>
@@ -480,29 +505,32 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   </div>
 </section>
 
-<!-- CTA + FORM -->
-<section class="cta" id="contato">
+<!-- CHAMADA FINAL -->
+<section id="contato" style="padding-top:24px">
   <div class="wrap">
-    <span class="pill">Sua próxima campanha começa aqui</span>
-    <h2>Coloque sua marca<br><span class="grad">em cena.</span></h2>
-    <p class="lead">Quer reservar um espaço ou tirar dúvidas sobre os planos?</p>
-    <div class="ctas">
-      <a href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando!%20Quero%20saber%20sobre%20anunciar%20no%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer" class="btn btn-w">Fale com nosso consultor</a>
-      <a href="#form" class="btn btn-o">Preencher o pedido</a>
+    <span class="label">Sua próxima campanha começa aqui</span>
+    <h2>Coloque sua marca <span class="gold">em cena.</span></h2>
+    <div class="cta-grid">
+      <div class="cta-box depth">
+        <p class="lead">Quer reservar um espaço ou tirar dúvidas sobre os planos? Fale direto com o consultor.</p>
+        <div>
+          <a href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando!%20Quero%20saber%20sobre%20anunciar%20no%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer" class="btn btn-w">Falar com o consultor no WhatsApp</a>
+          <p class="who" style="margin-top:14px">WhatsApp do Fernando · (19) 99717-9097</p>
+        </div>
+      </div>
+      <form class="form depth" id="form">
+        <input class="field" name="nome" required placeholder="Seu nome" aria-label="Nome">
+        <input class="field" name="marca" placeholder="Nome da sua marca" aria-label="Marca">
+        <select class="field" name="plano" aria-label="Plano">
+          <option>Mensal (R$ 590/mês, 1 mês)</option>
+          <option>Trimestral (R$ 490/mês, 3 meses)</option>
+          <option selected>Semestral (R$ 390/mês, 6 meses)</option>
+          <option>Ainda não sei, quero ajuda</option>
+        </select>
+        <textarea class="field" name="msg" placeholder="Alguma dúvida ou detalhe da campanha?" aria-label="Mensagem"></textarea>
+        <button class="btn btn-o" type="submit">Enviar pedido pelo WhatsApp</button>
+      </form>
     </div>
-    <p class="note who">WhatsApp do Fernando · (19) 99717-9097</p>
-    <form class="form" id="form">
-      <input class="field" name="nome" required placeholder="Seu nome" aria-label="Nome">
-      <input class="field" name="marca" placeholder="Nome da sua marca" aria-label="Marca">
-      <select class="field" name="plano" id="planoSel" aria-label="Plano">
-        <option>Mensal (R$ 590/mês, 1 mês)</option>
-        <option>Trimestral (R$ 490/mês, 3 meses)</option>
-        <option selected>Semestral (R$ 390/mês, 6 meses)</option>
-        <option>Ainda não sei, quero ajuda</option>
-      </select>
-      <textarea class="field" name="msg" placeholder="Alguma dúvida ou detalhe da campanha?" aria-label="Mensagem"></textarea>
-      <button class="btn btn-w" type="submit">Enviar pelo WhatsApp</button>
-    </form>
   </div>
 </section>
 
@@ -515,7 +543,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
       <div><p class="ft">Navegação</p><ul><li><a href="#painel">O painel</a></li><li><a href="#simular">Simular</a></li><li><a href="#planos">Planos</a></li><li><a href="#ponto">O ponto</a></li></ul></div>
       <div><p class="ft">Contato</p><ul><li><a href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando!%20Quero%20saber%20sobre%20anunciar%20no%20painel%20de%20LED%20da%20PRIME%20OUTDOORS." target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li>Fernando</li><li>(19) 99717-9097</li></ul></div>
     </div>
-    <div class="f-bottom"><span>PRIME OUTDOORS © <span id="ano"></span></span><span>Mídia em LED. Presença em grande escala.</span></div>
+    <div class="f-bottom"><span>PRIME OUTDOORS © <span id="ano">2026</span></span><span>Mídia em LED. Presença em grande escala.</span></div>
   </div>
 </footer>
 
@@ -524,56 +552,69 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <script>
 const WA='5519997179097';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-document.getElementById('ano').textContent=new Date().getFullYear();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#ano').textContent=new Date().getFullYear();
+
+/* menu no celular */
+const navEl=$('#nav'),burger=$('.burger');
+burger.addEventListener('click',()=>{const o=navEl.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+$$('.nav ul a,.nav .btn').forEach(a=>a.addEventListener('click',()=>{navEl.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
 
 /* botão do WhatsApp some no contato e no rodapé */
-const waBtn=document.querySelector('.wa'),hide=new Set();
+const waBtn=$('.wa'),hide=new Set();
 const wo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hide.add(e.target):hide.delete(e.target));waBtn.classList.toggle('off',hide.size>0)},{threshold:.15});
-['contato'].forEach(id=>wo.observe(document.getElementById(id)));wo.observe(document.querySelector('footer'));
+wo.observe($('#contato'));wo.observe($('footer'));
 
-/* processo */
-const steps=[...document.querySelectorAll('.step')],num=document.getElementById('bignum'),bar=document.getElementById('bar');
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.remove('on'));e.target.classList.add('on');num.textContent=e.target.dataset.n;bar.style.width=(steps.indexOf(e.target)+1)/steps.length*100+'%'}}),{rootMargin:'-45% 0px -45% 0px'});
-steps.forEach(s=>so.observe(s));steps[0].classList.add('on');
-
-/* menu mobile */
-const navEl=document.getElementById('nav'),burger=document.querySelector('.burger');
-burger.addEventListener('click',()=>{const o=navEl.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
-document.querySelectorAll('.nav ul a,.nav .btn').forEach(a=>a.addEventListener('click',()=>{navEl.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
-
-/* telão: pausar vídeo */
-const vid=document.getElementById('campanha'),pauseBtn=document.getElementById('pauseBtn');
+/* vídeo do telão */
+const vid=$('#campanha'),pauseBtn=$('#pauseBtn'),backBtn=$('#backBtn'),simBig=$('#simBig');
 vid.muted=true;vid.play().catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vid.paused&&pauseBtn.textContent==='Pausar anúncio'&&!pauseBtn.hidden)vid.play().catch(()=>{})});
 pauseBtn.onclick=()=>{if(vid.paused){vid.play();pauseBtn.textContent='Pausar anúncio'}else{vid.pause();pauseBtn.textContent='Retomar anúncio'}};
 
 /* simulador */
-const brand=document.getElementById('brand'),names=document.querySelectorAll('.simName'),simBig=document.getElementById('simBig'),backBtn=document.getElementById('backBtn');
-let cor='#e9b953';
-const paint=()=>{const n=brand.value.trim()||'Sua marca';names.forEach(el=>el.textContent=n);document.querySelectorAll('.sim').forEach(s=>s.style.setProperty('--simc',cor))};
-brand.addEventListener('input',paint);
-document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');cor=b.dataset.c;paint()});
-document.getElementById('showBtn').onclick=()=>{paint();simBig.classList.add('on');vid.pause();backBtn.hidden=false;pauseBtn.hidden=true;document.getElementById('painel').scrollIntoView({behavior:'smooth'})};
+const st={name:'',tag:'',bg:'preto',c:'#e9b953',align:'esquerda'};
+const brand=$('#brand'),tagline=$('#tagline');
+function draw(){
+  const name=st.name||'Sua marca',tag=st.tag||'Em grande escala.';
+  let c=st.c;
+  if(st.bg==='dourado'&&c==='#e9b953')c='#0a0a0a';
+  if(st.bg!=='dourado'&&c==='#0a0a0a')c='#f4f4f5';
+  [$('#simPreview'),simBig].forEach(s=>{s.dataset.bg=st.bg;s.dataset.align=st.align;s.style.setProperty('--c',c);s.querySelector('.simName').textContent=name;s.querySelector('.simTag').textContent=tag});
+}
+brand.addEventListener('input',()=>{st.name=brand.value.trim();draw()});
+tagline.addEventListener('input',()=>{st.tag=tagline.value.trim();draw()});
+function group(sel,key,attr){$$(sel).forEach(b=>b.addEventListener('click',()=>{$$(sel).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st[key]=b.dataset[attr];draw()}))}
+group('.bgs .opt','bg','bg');group('.cols .opt','c','c');group('.aligns .opt','align','align');
+draw();
+$('#showBtn').onclick=()=>{draw();simBig.classList.add('on');vid.pause();backBtn.hidden=false;pauseBtn.hidden=true;$('#painel').scrollIntoView({behavior:'smooth'})};
 backBtn.onclick=()=>{simBig.classList.remove('on');vid.play();backBtn.hidden=true;pauseBtn.hidden=false;pauseBtn.textContent='Pausar anúncio'};
 
-/* planos -> WhatsApp */
-const art=document.getElementById('addArt');
-document.querySelectorAll('.plan-btn').forEach(b=>b.addEventListener('click',e=>{
-  e.preventDefault();
-  const m=brand.value.trim();
-  let t='Olá, Fernando! Tenho interesse no plano '+b.dataset.plano+' do painel de LED da PRIME OUTDOORS.';
-  if(m) t+=' Minha marca: '+m+'.';
+/* planos */
+const P={mensal:{n:'mensal',m:1,v:590},trimestral:{n:'trimestral',m:3,v:490},semestral:{n:'semestral',m:6,v:390}};
+const brl=n=>'R$ '+n.toLocaleString('pt-BR');
+let plano='semestral';const art=$('#addArt');
+function plan(){
+  const p=P[plano],total=p.m*p.v,save=p.m*P.mensal.v-total;
+  $('#sName').textContent='Plano '+p.n;$('#sPrice').textContent=p.v;
+  $('#sMonths').textContent=p.m+(p.m>1?' meses':' mês');
+  $('#sTotal').textContent=brl(total)+(art.checked?' + R$ 80 da arte':'');
+  $('#sSaveRow').hidden=save<=0;$('#sSave').textContent=brl(save);
+  $('#sShows').textContent='cerca de '+(3240*p.m).toLocaleString('pt-BR');
+  const b=$('#sBtn');b.textContent='Reservar o plano '+p.n+' pelo WhatsApp';
+  let t='Olá, Fernando! Tenho interesse no plano '+p.n[0].toUpperCase()+p.n.slice(1)+' (R$ '+p.v+'/mês, '+$('#sMonths').textContent+') do painel de LED da PRIME OUTDOORS.';
+  if(st.name)t+=' Minha marca: '+st.name+'.';
   t+=art.checked?' Quero incluir a criação da arte (R$ 80).':' Vou enviar a minha arte.';
-  window.open(wa(t),'_blank','noopener');
-}));
+  b.href=wa(t);
+}
+$$('.period').forEach(b=>b.addEventListener('click',()=>{$$('.period').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');plano=b.dataset.p;plan()}));
+art.addEventListener('change',plan);brand.addEventListener('input',plan);plan();
 
-/* formulário -> WhatsApp */
-document.getElementById('form').addEventListener('submit',e=>{
+/* formulário vai para o WhatsApp */
+$('#form').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
   let t='Olá, Fernando! Sou '+f.nome.value.trim()+'.';
-  if(f.marca.value.trim()) t+=' Marca: '+f.marca.value.trim()+'.';
+  if(f.marca.value.trim())t+=' Marca: '+f.marca.value.trim()+'.';
   t+=' Plano: '+f.plano.value+'.';
-  if(f.msg.value.trim()) t+=' '+f.msg.value.trim();
+  if(f.msg.value.trim())t+=' '+f.msg.value.trim();
   window.open(wa(t),'_blank','noopener');
 });
 </script>
