@@ -34,7 +34,7 @@
 :root{
   --bg:#050505; --line:rgba(255,255,255,.08);
   --tx:#f4f4f5; --mut:#a1a1a8; --dim:#6b6b72; --gold:#e9b953; --gold2:#b98a2c;
-  --wrap:1180px;
+  --wrap:1480px;
   --cond:"Barlow Condensed","Arial Narrow",sans-serif;
   /* card com profundidade: luz no topo, degradê e sombra, sem contorno */
   --depth-bg:linear-gradient(160deg,#1c1c20 0%,#121214 55%,#0c0c0d 100%);
@@ -43,11 +43,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;background:#050505}
+/* trava a rolagem lateral sem quebrar as cenas presas (clip não cria área de rolagem) */
+main,header,footer{overflow-x:clip;max-width:100%}
 body{background:var(--bg);color:var(--tx);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,video{max-width:100%;display:block}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
-section{position:relative;padding:84px 0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,64px)}
+section{position:relative;padding:72px 0}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 16px;font-weight:600}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -66,15 +68,19 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .depth{background:var(--depth-bg);box-shadow:var(--depth-sh)}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 26px;text-align:center;line-height:1.25;border-radius:99px;font-weight:500;font-size:.95rem;transition:background .2s,color .2s;cursor:pointer;border:0;font-family:inherit}
-.btn-w{background:#fff;color:#0a0a0a}
-.btn-w:hover{background:var(--gold)}
-.btn-o{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--tx)}
-.btn-o:hover{background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:54px;padding:12px 20px 12px 22px;text-align:left;line-height:1.15;border-radius:0;font-family:var(--cond);font-weight:500;font-size:1.05rem;letter-spacing:.07em;text-transform:uppercase;transition:background .2s,color .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn::after{content:"\2192";font-family:"Barlow",sans-serif;font-size:1.1rem;letter-spacing:0;transition:transform .2s}
+.btn:hover::after{transform:translateX(4px)}
+.btn.noarrow::after{content:none}
+.btn-w{background:var(--gold);color:#0a0a0a}
+.btn-w:hover{background:#f4f4f5}
+.btn-o{background:var(--depth-bg);box-shadow:var(--depth-sh);color:var(--tx)}
+.btn-o::after{color:var(--gold)}
+.btn-o:hover{box-shadow:var(--depth-sh),inset 0 -2px 0 var(--gold)}
 
 /* menu */
-.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 28px));
-  display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 22px;border-radius:99px;
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:10px clamp(20px,4vw,64px);border-radius:0;border-bottom:1px solid var(--line);
   background:rgba(14,14,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .logo img{height:30px;width:auto}
 .nav ul{margin-left:40px;display:flex;gap:30px;list-style:none;font-size:.9rem;color:#c9c9ce}
@@ -84,12 +90,16 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .burger svg{width:24px;height:24px;stroke:#fff;stroke-width:1.6;fill:none}
 
 /* topo */
-.hero{min-height:84vh;min-height:84svh;display:flex;align-items:flex-end;padding:150px 0 56px}
+.hero{min-height:74vh;min-height:74svh;display:flex;align-items:flex-end;padding:130px 0 40px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 420px at 30% 55%,rgba(233,185,83,.07),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 2px,transparent 2px 8px),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 2px,transparent 2px 8px);
+  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 35% 55%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 75% 85% at 35% 55%,#000 15%,transparent 75%)}
+.hero>.wrap{position:relative;z-index:1}
 .hero .wrap{width:100%}
 .hero h1{margin:6px 0 26px}
-.hero .lead{margin-bottom:32px}
+.hero .lead{margin-bottom:26px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.facts{display:flex;gap:0;margin-top:36px;border-top:1px solid var(--line)}
 .facts div{padding:20px 40px 0 0;margin-right:40px}
 .facts b{display:block;font-family:var(--cond);font-weight:300;font-size:2rem;line-height:1}
 .facts span{font-size:.82rem;color:var(--mut)}
@@ -188,9 +198,18 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .summary .note{margin-top:14px}
 
 /* o ponto */
-.ponto-grid{display:grid;grid-template-columns:minmax(0,480px) 1fr;gap:64px;align-items:center}
-.ponto-img img{width:100%;height:auto;box-shadow:var(--depth-sh)}
-.ponto-img p{margin-top:12px}
+#ponto{padding:24px 0}
+.ponto-grid{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:clamp(32px,5vw,88px);align-items:center;padding-right:clamp(20px,4vw,64px)}
+.ponto-img{position:relative}
+.ponto-img img{width:100%;height:auto}
+.ponto-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 45%,rgba(5,5,5,.6) 75%,#050505 100%),linear-gradient(180deg,#050505 0%,transparent 16%,transparent 74%,#050505 100%)}
+.ponto-glow{position:absolute;left:16%;top:34%;width:76%;height:30%;pointer-events:none;background:radial-gradient(closest-side,rgba(233,185,83,.26),transparent);mix-blend-mode:screen}
+.ponto-led{position:absolute;left:26.2%;top:42.8%;width:55.3%;height:10.6%;background:#060504;display:flex;align-items:center;justify-content:center;container-type:size;opacity:0;transition:opacity .6s;overflow:hidden;box-shadow:0 0 0 1px rgba(233,185,83,.55)}
+.ponto-led.on{opacity:1}
+.ponto-led::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.45) 0 1px,transparent 1px 3px)}
+.ponto-led b{font-family:var(--cond);font-weight:500;text-transform:uppercase;font-size:58cqh;letter-spacing:.05em;white-space:nowrap;color:var(--c,var(--gold));text-shadow:0 0 16px rgba(233,185,83,.5)}
+.ponto-cap{position:absolute;left:clamp(20px,4vw,64px);bottom:18px;z-index:2;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#a1a1a8}
 .ponto-grid h2{margin-bottom:18px}
 .svc{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .svc:last-of-type{border-bottom:1px solid var(--line)}
@@ -241,15 +260,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .f-bottom{display:flex;justify-content:space-between;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);color:var(--dim);font-size:.82rem;flex-wrap:wrap;gap:12px}
 
 /* whatsapp flutuante */
-.wa{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:99px;background:rgba(18,18,20,.88);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.5);font-size:.82rem;font-weight:500;transition:opacity .3s}
+.wa{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:0;background:rgba(18,18,20,.92);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.5);font-size:.82rem;font-weight:500;transition:opacity .3s}
 .wa.off{opacity:0;pointer-events:none}
-.wa b{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.wa b{width:36px;height:36px;border-radius:0;background:var(--gold);display:grid;place-items:center}
 .wa svg{width:18px;height:18px;fill:#0a0a0a}
 .wa .dot{width:7px;height:7px;border-radius:50%;background:#3ddc84}
 
 
 /* letreiro de LED no menu (assinatura: sua marca em todo lugar) */
-.ledmini{position:relative;width:150px;height:30px;background:#000;overflow:hidden;box-shadow:inset 0 0 0 1px #1f1f22;margin-left:auto;margin-right:12px}
+.ledmini{position:relative;width:190px;height:34px;background:#000;overflow:hidden;box-shadow:inset 0 0 0 1px #1f1f22;margin-left:auto}
 .ledmini::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px);pointer-events:none}
 .ledmini span{position:absolute;top:50%;left:0;white-space:nowrap;transform:translateY(-50%);font-family:var(--cond);font-weight:500;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 8px rgba(233,185,83,.6);animation:letreiro 9s linear infinite;padding-left:100%}
 @keyframes letreiro{to{transform:translate(-100%,-50%)}}
@@ -284,7 +303,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .slots-leg em{font-style:normal;color:var(--gold)}
 .fx-reduzido #rodizio .fx-palco{padding:56px 0}
 @media (max-width:900px){
-  .ledmini{width:112px;height:28px;margin-right:6px}
+  .ledmini{width:120px;height:30px;margin-right:8px}
   .rod{grid-template-columns:1fr;gap:18px}
   .rod h2{margin-bottom:12px;font-size:2rem}
   .rod-lines{gap:6px;margin-bottom:12px}
@@ -299,13 +318,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   section{padding:56px 0}
   .nav ul,.nav .btn{display:none}
   .burger{display:grid}
-  .nav.open{border-radius:26px;flex-wrap:wrap}
+  .nav.open{flex-wrap:wrap}
   .nav.open .burger{order:1}
   .nav.open ul{order:2;margin-left:0;display:flex;flex-direction:column;width:100%;gap:18px;padding:20px 0 10px}
   .nav.open .btn{order:3;display:inline-flex;margin:0 0 10px}
   .hero{min-height:auto;padding:130px 0 40px}
   .facts div{padding-right:0;margin-right:28px}
   .measure,.sim-grid,.plans,.ponto-grid,.cta-grid{grid-template-columns:1fr}
+  .ponto-grid{padding:0 0 0 0;gap:28px}
+  .ponto-grid>div:last-child{padding:0 20px}
+  .nav{min-height:58px}
   .drawing{padding:34px 40px 28px 22px}
   .steps{grid-template-columns:1fr}
   .freq{grid-template-columns:1fr 1fr}
@@ -316,7 +338,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .f-grid{grid-template-columns:1fr 1fr}
   .f-grid > div:first-child{grid-column:1/-1}
   .pain{padding-bottom:16px}
-  .plans-sec,.plans-sec.plans-after{padding-top:48px}
+  .plans-sec,.plans-sec.plans-after{padding-top:24px}
 }
 </style>
 </head>
@@ -333,7 +355,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     <li><a href="#faq">Dúvidas</a></li>
   </ul>
   <span class="ledmini" aria-hidden="true"><span id="ledTxt">Sua marca aqui · PRIME OUTDOORS</span></span>
-  <a href="#simular" class="btn btn-w">Simule sua marca</a>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
 </header>
@@ -342,6 +363,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 
 <!-- TOPO -->
 <section class="hero" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <span class="label" data-fx="surgir">A cidade é o palco. O destaque é seu.</span>
     <h1 data-fx="subir" data-fx-atraso="80">Sua marca no telão de LED.<br><span class="gold">A partir de R$ 390 por mês.</span></h1>
@@ -367,8 +389,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         <h2>Se você está vendo, <span class="dim">todo mundo está vendo.</span></h2>
       </div>
       <div class="panel-ctrl">
-        <button class="btn btn-o" id="pauseBtn" type="button">Pausar anúncio</button>
-        <button class="btn btn-o" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
+        <button class="btn btn-o noarrow" id="pauseBtn" type="button">Pausar anúncio</button>
+        <button class="btn btn-o noarrow" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
       </div>
     </div>
     <div class="billboard" data-fx="crescer">
@@ -514,10 +536,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 
 <!-- O PONTO -->
 <section id="ponto">
-  <div class="wrap ponto-grid">
+  <div class="ponto-grid">
     <div class="ponto-img" data-fx="esquerda">
-      <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI, em simulação de acabamento" width="1000" height="1333" loading="lazy">
-      <p class="note">Visualização ilustrativa do acabamento da fachada.</p>
+      <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina à noite com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI" width="1000" height="1333" loading="lazy">
+      <span class="ponto-glow" aria-hidden="true"></span>
+      <span class="ponto-led" id="pontoLed" aria-hidden="true"><b></b></span>
+      <span class="ponto-cap">Visualização ilustrativa do ponto</span>
     </div>
     <div>
       <span class="label">Do digital para a rua</span>
@@ -639,7 +663,7 @@ function draw(){
 }
 brand.addEventListener('input',()=>{st.name=brand.value.trim();draw()});
 tagline.addEventListener('input',()=>{st.tag=tagline.value.trim();draw()});
-function group(sel,key,attr){$$(sel).forEach(b=>b.addEventListener('click',()=>{$$(sel).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st[key]=b.dataset[attr];draw()}))}
+function group(sel,key,attr){$$(sel).forEach(b=>b.addEventListener('click',()=>{$$(sel).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st[key]=b.dataset[attr];draw();assinatura()}))}
 group('.bgs .opt','bg','bg');group('.cols .opt','c','c');group('.aligns .opt','align','align');
 draw();
 $('#showBtn').onclick=()=>{draw();simBig.classList.add('on');vid.pause();backBtn.hidden=false;pauseBtn.hidden=true;$('#painel').scrollIntoView({behavior:'smooth'})};
@@ -651,6 +675,7 @@ const ledTxt=$('#ledTxt');
 function assinatura(){
   const n=st.name;
   ledTxt.textContent=n?n+' · no telão da PRIME OUTDOORS':'Sua marca aqui · PRIME OUTDOORS';
+  const pl=$('#pontoLed');pl.classList.toggle('on',!!n);pl.querySelector('b').textContent=n;pl.style.setProperty('--c',st.c==='#0a0a0a'?'#f4f4f5':st.c);
   $$('[data-brand]').forEach((el,i)=>{el.textContent=n||(el.closest('h2')&&el.closest('#contato')?'sua marca':'Sua marca')});
 }
 brand.addEventListener('input',assinatura);assinatura();
