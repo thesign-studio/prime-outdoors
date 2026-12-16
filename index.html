@@ -360,15 +360,18 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .fq p{color:var(--mut);font-size:.92rem}
 .freq-note{margin-top:16px}
 
-/* dúvidas */
-.faq-list{margin-top:28px;max-width:900px}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-details:first-child{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-weight:500;font-size:1.08rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:300;font-size:1.4rem;line-height:1;transition:transform .3s;color:var(--mut)}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mut);margin-top:12px;max-width:640px}
+/* dúvidas: lista editorial (pergunta grande, resposta, botão) */
+.faq-title{font-size:clamp(2.4rem,5.6vw,6rem);line-height:.95;margin-bottom:44px}
+.faq-title .dim{display:block}
+.faq-list{border-top:1px solid var(--line)}
+.faq-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) auto;gap:20px 56px;align-items:start;padding:34px 0;border-bottom:1px solid var(--line);position:relative}
+.faq-row::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.faq-row:hover::before{transform:scaleX(1)}
+.faq-q{font-weight:300;font-size:clamp(1.7rem,2.8vw,2.7rem);line-height:1.02;text-transform:uppercase;letter-spacing:.01em;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.faq-row:hover .faq-q{transform:translateX(8px)}
+.faq-n{display:block;font-family:"Barlow",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.2em;color:var(--gold);margin-bottom:12px}
+.faq-a{color:var(--mut);font-size:1.02rem;line-height:1.65;max-width:46ch;padding-top:26px}
+.faq-btn{margin-top:20px;white-space:nowrap}
 
 /* chamada final */
 .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:stretch}
@@ -470,6 +473,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .stage,.ctrl,.cta-box,.form{padding:24px}
   .form{grid-template-columns:1fr}
   .svc{grid-template-columns:1fr;gap:4px}
+  .faq-row{grid-template-columns:1fr;gap:10px;padding:26px 0}
+  .faq-a{padding-top:0}
+  .faq-btn{margin-top:4px;justify-self:start}
+  .faq-title{margin-bottom:28px}
   .f-grid{grid-template-columns:1fr 1fr}
   .f-grid > div:first-child{grid-column:1/-1}
   .pain{padding-bottom:16px}
@@ -717,17 +724,41 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 </section>
 
 <!-- DÚVIDAS -->
-<section id="faq" style="padding-top:24px">
+<section id="faq">
   <div class="wrap">
     <span class="label">Dúvidas</span>
-    <h2>Perguntas de quem <span class="gold">vai anunciar.</span></h2>
+    <h2 class="faq-title">Perguntas de quem vai anunciar. <span class="dim">Respostas sem letra miúda.</span></h2>
     <div class="faq-list">
-      <details><summary>Quanto tempo dura o anúncio?</summary><p>Cada anúncio tem 10 segundos e entra no rodízio do painel, aparecendo aproximadamente a cada 6 minutos e 40 segundos.</p></details>
-      <details><summary>Quantas vezes minha marca aparece?</summary><p>A previsão é de 108 exibições por dia e 3.240 em 30 dias, com o painel ligado 12 horas por dia. A programação efetiva pode alterar a frequência.</p></details>
-      <details><summary>Qual o tamanho do painel?</summary><p>É um painel plano de LED com 6 m de largura por 2 m de altura, somando 12 m² de tela.</p></details>
-      <details><summary>Quanto custa anunciar?</summary><p>Mensal por R$ 590/mês, trimestral por R$ 490/mês e semestral por R$ 390/mês. Os valores são por mês de veiculação.</p></details>
-      <details><summary>Preciso ter a arte pronta?</summary><p>Não. Você pode enviar a sua arte ou contratar a criação com a PRIME por R$ 80, cobrados à parte.</p></details>
-      <details><summary>Como reservo meu espaço?</summary><p>Fale com nosso consultor pelo WhatsApp para confirmar os detalhes e a disponibilidade de veiculação.</p></details>
+      <div class="faq-row" data-rv>
+        <h3 class="faq-q"><span class="faq-n">01</span>Quanto tempo dura o anúncio?</h3>
+        <p class="faq-a">Cada anúncio tem 10 segundos e entra no rodízio do painel, aparecendo aproximadamente a cada 6 minutos e 40 segundos.</p>
+        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Quanto%20tempo%20dura%20o%20an%C3%BAncio%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
+      </div>
+      <div class="faq-row" data-rv>
+        <h3 class="faq-q"><span class="faq-n">02</span>Quantas vezes minha marca aparece?</h3>
+        <p class="faq-a">A previsão é de 108 exibições por dia e 3.240 em 30 dias, com o painel ligado 12 horas por dia. A programação efetiva pode alterar a frequência.</p>
+        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Quantas%20vezes%20minha%20marca%20aparece%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
+      </div>
+      <div class="faq-row" data-rv>
+        <h3 class="faq-q"><span class="faq-n">03</span>Qual o tamanho do painel?</h3>
+        <p class="faq-a">É um painel plano de LED com 6 m de largura por 2 m de altura, somando 12 m² de tela.</p>
+        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Qual%20o%20tamanho%20do%20painel%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
+      </div>
+      <div class="faq-row" data-rv>
+        <h3 class="faq-q"><span class="faq-n">04</span>Quanto custa anunciar?</h3>
+        <p class="faq-a">Mensal por R$ 590/mês, trimestral por R$ 490/mês e semestral por R$ 390/mês. Os valores são por mês de veiculação.</p>
+        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Quanto%20custa%20anunciar%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
+      </div>
+      <div class="faq-row" data-rv>
+        <h3 class="faq-q"><span class="faq-n">05</span>Preciso ter a arte pronta?</h3>
+        <p class="faq-a">Não. Você pode enviar a sua arte ou contratar a criação com a PRIME por R$ 80, cobrados à parte.</p>
+        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Preciso%20ter%20a%20arte%20pronta%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
+      </div>
+      <div class="faq-row" data-rv>
+        <h3 class="faq-q"><span class="faq-n">06</span>Como reservo meu espaço?</h3>
+        <p class="faq-a">Fale com nosso consultor pelo WhatsApp para confirmar os detalhes e a disponibilidade de veiculação.</p>
+        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Como%20reservo%20meu%20espa%C3%A7o%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
+      </div>
     </div>
   </div>
 </section>
