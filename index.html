@@ -28,6 +28,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400;500;600&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sites-incriveis.css">
+<script src="sites-incriveis.js" defer></script>
 <style>
 :root{
   --bg:#050505; --line:rgba(255,255,255,.08);
@@ -40,7 +42,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#050505}
 body{background:var(--bg);color:var(--tx);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,video{max-width:100%;display:block}
@@ -64,7 +66,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .depth{background:var(--depth-bg);box-shadow:var(--depth-sh)}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:99px;font-weight:500;font-size:.95rem;transition:background .2s,color .2s;cursor:pointer;border:0;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 26px;text-align:center;line-height:1.25;border-radius:99px;font-weight:500;font-size:.95rem;transition:background .2s,color .2s;cursor:pointer;border:0;font-family:inherit}
 .btn-w{background:#fff;color:#0a0a0a}
 .btn-w:hover{background:var(--gold)}
 .btn-o{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--tx)}
@@ -75,7 +77,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
   display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 22px;border-radius:99px;
   background:rgba(14,14,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .logo img{height:30px;width:auto}
-.nav ul{display:flex;gap:30px;list-style:none;font-size:.9rem;color:#c9c9ce}
+.nav ul{margin-left:40px;display:flex;gap:30px;list-style:none;font-size:.9rem;color:#c9c9ce}
 .nav ul a:hover{color:#fff}
 .nav .btn{min-height:42px;padding:0 20px;font-size:.88rem}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;place-items:center}
@@ -83,6 +85,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 
 /* topo */
 .hero{min-height:84vh;min-height:84svh;display:flex;align-items:flex-end;padding:150px 0 56px}
+.hero .wrap{width:100%}
 .hero h1{margin:6px 0 26px}
 .hero .lead{margin-bottom:32px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
@@ -90,6 +93,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .facts div{padding:20px 40px 0 0;margin-right:40px}
 .facts b{display:block;font-family:var(--cond);font-weight:300;font-size:2rem;line-height:1}
 .facts span{font-size:.82rem;color:var(--mut)}
+.facts b span{font-size:inherit;color:inherit}
 
 /* telão */
 .screen-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
@@ -155,6 +159,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 
 /* planos */
 .plans-sec{padding-top:24px}
+.plans-sec.plans-after{padding-top:84px}
 .plans-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px;flex-wrap:wrap}
 .plans{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
 .periods{display:flex;flex-direction:column;gap:12px}
@@ -242,7 +247,52 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .wa svg{width:18px;height:18px;fill:#0a0a0a}
 .wa .dot{width:7px;height:7px;border-radius:50%;background:#3ddc84}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* letreiro de LED no menu (assinatura: sua marca em todo lugar) */
+.ledmini{position:relative;width:150px;height:30px;background:#000;overflow:hidden;box-shadow:inset 0 0 0 1px #1f1f22;margin-left:auto;margin-right:12px}
+.ledmini::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px);pointer-events:none}
+.ledmini span{position:absolute;top:50%;left:0;white-space:nowrap;transform:translateY(-50%);font-family:var(--cond);font-weight:500;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 8px rgba(233,185,83,.6);animation:letreiro 9s linear infinite;padding-left:100%}
+@keyframes letreiro{to{transform:translate(-100%,-50%)}}
+.fx-reduzido .ledmini span{animation:none;padding-left:10px}
+.brandword{color:var(--gold)}
+
+/* pico: o rodízio */
+#rodizio .fx-palco{align-items:center}
+.rod{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;width:100%}
+.rod h2{margin-bottom:28px}
+.rod-lines{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
+.rod-lines li{color:#55555b;font-size:1.05rem;padding-left:18px;position:relative;transition:color .4s}
+.rod-lines li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:#2a2a2e;transition:background .4s,box-shadow .4s}
+.rod-lines li.on{color:var(--tx)}
+.rod-lines li.on::before{background:var(--gold);box-shadow:0 0 10px rgba(233,185,83,.7)}
+.rod-count{display:flex;align-items:baseline;gap:14px}
+.rod-count b{font-family:var(--cond);font-weight:200;font-size:clamp(4.6rem,9vw,8rem);line-height:.85;color:var(--gold);font-variant-numeric:tabular-nums;min-width:3ch}
+.rod-count span{color:var(--mut);font-size:.95rem;max-width:120px;line-height:1.3}
+.rod-vis .panel{box-shadow:0 0 0 1px #1c1c1f,0 40px 100px -40px #000,0 0 140px -50px rgba(233,185,83,.35)}
+.other{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 7%;background:linear-gradient(120deg,#101012,#1d1d21);container-type:size}
+.other small{font-size:5cqh;letter-spacing:.24em;text-transform:uppercase;color:#7a7a80}
+.other b{font-family:var(--cond);font-weight:300;text-transform:uppercase;font-size:20cqh;color:#4a4a50;letter-spacing:.02em}
+#simRod{opacity:0;transition:opacity .25s}
+#simRod.on{opacity:1}
+.slots{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;margin-top:22px}
+.slots i{height:18px;background:#1a1a1d;transition:background .15s}
+.slots i.done{background:#2d2d31}
+.slots i:first-child{background:rgba(233,185,83,.35)}
+.slots i.on{background:#f4f4f5}
+.slots i:first-child.on{background:var(--gold);box-shadow:0 0 12px rgba(233,185,83,.8)}
+.slots-leg{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:.8rem;color:var(--mut)}
+.slots-leg em{font-style:normal;color:var(--gold)}
+.fx-reduzido #rodizio .fx-palco{padding:56px 0}
+@media (max-width:900px){
+  .ledmini{width:112px;height:28px;margin-right:6px}
+  .rod{grid-template-columns:1fr;gap:18px}
+  .rod h2{margin-bottom:12px;font-size:2rem}
+  .rod-lines{gap:6px;margin-bottom:12px}
+  .rod-lines li{font-size:.9rem}
+  .rod-count b{font-size:4rem}
+  .slots{gap:2px;margin-top:12px}.slots i{height:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* celular */
 @media (max-width:900px){
@@ -251,7 +301,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .burger{display:grid}
   .nav.open{border-radius:26px;flex-wrap:wrap}
   .nav.open .burger{order:1}
-  .nav.open ul{order:2;display:flex;flex-direction:column;width:100%;gap:18px;padding:20px 0 10px}
+  .nav.open ul{order:2;margin-left:0;display:flex;flex-direction:column;width:100%;gap:18px;padding:20px 0 10px}
   .nav.open .btn{order:3;display:inline-flex;margin:0 0 10px}
   .hero{min-height:auto;padding:130px 0 40px}
   .facts div{padding-right:0;margin-right:28px}
@@ -266,7 +316,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .f-grid{grid-template-columns:1fr 1fr}
   .f-grid > div:first-child{grid-column:1/-1}
   .pain{padding-bottom:16px}
-  .plans-sec{padding-top:16px}
+  .plans-sec,.plans-sec.plans-after{padding-top:48px}
 }
 </style>
 </head>
@@ -282,6 +332,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     <li><a href="#ponto">O ponto</a></li>
     <li><a href="#faq">Dúvidas</a></li>
   </ul>
+  <span class="ledmini" aria-hidden="true"><span id="ledTxt">Sua marca aqui · PRIME OUTDOORS</span></span>
   <a href="#simular" class="btn btn-w">Simule sua marca</a>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
@@ -290,25 +341,25 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <main id="topo">
 
 <!-- TOPO -->
-<section class="hero">
+<section class="hero" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
   <div class="wrap">
-    <span class="label">A cidade é o palco. O destaque é seu.</span>
-    <h1>Sua marca no telão de LED.<br><span class="gold">A partir de R$ 390 por mês.</span></h1>
-    <p class="lead">Painel de 6 × 2 m numa esquina de movimento. Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
-    <div class="ctas">
+    <span class="label" data-fx="surgir">A cidade é o palco. O destaque é seu.</span>
+    <h1 data-fx="subir" data-fx-atraso="80">Sua marca no telão de LED.<br><span class="gold">A partir de R$ 390 por mês.</span></h1>
+    <p class="lead" data-fx="subir" data-fx-atraso="200">Painel de 6 × 2 m numa esquina de movimento. Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
+    <div class="ctas" data-fx="subir" data-fx-atraso="300">
       <a href="#simular" class="btn btn-w">Simule sua marca</a>
       <a href="#planos" class="btn btn-o">Ver planos e preços</a>
     </div>
     <div class="facts">
       <div><b>6 × 2 m</b><span>Painel de LED</span></div>
-      <div><b>10 s</b><span>Por anúncio</span></div>
-      <div><b>12 h</b><span>Ligado por dia</span></div>
+      <div><b><span data-fx="contar" data-fx-fim="10">0</span> s</b><span>Por anúncio</span></div>
+      <div><b><span data-fx="contar" data-fx-fim="12">0</span> h</b><span>Ligado por dia</span></div>
     </div>
   </div>
 </section>
 
 <!-- O TELÃO -->
-<section id="painel" style="padding-top:24px">
+<section id="painel" style="padding-top:24px" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
   <div class="wrap">
     <div class="screen-head">
       <div>
@@ -320,7 +371,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         <button class="btn btn-o" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
       </div>
     </div>
-    <div class="billboard">
+    <div class="billboard" data-fx="crescer">
       <div class="panel"><div class="panel-in led" id="telao">
         <video id="campanha" autoplay muted loop playsinline poster="assets/prime-campanha.webp" aria-label="Se você está vendo, todo mundo está vendo. PRIME OUTDOORS.">
           <source src="assets/prime-campanha.mp4" type="video/mp4">
@@ -331,7 +382,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     </div>
 
     <div class="measure">
-      <div class="drawing depth">
+      <div class="drawing depth" data-fx="subir">
         <span class="label">Medidas do painel</span>
         <div class="dw" aria-label="Painel de 6 metros de largura por 2 metros de altura, 12 metros quadrados">
           <div class="dw-w">6 m</div>
@@ -341,16 +392,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         </div>
       </div>
       <div class="specs">
-        <div class="spec depth"><b>12 m²</b><span>Área em LED,<br>painel plano</span></div>
-        <div class="spec depth"><b>10 s</b><span>Duração de<br>cada anúncio</span></div>
-        <div class="spec depth"><b>3:1</b><span>Formato da arte<br>(largura × altura)</span></div>
+        <div class="spec depth" data-fx="subir" data-fx-atraso="100"><b>12 m²</b><span>Área em LED,<br>painel plano</span></div>
+        <div class="spec depth" data-fx="subir" data-fx-atraso="200"><b>10 s</b><span>Duração de<br>cada anúncio</span></div>
+        <div class="spec depth" data-fx="subir" data-fx-atraso="300"><b>3:1</b><span>Formato da arte<br>(largura × altura)</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- SIMULADOR -->
-<section id="simular">
+<section id="simular" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
   <div class="wrap">
     <span class="label">Simulador</span>
     <h2>O próximo destaque <span class="gold">pode ser você.</span></h2>
@@ -364,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
           <button class="btn btn-w" id="showBtn" type="button">Ver no telão</button>
         </div>
       </div>
-      <div class="ctrl depth">
+      <div class="ctrl depth" data-fx="direita">
         <div>
           <label class="label" for="brand">Nome da sua marca</label>
           <input class="field" id="brand" maxlength="20" placeholder="Sua marca aqui" autocomplete="off">
@@ -403,15 +454,36 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   </div>
 </section>
 
-<!-- FRASE -->
-<section class="pain">
-  <div class="wrap">
-    <h2>Quem passa pela esquina vê sua marca <span class="gold">a cada 6 minutos e 40 segundos.</span></h2>
+<!-- PICO: O RODÍZIO -->
+<section id="rodizio" data-fx-fixa data-fx-altura="4.5" data-fx-fundo="#0c0a06" data-fx-tinta="#f4f4f5">
+  <div class="fx-palco">
+    <div class="wrap rod">
+      <div class="rod-txt">
+        <span class="label">O rodízio</span>
+        <h2><span class="brandword" data-brand>Sua marca</span> entra na fila. <span class="dim">E volta o dia inteiro.</span></h2>
+        <ul class="rod-lines" id="rodLines">
+          <li>40 anúncios de 10 segundos passam em sequência.</li>
+          <li>Sua vez chega a cada 6 minutos e 40 segundos.</li>
+          <li>Com o painel ligado 12 horas, são 108 exibições por dia.</li>
+          <li>Em 30 dias: 3.240 exibições e 9 horas de presença na tela.</li>
+        </ul>
+        <div class="rod-count"><b id="rodN">0</b><span>exibições da sua marca por dia</span></div>
+      </div>
+      <div class="rod-vis">
+        <div class="panel"><div class="panel-in led">
+          <div class="other"><small>Anúncio <span id="rodSlot">02</span> de 40</small><b>Outro anunciante</b></div>
+          <div class="sim" id="simRod"><small>PRIME OUTDOORS</small><b class="simName">Sua marca</b><span class="simTag">Em grande escala.</span></div>
+        </div></div>
+        <div class="slots" id="slots" aria-hidden="true"></div>
+        <div class="slots-leg"><span><em>■</em> a sua vez</span><span>40 anúncios × 10 s = 6 min 40 s por volta</span></div>
+        <p class="note" style="margin-top:14px">Estimativa para 40 anúncios de 10 segundos em sequência, sem intervalos. A programação efetiva pode alterar a frequência.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- PLANOS -->
-<section id="planos" class="plans-sec">
+<section id="planos" class="plans-sec plans-after" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
   <div class="wrap">
     <div class="plans-head">
       <h2>Seu espaço. <span class="gold">Seu plano.</span></h2>
@@ -423,7 +495,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         <button class="period" type="button" data-p="trimestral" aria-pressed="false"><h3>Trimestral</h3><p>Mais tempo para ser lembrado. 3 meses.</p><span class="pp">R$ 490<small>por mês</small></span></button>
         <button class="period" type="button" data-p="semestral" aria-pressed="true"><h3>Semestral <span class="tag">Melhor valor mensal</span></h3><p>Continuidade para sua marca. 6 meses.</p><span class="pp">R$ 390<small>por mês</small></span></button>
       </div>
-      <div class="summary depth" aria-live="polite">
+      <div class="summary depth" aria-live="polite" data-fx="subir">
         <span class="label" id="sName">Plano semestral</span>
         <div class="big"><i>R$</i><b id="sPrice">390</b><i>/mês</i></div>
         <dl class="rows">
@@ -443,7 +515,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <!-- O PONTO -->
 <section id="ponto">
   <div class="wrap ponto-grid">
-    <div class="ponto-img">
+    <div class="ponto-img" data-fx="esquerda">
       <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI, em simulação de acabamento" width="1000" height="1333" loading="lazy">
       <p class="note">Visualização ilustrativa do acabamento da fachada.</p>
     </div>
@@ -467,25 +539,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     <span class="label">Da ideia à rua</span>
     <h2>Simples de começar. <span class="gold">Grande para aparecer.</span></h2>
     <div class="steps">
-      <div class="step depth"><span class="n">01</span><h3>Escolha seu espaço</h3><p>Escolha por quanto tempo veicular seu anúncio de 10 segundos: 1, 3 ou 6 meses.</p></div>
-      <div class="step depth"><span class="n">02</span><h3>Dê vida à sua ideia</h3><p>Envie sua arte pronta ou contrate a criação com a PRIME por R$ 80.</p></div>
-      <div class="step depth"><span class="n">03</span><h3>Prepare-se para aparecer</h3><p>Confirme os detalhes e a disponibilidade de veiculação com o nosso consultor.</p></div>
+      <div class="step depth" data-fx="subir"><span class="n">01</span><h3>Escolha seu espaço</h3><p>Escolha por quanto tempo veicular seu anúncio de 10 segundos: 1, 3 ou 6 meses.</p></div>
+      <div class="step depth" data-fx="subir" data-fx-atraso="120"><span class="n">02</span><h3>Dê vida à sua ideia</h3><p>Envie sua arte pronta ou contrate a criação com a PRIME por R$ 80.</p></div>
+      <div class="step depth" data-fx="subir" data-fx-atraso="240"><span class="n">03</span><h3>Prepare-se para aparecer</h3><p>Confirme os detalhes e a disponibilidade de veiculação com o nosso consultor.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- FREQUÊNCIA -->
-<section style="padding-top:24px">
-  <div class="wrap">
-    <span class="label">Frequência do anúncio</span>
-    <h2>Sua marca na tela <span class="gold">12 horas por dia.</span></h2>
-    <div class="freq">
-      <div class="fq depth"><b>6min40</b><p>É o intervalo aproximado entre uma exibição e outra no rodízio.</p></div>
-      <div class="fq depth"><b>108</b><p>exibições por dia, com o painel ligado 12 horas.</p></div>
-      <div class="fq depth"><b class="gold">3.240</b><p>exibições previstas em 30 dias de veiculação.</p></div>
-      <div class="fq depth"><b>9 h</b><p>de presença da sua marca na tela por mês.</p></div>
-    </div>
-    <p class="note freq-note">Estimativa para 40 anúncios de 10 segundos em sequência, sem intervalos. A programação efetiva pode alterar a frequência.</p>
   </div>
 </section>
 
@@ -509,7 +566,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <section id="contato" style="padding-top:24px">
   <div class="wrap">
     <span class="label">Sua próxima campanha começa aqui</span>
-    <h2>Coloque sua marca <span class="gold">em cena.</span></h2>
+    <h2 data-fx="subir">Coloque <span class="brandword" data-brand>sua marca</span> <span class="dim">em cena.</span></h2>
     <div class="cta-grid">
       <div class="cta-box depth">
         <p class="lead">Quer reservar um espaço ou tirar dúvidas sobre os planos? Fale direto com o consultor.</p>
@@ -578,7 +635,7 @@ function draw(){
   let c=st.c;
   if(st.bg==='dourado'&&c==='#e9b953')c='#0a0a0a';
   if(st.bg!=='dourado'&&c==='#0a0a0a')c='#f4f4f5';
-  [$('#simPreview'),simBig].forEach(s=>{s.dataset.bg=st.bg;s.dataset.align=st.align;s.style.setProperty('--c',c);s.querySelector('.simName').textContent=name;s.querySelector('.simTag').textContent=tag});
+  [$('#simPreview'),simBig,$('#simRod')].forEach(s=>{s.dataset.bg=st.bg;s.dataset.align=st.align;s.style.setProperty('--c',c);s.querySelector('.simName').textContent=name;s.querySelector('.simTag').textContent=tag});
 }
 brand.addEventListener('input',()=>{st.name=brand.value.trim();draw()});
 tagline.addEventListener('input',()=>{st.tag=tagline.value.trim();draw()});
@@ -587,6 +644,37 @@ group('.bgs .opt','bg','bg');group('.cols .opt','c','c');group('.aligns .opt','a
 draw();
 $('#showBtn').onclick=()=>{draw();simBig.classList.add('on');vid.pause();backBtn.hidden=false;pauseBtn.hidden=true;$('#painel').scrollIntoView({behavior:'smooth'})};
 backBtn.onclick=()=>{simBig.classList.remove('on');vid.play();backBtn.hidden=true;pauseBtn.hidden=false;pauseBtn.textContent='Pausar anúncio'};
+
+
+/* assinatura: a marca digitada aparece no letreiro, no pico e no fechamento */
+const ledTxt=$('#ledTxt');
+function assinatura(){
+  const n=st.name;
+  ledTxt.textContent=n?n+' · no telão da PRIME OUTDOORS':'Sua marca aqui · PRIME OUTDOORS';
+  $$('[data-brand]').forEach((el,i)=>{el.textContent=n||(el.closest('h2')&&el.closest('#contato')?'sua marca':'Sua marca')});
+}
+brand.addEventListener('input',assinatura);assinatura();
+
+/* pico: o rodízio de 40 anúncios */
+const rod=$('#rodizio'),slotsEl=$('#slots'),rodN=$('#rodN'),simRod=$('#simRod'),rodSlot=$('#rodSlot'),lines=$$('#rodLines li');
+for(let i=0;i<40;i++)slotsEl.appendChild(document.createElement('i'));
+const slots=[...slotsEl.children],reduz=document.documentElement.classList.contains('fx-reduzido')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ultimo=-1;
+function rodizio(){
+  let prog=reduz?1:parseFloat(getComputedStyle(rod).getPropertyValue('--progresso'))||0;
+  if(Math.abs(prog-ultimo)<.0005)return;ultimo=prog;
+  const voltas=3,t=Math.min(Math.max((prog-.08)/.84,0),1)*voltas;
+  const volta=Math.min(Math.floor(t),voltas-1),f=t-volta;
+  /* a vez da marca ocupa um trecho maior de cada volta para dar tempo de ver */
+  let idx=f<.28?0:1+Math.min(38,Math.floor((f-.28)/.72*39));
+  if(reduz)idx=0;
+  slots.forEach((s,i)=>{s.classList.toggle('on',i===idx);s.classList.toggle('done',i<idx)});
+  simRod.classList.toggle('on',idx===0);
+  rodSlot.textContent=String(idx+1).padStart(2,'0');
+  rodN.textContent=Math.round(Math.min(Math.max(prog/.92,0),1)*108);
+  [.04,.3,.55,.85].forEach((lim,i)=>lines[i].classList.toggle('on',prog>=lim));
+}
+if(reduz){rodizio()}else{addEventListener('scroll',()=>requestAnimationFrame(rodizio),{passive:true});addEventListener('resize',rodizio);rodizio()}
 
 /* planos */
 const P={mensal:{n:'mensal',m:1,v:590},trimestral:{n:'trimestral',m:3,v:490},semestral:{n:'semestral',m:6,v:390}};
