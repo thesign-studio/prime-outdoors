@@ -54,12 +54,12 @@
   --cond:"Barlow Condensed","Arial Narrow",sans-serif;
   /* card com profundidade: luz no topo, degradê e sombra, sem contorno */
   --depth-bg:linear-gradient(160deg,#1c1c20 0%,#121214 55%,#0c0c0d 100%);
-  --depth-sh:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -28px rgba(0,0,0,.95),0 10px 22px -12px rgba(0,0,0,.7);
+  --depth-sh:0 30px 60px -28px rgba(0,0,0,.95),0 10px 22px -12px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 /* evita o topo piscar antes da entrada animada */
-.anim .hero .hero-tag,.anim .hero h1,.anim .hero .lead,.anim .hero .ctas,.anim .hero .facts>span,.anim .hero-scroll{visibility:hidden}
+.anim .hero .hero-tag,.anim .hero h1,.anim .hero .lead,.anim .hero .ctas,.anim .hero .facts>span{visibility:hidden}
 html{scroll-behavior:smooth;background:#050505}
 /* trava a rolagem lateral sem quebrar as cenas presas (clip não cria área de rolagem) */
 main,header,footer{overflow-x:clip;max-width:100%}
@@ -105,7 +105,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
   display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:10px clamp(20px,4vw,64px);border-radius:0;border-bottom:1px solid var(--line);
   background:rgba(14,14,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .logo img{height:30px;width:auto}
-.nav ul{margin-left:40px;display:flex;gap:30px;list-style:none;font-size:.9rem;color:#c9c9ce}
+.nav ul{margin-left:auto;display:flex;gap:30px;list-style:none;font-size:.9rem;color:#c9c9ce}
 .nav ul a:hover{color:#fff}
 .nav .btn{min-height:42px;padding:0 20px;font-size:.88rem}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;place-items:center}
@@ -122,8 +122,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 8px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 8px);
   -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 10%,transparent 75%)}
 .hero h1 .hl{display:block;text-wrap:balance}
-.hero-tag{display:inline-flex;align-items:center;gap:14px;padding:11px 18px;background:rgba(5,5,5,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e9e9ec}
-.hero-tag i{width:6px;height:6px;background:var(--gold);box-shadow:0 0 10px rgba(233,185,83,.9)}
+.hero-tag{display:inline-block;font-size:.76rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .hero h1{margin:30px auto 28px;font-size:clamp(2.6rem,7.1vw,8.2rem);font-weight:200;line-height:.92;letter-spacing:0;text-shadow:0 10px 60px rgba(0,0,0,.6)}
 .hero .lead{margin:0 auto 34px;max-width:620px;font-size:clamp(1.05rem,1.4vw,1.3rem);color:#cfcfd4}
 .hero .ctas{justify-content:center}
@@ -132,23 +131,18 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .facts span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:12px;vertical-align:middle;background:var(--gold);opacity:.8}
 .facts b{font-weight:600;color:#e9e9ec}
 .facts b span::before{content:none}
-.hero-scroll{position:absolute;left:clamp(20px,4vw,64px);bottom:92px;z-index:2;display:flex;align-items:center;gap:14px;font-size:.68rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#7c7c83}
-.hero-scroll i{position:relative;width:44px;height:1px;background:rgba(255,255,255,.18);overflow:hidden}
-.hero-scroll i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);animation:rolar 2.4s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes rolar{60%,100%{transform:translateX(100%)}}
-@media (prefers-reduced-motion:reduce){.hero-scroll i::after{animation:none;transform:none}}
 
 /* telão */
 .screen-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
 .billboard{position:relative}
-.panel{aspect-ratio:3/1;background:#000;padding:8px;box-shadow:0 0 0 1px #1c1c1f,0 50px 120px -40px rgba(0,0,0,1),0 0 120px -40px rgba(233,185,83,.25)}
+.panel{aspect-ratio:3/1;background:#000;box-shadow:0 50px 120px -40px rgba(0,0,0,1)}
 .panel-in{width:100%;height:100%;overflow:hidden;position:relative;background:#000}
 .panel-in video{width:100%;height:100%;object-fit:cover}
 .led::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.45;
   background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 1px,transparent 1px 4px)}
 /* selo "ao vivo" no canto do telão (também pausa) */
 .panel{position:relative}
-.live{position:absolute;top:18px;right:18px;z-index:6;display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:0 13px;border:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#f4f4f5;font:600 .68rem/1 "Barlow",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.live{position:absolute;top:18px;right:18px;z-index:6;display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:0 13px;border:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#f4f4f5;font:600 .68rem/1 "Barlow",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s}
 .live:hover{background:rgba(0,0,0,.9)}
 .live i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px rgba(255,59,59,.9);animation:aoVivo 1.3s ease-in-out infinite}
 .live[data-estado="pausado"] i{background:#8e8e95;box-shadow:none;animation:none}
@@ -156,8 +150,9 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 @keyframes aoVivo{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.live i{animation:none}}
 /* bloco único: medidas + simulador */
-.console{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);margin-top:14px}
-.c-med{padding:34px 36px;border-right:1px solid var(--line)}
+.console{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:14px;margin-top:14px;background:none!important;box-shadow:none!important}
+.console>div{background:var(--depth-bg);box-shadow:var(--depth-sh)}
+.c-med{padding:34px 36px}
 .c-med .dw{margin:30px 26px 26px 0}
 .c-specs{margin:0;border-top:1px solid var(--line)}
 .c-specs div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -202,7 +197,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 /* simulador */
 .sim-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:36px;align-items:start}
 .stage{padding:34px}
-.stage .panel{box-shadow:0 0 0 1px #1c1c1f,0 30px 60px -30px #000}
+.stage .panel{box-shadow:0 30px 60px -30px #000}
 .stage-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
 .ctrl{padding:30px;display:flex;flex-direction:column;gap:24px}
 .ctrl .label{color:var(--mut);margin-bottom:10px}
@@ -332,7 +327,7 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .ponto-cap em{font-style:normal;color:var(--gold)}
 .ponto-glow{animation-play-state:paused}
 .ponto-frame.vivo .ponto-glow{animation-play-state:running}
-@media (prefers-reduced-motion:reduce){.ponto-glow{animation:none}.ledmini span{animation:none;left:10px}}
+@media (prefers-reduced-motion:reduce){.ponto-glow{animation:none}}
 .ponto-grid h2{margin-bottom:18px}
 .svc{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .svc:last-of-type{border-bottom:1px solid var(--line)}
@@ -364,14 +359,13 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .faq-title{font-size:clamp(2.4rem,5.6vw,6rem);line-height:.95;margin-bottom:44px}
 .faq-title .dim{display:block}
 .faq-list{border-top:1px solid var(--line)}
-.faq-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) auto;gap:20px 56px;align-items:start;padding:34px 0;border-bottom:1px solid var(--line);position:relative}
+.faq-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:start;padding:34px 0;border-bottom:1px solid var(--line);position:relative}
 .faq-row::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.4,0,.2,1)}
 .faq-row:hover::before{transform:scaleX(1)}
 .faq-q{font-weight:300;font-size:clamp(1.7rem,2.8vw,2.7rem);line-height:1.02;text-transform:uppercase;letter-spacing:.01em;transition:transform .45s cubic-bezier(.4,0,.2,1)}
 .faq-row:hover .faq-q{transform:translateX(8px)}
 .faq-n{display:block;font-family:"Barlow",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.2em;color:var(--gold);margin-bottom:12px}
 .faq-a{color:var(--mut);font-size:1.02rem;line-height:1.65;max-width:46ch;padding-top:26px}
-.faq-btn{margin-top:20px;white-space:nowrap}
 
 /* chamada final */
 .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:stretch}
@@ -389,7 +383,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .f-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px;color:#c9c9ce;font-size:.92rem}
 .f-grid ul a:hover{color:#fff}
 .f-grid > div:first-child p{color:var(--mut);max-width:320px;margin-top:18px;font-size:.93rem}
-.f-bottom{display:flex;justify-content:space-between;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);color:var(--dim);font-size:.82rem;flex-wrap:wrap;gap:12px}
+.f-bottom{display:flex;justify-content:space-between;margin-top:40px;color:var(--dim);font-size:.82rem;flex-wrap:wrap;gap:12px}
 
 /* whatsapp flutuante */
 .wa{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:0;background:rgba(18,18,20,.92);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.5);font-size:.82rem;font-weight:500;transition:opacity .3s}
@@ -400,10 +394,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 
 
 /* letreiro de LED no menu (assinatura: sua marca em todo lugar) */
-.ledmini{position:relative;width:190px;height:34px;background:#000;overflow:hidden;box-shadow:inset 0 0 0 1px #1f1f22;margin-left:auto}
-.ledmini::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px);pointer-events:none}
-.ledmini span{position:absolute;top:50%;left:0;white-space:nowrap;transform:translateY(-50%);font-family:var(--cond);font-weight:500;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 8px rgba(233,185,83,.6);animation:letreiro 14s linear infinite}
-@keyframes letreiro{from{transform:translate(0,-50%)}to{transform:translate(-50%,-50%)}}
 .brandword{color:var(--gold)}
 
 /* pico: o rodízio */
@@ -418,7 +408,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .rod-count{display:flex;align-items:baseline;gap:14px}
 .rod-count b{font-family:var(--cond);font-weight:200;font-size:clamp(4.6rem,9vw,8rem);line-height:.85;color:var(--gold);font-variant-numeric:tabular-nums;min-width:3ch}
 .rod-count span{color:var(--mut);font-size:.95rem;max-width:120px;line-height:1.3}
-.rod-vis .panel{box-shadow:0 0 0 1px #1c1c1f,0 40px 100px -40px #000,0 0 140px -50px rgba(233,185,83,.35)}
+.rod-vis .panel{box-shadow:0 40px 100px -40px #000}
 .other{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 7%;background:linear-gradient(120deg,#101012,#1d1d21);container-type:size}
 .other small{font-size:5cqh;letter-spacing:.24em;text-transform:uppercase;color:#7a7a80}
 .other b{font-family:var(--cond);font-weight:300;text-transform:uppercase;font-size:20cqh;color:#4a4a50;letter-spacing:.02em}
@@ -430,10 +420,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .slots i.on{opacity:1}
 .slots i:first-child{background:var(--gold);opacity:.4}
 .slots i:first-child.on{opacity:1;box-shadow:0 0 12px rgba(233,185,83,.8)}
+.rod-status{display:flex;justify-content:space-between;gap:16px;margin-bottom:14px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.rod-status b{display:block;margin-top:6px;font-family:var(--cond);font-weight:400;font-size:1.5rem;letter-spacing:.02em;color:var(--tx);font-variant-numeric:tabular-nums}
+.rod-status span:last-child{text-align:right}
+#rodNow.sua{color:var(--gold)}
 .slots-leg{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:.8rem;color:var(--mut)}
 .slots-leg em{font-style:normal;color:var(--gold)}
 @media (max-width:900px){
-  .ledmini{width:120px;height:30px;margin-right:8px}
   .rod{grid-template-columns:1fr;gap:18px}
   .rod h2{margin-bottom:12px;font-size:2rem}
   .rod-lines{gap:6px;margin-bottom:12px}
@@ -454,11 +447,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .nav.open .btn{order:3;display:inline-flex;margin:0 0 10px}
   .hero{min-height:92svh;padding:110px 0 88px}
   .hero h1{font-size:11.5vw;margin:24px auto 22px}
-  .hero-tag{font-size:.64rem;letter-spacing:.14em;padding:9px 12px}
+  .hero-tag{font-size:.64rem;letter-spacing:.16em}
   .facts{gap:8px 20px;font-size:.66rem;letter-spacing:.14em;margin-top:36px}
-  .hero-scroll{display:none}
   .measure,.sim-grid,.ponto-grid,.cta-grid,.console,.c-fields,.c-opts{grid-template-columns:1fr}
-  .c-med{border-right:0;border-bottom:1px solid var(--line);padding:24px}
+  .c-med{padding:24px}
   .c-sim{padding:24px}
   .c-opts .opts.aligns{grid-template-columns:1fr 1fr}
   .live{top:8px;right:8px;min-height:28px;padding:0 9px;font-size:.58rem}
@@ -475,7 +467,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   .svc{grid-template-columns:1fr;gap:4px}
   .faq-row{grid-template-columns:1fr;gap:10px;padding:26px 0}
   .faq-a{padding-top:0}
-  .faq-btn{margin-top:4px;justify-self:start}
   .faq-title{margin-bottom:28px}
   .f-grid{grid-template-columns:1fr 1fr}
   .f-grid > div:first-child{grid-column:1/-1}
@@ -496,7 +487,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     <li><a href="#ponto">O ponto</a></li>
     <li><a href="#faq">Dúvidas</a></li>
   </ul>
-  <span class="ledmini" aria-hidden="true"><span id="ledTxt">Sua marca aqui · PRIME OUTDOORS · Sua marca aqui · PRIME OUTDOORS · </span></span>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
 </header>
@@ -508,7 +498,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
   <div class="hero-foto" aria-hidden="true"><img src="assets/topo-luzes-cidade.webp" srcset="assets/topo-luzes-cidade-900.webp 900w, assets/topo-luzes-cidade.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></div>
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="hero-tag"><i></i>A cidade é o palco · Painel de LED 6 × 2 m</span>
+    <span class="hero-tag">A cidade é o palco · Painel de LED 6 × 2 m</span>
     <h1><span class="hl">Sua marca no telão de LED.</span> <span class="hl gold">A partir de R$&nbsp;390 por mês.</span></h1>
     <p class="lead">Uma esquina de movimento e uma tela de 12 m². Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
     <div class="ctas">
@@ -521,7 +511,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
       <span><b><span data-count="12">12</span> h</b> ligado por dia</span>
     </div>
   </div>
-  <div class="hero-scroll" aria-hidden="true"><i></i>Role</div>
 </section>
 
 <!-- O TELÃO (telão, medidas e simulador num bloco só) -->
@@ -621,15 +610,19 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
           <li>Com o painel ligado 12 horas, são 108 exibições por dia.</li>
           <li>Em 30 dias: 3.240 exibições e 9 horas de presença na tela.</li>
         </ul>
-        <div class="rod-count"><b id="rodN">0</b><span>exibições da sua marca por dia</span></div>
+        <div class="rod-count"><b id="rodN">1</b><span>exibições da sua marca hoje</span></div>
       </div>
       <div class="rod-vis">
+        <div class="rod-status">
+          <span>Agora no telão <b id="rodNow">Sua marca</b></span>
+          <span>Painel ligado há <b id="rodClock">0 min</b></span>
+        </div>
         <div class="panel"><div class="panel-in led">
           <div class="other"><small>Anúncio <span id="rodSlot">02</span> de 40</small><b>Outro anunciante</b></div>
           <div class="sim" id="simRod"><small>PRIME OUTDOORS</small><b class="simName">Sua marca</b><span class="simTag">Em grande escala.</span></div>
         </div></div>
         <div class="slots" id="slots" aria-hidden="true"></div>
-        <div class="slots-leg"><span><em>■</em> a sua vez</span><span>40 anúncios × 10 s = 6 min 40 s por volta</span></div>
+        <div class="slots-leg"><span><em>■</em> a sua vez na fila</span><span id="rodFase">1 volta: 40 anúncios × 10 s = 6 min 40 s</span></div>
         <p class="note" style="margin-top:14px">Estimativa para 40 anúncios de 10 segundos em sequência, sem intervalos. A programação efetiva pode alterar a frequência.</p>
       </div>
     </div>
@@ -732,32 +725,26 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
       <div class="faq-row" data-rv>
         <h3 class="faq-q"><span class="faq-n">01</span>Quanto tempo dura o anúncio?</h3>
         <p class="faq-a">Cada anúncio tem 10 segundos e entra no rodízio do painel, aparecendo aproximadamente a cada 6 minutos e 40 segundos.</p>
-        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Quanto%20tempo%20dura%20o%20an%C3%BAncio%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
       </div>
       <div class="faq-row" data-rv>
         <h3 class="faq-q"><span class="faq-n">02</span>Quantas vezes minha marca aparece?</h3>
         <p class="faq-a">A previsão é de 108 exibições por dia e 3.240 em 30 dias, com o painel ligado 12 horas por dia. A programação efetiva pode alterar a frequência.</p>
-        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Quantas%20vezes%20minha%20marca%20aparece%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
       </div>
       <div class="faq-row" data-rv>
         <h3 class="faq-q"><span class="faq-n">03</span>Qual o tamanho do painel?</h3>
         <p class="faq-a">É um painel plano de LED com 6 m de largura por 2 m de altura, somando 12 m² de tela.</p>
-        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Qual%20o%20tamanho%20do%20painel%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
       </div>
       <div class="faq-row" data-rv>
         <h3 class="faq-q"><span class="faq-n">04</span>Quanto custa anunciar?</h3>
         <p class="faq-a">Mensal por R$ 590/mês, trimestral por R$ 490/mês e semestral por R$ 390/mês. Os valores são por mês de veiculação.</p>
-        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Quanto%20custa%20anunciar%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
       </div>
       <div class="faq-row" data-rv>
         <h3 class="faq-q"><span class="faq-n">05</span>Preciso ter a arte pronta?</h3>
         <p class="faq-a">Não. Você pode enviar a sua arte ou contratar a criação com a PRIME por R$ 80, cobrados à parte.</p>
-        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Preciso%20ter%20a%20arte%20pronta%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
       </div>
       <div class="faq-row" data-rv>
         <h3 class="faq-q"><span class="faq-n">06</span>Como reservo meu espaço?</h3>
         <p class="faq-a">Fale com nosso consultor pelo WhatsApp para confirmar os detalhes e a disponibilidade de veiculação.</p>
-        <a class="btn btn-o faq-btn" href="https://wa.me/5519997179097?text=Ol%C3%A1%2C%20Fernando%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20painel%20de%20LED%20da%20PRIME%20OUTDOORS%3A%20Como%20reservo%20meu%20espa%C3%A7o%3F" target="_blank" rel="noopener noreferrer">Perguntar</a>
       </div>
     </div>
   </div>
@@ -860,10 +847,8 @@ backBtn.onclick=voltarAnuncio;
 
 
 /* assinatura: a marca digitada aparece no letreiro, no pico e no fechamento */
-const ledTxt=$('#ledTxt');
 function assinatura(){
   const n=st.name;
-  const lt=(n?n+' · no telão da PRIME OUTDOORS':'Sua marca aqui · PRIME OUTDOORS')+'\u2003·\u2003';ledTxt.textContent=lt+lt;
   const pl=$('#pontoLed');pl.classList.toggle('on',!!n);pl.querySelector('b').textContent=n;pl.style.setProperty('--c',st.c==='#0a0a0a'?'#f4f4f5':st.c);
   $$('[data-brand]').forEach((el,i)=>{el.textContent=n||(el.closest('h2')&&el.closest('#contato')?'sua marca':'Sua marca')});
 }
@@ -873,20 +858,31 @@ brand.addEventListener('input',assinatura);assinatura();
 const rod=$('#rodizio'),slotsEl=$('#slots'),rodN=$('#rodN'),simRod=$('#simRod'),rodSlot=$('#rodSlot'),lines=$$('#rodLines li');
 for(let i=0;i<40;i++)slotsEl.appendChild(document.createElement('i'));
 const slots=[...slotsEl.children];
-let ultimoIdx=-1,ultimoN=-1;
+const rodNow=$('#rodNow'),rodClock=$('#rodClock'),rodFase=$('#rodFase');
+let ultimoIdx=-1,ultimoN=-1,ultimoSeg=-1,ultimaFase=-1;
+const tempo=s=>{const m=Math.floor(s/60),h=Math.floor(m/60),mm=m%60;return h?h+' h '+String(mm).padStart(2,'0')+' min':m+' min '+String(Math.floor(s%60)).padStart(2,'0')+' s'};
+/* fase 1 (0 a 0,45): uma volta da fila, casa por casa, até a sua vez voltar (6 min 40 s)
+   fase 2 (0,45 a 1): o dia acelera até 12 h ligado e 108 exibições */
 function rodizio(prog){
-  const voltas=3,t=Math.min(Math.max((prog-.08)/.84,0),1)*voltas;
-  const volta=Math.min(Math.floor(t),voltas-1),f=t-volta;
-  /* a vez da marca ocupa um trecho maior de cada volta para dar tempo de ver */
-  const idx=prog>=1?0:(f<.28?0:1+Math.min(38,Math.floor((f-.28)/.72*39)));
+  let idx,seg,fase;
+  if(prog<.45){
+    fase=1;const v=prog/.45;seg=v*400;
+    idx=v<.12?0:(v>.9?0:1+Math.min(38,Math.floor((v-.12)/.78*39)));
+  }else{
+    fase=2;const b=(prog-.45)/.55;seg=400+b*(43200-400);
+    idx=prog>=.995?0:Math.floor(seg/10)%40;
+  }
   if(idx!==ultimoIdx){
     slots.forEach((s,i)=>{s.classList.toggle('on',i===idx);s.classList.toggle('done',i<idx)});
-    simRod.classList.toggle('on',idx===0);rodSlot.textContent=String(idx+1).padStart(2,'0');ultimoIdx=idx;
+    simRod.classList.toggle('on',idx===0);rodSlot.textContent=String(idx+1).padStart(2,'0');
+    rodNow.textContent=idx===0?(st.name||'Sua marca'):'Anúncio '+String(idx+1).padStart(2,'0')+' de 40';rodNow.classList.toggle('sua',idx===0);
+    ultimoIdx=idx;
   }
-  /* coreografia: fila e telão primeiro, contador depois, frases por último */
-  const n=Math.round(gsap.utils.clamp(0,1,gsap.utils.mapRange(.12,.95,0,1,prog))*108);
+  const n=Math.min(108,Math.floor(seg/400)+1);
   if(n!==ultimoN){rodN.textContent=n;ultimoN=n}
-  [.06,.32,.58,.86].forEach((lim,i)=>lines[i].classList.toggle('on',prog>=lim));
+  const s=Math.round(seg);if(s!==ultimoSeg){rodClock.textContent=tempo(s);ultimoSeg=s}
+  if(fase!==ultimaFase){rodFase.textContent=fase===1?'1 volta: 40 anúncios × 10 s = 6 min 40 s':'Acelerando o dia: 12 h ligado = 108 voltas';ultimaFase=fase}
+  [.02,.4,.96,.99].forEach((lim,i)=>lines[i].classList.toggle('on',prog>=lim));
 }
 
 /* planos: tabela comparativa (base: "Preços Comparativo Interativo", Upward Creative Academy; adaptado) */
@@ -1079,8 +1075,7 @@ mm.add({movimento:'(prefers-reduced-motion: no-preference)',reduz:'(prefers-redu
       .fromTo('.hero h1',{autoAlpha:0,y:28},{autoAlpha:1,y:0},'-=.55')
       .fromTo('.hero .lead',{autoAlpha:0,y:16},{autoAlpha:1,y:0},'-=.55')
       .fromTo('.hero .ctas',{autoAlpha:0,y:16},{autoAlpha:1,y:0},'-=.55')
-      .fromTo('.hero .facts>span',{autoAlpha:0,y:10},{autoAlpha:1,y:0,stagger:.06},'-=.5')
-      .fromTo('.hero-scroll',{autoAlpha:0},{autoAlpha:1},'-=.3');
+      .fromTo('.hero .facts>span',{autoAlpha:0,y:10},{autoAlpha:1,y:0,stagger:.06},'-=.5');
   /* fundo do topo: afunda devagar e escurece ao rolar */
   gsap.to('.hero-foto',{yPercent:18,opacity:.35,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}});
   $$('[data-count]').forEach(el=>{
@@ -1108,9 +1103,6 @@ mm.add({movimento:'(prefers-reduced-motion: no-preference)',reduz:'(prefers-redu
       end:()=>'+='+Math.round(innerHeight*(celular?2.2:2.6)),
       invalidateOnRefresh:true,anticipatePin:1}});
   rodizio(0);
-  /* fundo puxa para o preto quente enquanto o rodízio está na tela */
-  ScrollTrigger.create({trigger:'#rodizio',start:'top 60%',end:'bottom 40%',
-    onToggle:s=>gsap.to(document.body,{backgroundColor:s.isActive?'#000000':'#050505',duration:D.destaque,overwrite:true})});
 
   /* marca d'água dos passos: desliza devagar contra a rolagem */
   gsap.fromTo('.marca-agua img',{yPercent:-12},{yPercent:12,ease:'none',scrollTrigger:{trigger:'#processo',start:'top bottom',end:'bottom top',scrub:.6}});
