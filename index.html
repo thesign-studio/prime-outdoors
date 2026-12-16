@@ -28,8 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400;500;600&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="sites-incriveis.css">
-<script src="sites-incriveis.js" defer></script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
 <style>
 :root{
   --bg:#050505; --line:rgba(255,255,255,.08);
@@ -42,10 +41,12 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
+/* evita o topo piscar antes da entrada animada */
+.anim .hero .label,.anim .hero h1,.anim .hero .lead,.anim .hero .ctas,.anim .hero .facts div{visibility:hidden}
 html{scroll-behavior:smooth;background:#050505}
 /* trava a rolagem lateral sem quebrar as cenas presas (clip não cria área de rolagem) */
 main,header,footer{overflow-x:clip;max-width:100%}
-body{background:var(--bg);color:var(--tx);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);transition:background-color .6s cubic-bezier(.4,0,.2,1);color:var(--tx);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,video{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,64px)}
@@ -71,6 +72,10 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:54px;padding:12px 20px 12px 22px;text-align:left;line-height:1.15;border-radius:0;font-family:var(--cond);font-weight:500;font-size:1.05rem;letter-spacing:.07em;text-transform:uppercase;transition:background .2s,color .2s,box-shadow .2s;cursor:pointer;border:0}
 .btn::after{content:"\2192";font-family:"Barlow",sans-serif;font-size:1.1rem;letter-spacing:0;transition:transform .2s}
 .btn:hover::after{transform:translateX(4px)}
+.btn{transition:background .2s,color .2s,box-shadow .2s,transform .12s}
+.btn:active{transform:scale(.98)}
+.btn:active::after{transform:translateX(7px)}
+.opt:active,.period:active{transform:scale(.99)}
 .btn.noarrow::after{content:none}
 .btn-w{background:var(--gold);color:#0a0a0a}
 .btn-w:hover{background:#f4f4f5}
@@ -213,7 +218,9 @@ h3{font-weight:400;font-size:1.6rem;line-height:1.1;letter-spacing:.01em}
 .ponto-led b{font-family:var(--cond);font-weight:500;text-transform:uppercase;font-size:58cqh;letter-spacing:.05em;white-space:nowrap;color:var(--c,var(--gold));text-shadow:0 0 16px rgba(233,185,83,.5)}
 .ponto-cap{position:absolute;left:22px;right:22px;bottom:16px;z-index:4;display:flex;justify-content:space-between;gap:12px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#c9c9ce}
 .ponto-cap em{font-style:normal;color:var(--gold)}
-.fx-reduzido .ponto-glow{animation:none}
+.ponto-glow{animation-play-state:paused}
+.ponto-frame.vivo .ponto-glow{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){.ponto-glow{animation:none}.ledmini span{animation:none;left:10px}}
 .ponto-grid h2{margin-bottom:18px}
 .svc{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .svc:last-of-type{border-bottom:1px solid var(--line)}
@@ -276,12 +283,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 .ledmini::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px);pointer-events:none}
 .ledmini span{position:absolute;top:50%;left:0;white-space:nowrap;transform:translateY(-50%);font-family:var(--cond);font-weight:500;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 8px rgba(233,185,83,.6);animation:letreiro 14s linear infinite}
 @keyframes letreiro{from{transform:translate(0,-50%)}to{transform:translate(-50%,-50%)}}
-.fx-reduzido .ledmini span{animation:none;left:10px}
 .brandword{color:var(--gold)}
 
 /* pico: o rodízio */
-#rodizio .fx-palco{align-items:center;pointer-events:none}
-#rodizio .rod{pointer-events:auto}
+#rodizio{padding:40px 0;background:transparent}
 .rod{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;width:100%}
 .rod h2{margin-bottom:28px}
 .rod-lines{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
@@ -299,14 +304,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 #simRod{opacity:0;transition:opacity .25s}
 #simRod.on{opacity:1}
 .slots{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;margin-top:22px}
-.slots i{height:18px;background:#1a1a1d;transition:background .15s}
-.slots i.done{background:#2d2d31}
-.slots i:first-child{background:rgba(233,185,83,.35)}
-.slots i.on{background:#f4f4f5}
-.slots i:first-child.on{background:var(--gold);box-shadow:0 0 12px rgba(233,185,83,.8)}
+.slots i{height:18px;background:#f4f4f5;opacity:.07}
+.slots i.done{opacity:.2}
+.slots i.on{opacity:1}
+.slots i:first-child{background:var(--gold);opacity:.4}
+.slots i:first-child.on{opacity:1;box-shadow:0 0 12px rgba(233,185,83,.8)}
 .slots-leg{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:.8rem;color:var(--mut)}
 .slots-leg em{font-style:normal;color:var(--gold)}
-.fx-reduzido #rodizio .fx-palco{padding:56px 0}
 @media (max-width:900px){
   .ledmini{width:120px;height:30px;margin-right:8px}
   .rod{grid-template-columns:1fr;gap:18px}
@@ -367,26 +371,26 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <main id="topo">
 
 <!-- TOPO -->
-<section class="hero" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
+<section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="label" data-fx="surgir">A cidade é o palco. O destaque é seu.</span>
-    <h1 data-fx="subir" data-fx-atraso="80">Sua marca no telão de LED.<br><span class="gold">A partir de R$ 390 por mês.</span></h1>
-    <p class="lead" data-fx="subir" data-fx-atraso="200">Painel de 6 × 2 m numa esquina de movimento. Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
-    <div class="ctas" data-fx="subir" data-fx-atraso="300">
+    <span class="label" data-rv>A cidade é o palco. O destaque é seu.</span>
+    <h1 data-rv>Sua marca no telão de LED.<br><span class="gold">A partir de R$ 390 por mês.</span></h1>
+    <p class="lead" data-rv>Painel de 6 × 2 m numa esquina de movimento. Seu anúncio de 10 segundos aparece cerca de 108 vezes por dia.</p>
+    <div class="ctas" data-rv>
       <a href="#simular" class="btn btn-w">Simule sua marca</a>
       <a href="#planos" class="btn btn-o">Ver planos e preços</a>
     </div>
     <div class="facts">
       <div><b>6 × 2 m</b><span>Painel de LED</span></div>
-      <div><b><span data-fx="contar" data-fx-fim="10">0</span> s</b><span>Por anúncio</span></div>
-      <div><b><span data-fx="contar" data-fx-fim="12">0</span> h</b><span>Ligado por dia</span></div>
+      <div><b><span data-count="10">10</span> s</b><span>Por anúncio</span></div>
+      <div><b><span data-count="12">12</span> h</b><span>Ligado por dia</span></div>
     </div>
   </div>
 </section>
 
 <!-- O TELÃO -->
-<section id="painel" style="padding-top:24px" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
+<section id="painel" style="padding-top:24px">
   <div class="wrap">
     <div class="screen-head">
       <div>
@@ -398,7 +402,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         <button class="btn btn-o noarrow" id="backBtn" type="button" hidden>Voltar ao anúncio da Prime</button>
       </div>
     </div>
-    <div class="billboard" data-fx="crescer">
+    <div class="billboard" data-rv>
       <div class="panel"><div class="panel-in led" id="telao">
         <video id="campanha" autoplay muted loop playsinline poster="assets/prime-campanha.webp" aria-label="Se você está vendo, todo mundo está vendo. PRIME OUTDOORS.">
           <source src="assets/prime-campanha.mp4" type="video/mp4">
@@ -409,7 +413,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     </div>
 
     <div class="measure">
-      <div class="drawing depth" data-fx="subir">
+      <div class="drawing depth" data-rv>
         <span class="label">Medidas do painel</span>
         <div class="dw" aria-label="Painel de 6 metros de largura por 2 metros de altura, 12 metros quadrados">
           <div class="dw-w">6 m</div>
@@ -419,16 +423,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         </div>
       </div>
       <div class="specs">
-        <div class="spec depth" data-fx="subir" data-fx-atraso="100"><b>12 m²</b><span>Área em LED,<br>painel plano</span></div>
-        <div class="spec depth" data-fx="subir" data-fx-atraso="200"><b>10 s</b><span>Duração de<br>cada anúncio</span></div>
-        <div class="spec depth" data-fx="subir" data-fx-atraso="300"><b>3:1</b><span>Formato da arte<br>(largura × altura)</span></div>
+        <div class="spec depth" data-rv><b>12 m²</b><span>Área em LED,<br>painel plano</span></div>
+        <div class="spec depth" data-rv><b>10 s</b><span>Duração de<br>cada anúncio</span></div>
+        <div class="spec depth" data-rv><b>3:1</b><span>Formato da arte<br>(largura × altura)</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- SIMULADOR -->
-<section id="simular" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
+<section id="simular">
   <div class="wrap">
     <span class="label">Simulador</span>
     <h2>O próximo destaque <span class="gold">pode ser você.</span></h2>
@@ -442,7 +446,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
           <button class="btn btn-w" id="showBtn" type="button">Ver no telão</button>
         </div>
       </div>
-      <div class="ctrl depth" data-fx="direita">
+      <div class="ctrl depth" data-rv>
         <div>
           <label class="label" for="brand">Nome da sua marca</label>
           <input class="field" id="brand" maxlength="20" placeholder="Sua marca aqui" autocomplete="off">
@@ -482,8 +486,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 </section>
 
 <!-- PICO: O RODÍZIO -->
-<section id="rodizio" data-fx-fixa data-fx-altura="4.5" data-fx-fundo="#0c0a06" data-fx-tinta="#f4f4f5">
-  <div class="fx-palco">
+<section id="rodizio">
+  <div class="rod-stage">
     <div class="wrap rod">
       <div class="rod-txt">
         <span class="label">O rodízio</span>
@@ -510,7 +514,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 </section>
 
 <!-- PLANOS -->
-<section id="planos" class="plans-sec plans-after" data-fx-fundo="#050505" data-fx-tinta="#f4f4f5">
+<section id="planos" class="plans-sec plans-after">
   <div class="wrap">
     <div class="plans-head">
       <h2>Seu espaço. <span class="gold">Seu plano.</span></h2>
@@ -522,7 +526,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
         <button class="period" type="button" data-p="trimestral" aria-pressed="false"><h3>Trimestral</h3><p>Mais tempo para ser lembrado. 3 meses.</p><span class="pp">R$ 490<small>por mês</small></span></button>
         <button class="period" type="button" data-p="semestral" aria-pressed="true"><h3>Semestral <span class="tag">Melhor valor mensal</span></h3><p>Continuidade para sua marca. 6 meses.</p><span class="pp">R$ 390<small>por mês</small></span></button>
       </div>
-      <div class="summary depth" aria-live="polite" data-fx="subir">
+      <div class="summary depth" aria-live="polite" data-rv>
         <span class="label" id="sName">Plano semestral</span>
         <div class="big"><i>R$</i><b id="sPrice">390</b><i>/mês</i></div>
         <dl class="rows">
@@ -542,7 +546,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <!-- O PONTO -->
 <section id="ponto">
   <div class="wrap ponto-grid">
-    <div class="ponto-frame" data-fx="surgir">
+    <div class="ponto-frame" data-rv>
       <div class="ponto-canvas" id="pontoCanvas">
         <img src="assets/fachada-painel-led-prime-outdoors.webp" alt="Fachada de esquina à noite com o painel de LED da PRIME OUTDOORS mostrando ANUNCIE AQUI" width="1000" height="1333" loading="lazy">
         <span class="ponto-glow" aria-hidden="true"></span>
@@ -570,9 +574,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
     <span class="label">Da ideia à rua</span>
     <h2>Simples de começar. <span class="gold">Grande para aparecer.</span></h2>
     <div class="steps">
-      <div class="step depth" data-fx="subir"><span class="n">01</span><h3>Escolha seu espaço</h3><p>Escolha por quanto tempo veicular seu anúncio de 10 segundos: 1, 3 ou 6 meses.</p></div>
-      <div class="step depth" data-fx="subir" data-fx-atraso="120"><span class="n">02</span><h3>Dê vida à sua ideia</h3><p>Envie sua arte pronta ou contrate a criação com a PRIME por R$ 80.</p></div>
-      <div class="step depth" data-fx="subir" data-fx-atraso="240"><span class="n">03</span><h3>Prepare-se para aparecer</h3><p>Confirme os detalhes e a disponibilidade de veiculação com o nosso consultor.</p></div>
+      <div class="step depth" data-rv><span class="n">01</span><h3>Escolha seu espaço</h3><p>Escolha por quanto tempo veicular seu anúncio de 10 segundos: 1, 3 ou 6 meses.</p></div>
+      <div class="step depth" data-rv><span class="n">02</span><h3>Dê vida à sua ideia</h3><p>Envie sua arte pronta ou contrate a criação com a PRIME por R$ 80.</p></div>
+      <div class="step depth" data-rv><span class="n">03</span><h3>Prepare-se para aparecer</h3><p>Confirme os detalhes e a disponibilidade de veiculação com o nosso consultor.</p></div>
     </div>
   </div>
 </section>
@@ -597,7 +601,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 90px}
 <section id="contato" style="padding-top:24px">
   <div class="wrap">
     <span class="label">Sua próxima campanha começa aqui</span>
-    <h2 data-fx="subir">Coloque <span class="brandword" data-brand>sua marca</span> <span class="dim">em cena.</span></h2>
+    <h2 data-rv>Coloque <span class="brandword" data-brand>sua marca</span> <span class="dim">em cena.</span></h2>
     <div class="cta-grid">
       <div class="cta-box depth">
         <p class="lead">Quer reservar um espaço ou tirar dúvidas sobre os planos? Fale direto com o consultor.</p>
@@ -687,45 +691,25 @@ function assinatura(){
 }
 brand.addEventListener('input',assinatura);assinatura();
 
-/* pico: o rodízio de 40 anúncios */
+/* pico: o rodízio de 40 anúncios (desenho de cada momento; o GSAP controla o tempo) */
 const rod=$('#rodizio'),slotsEl=$('#slots'),rodN=$('#rodN'),simRod=$('#simRod'),rodSlot=$('#rodSlot'),lines=$$('#rodLines li');
 for(let i=0;i<40;i++)slotsEl.appendChild(document.createElement('i'));
-const slots=[...slotsEl.children],reduz=document.documentElement.classList.contains('fx-reduzido')||matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ultimo=-1;
-function rodizio(){
-  let prog=reduz?1:parseFloat(getComputedStyle(rod).getPropertyValue('--progresso'))||0;
-  if(Math.abs(prog-ultimo)<.0005)return;ultimo=prog;
+const slots=[...slotsEl.children];
+let ultimoIdx=-1,ultimoN=-1;
+function rodizio(prog){
   const voltas=3,t=Math.min(Math.max((prog-.08)/.84,0),1)*voltas;
   const volta=Math.min(Math.floor(t),voltas-1),f=t-volta;
   /* a vez da marca ocupa um trecho maior de cada volta para dar tempo de ver */
-  let idx=f<.28?0:1+Math.min(38,Math.floor((f-.28)/.72*39));
-  if(reduz)idx=0;
-  slots.forEach((s,i)=>{s.classList.toggle('on',i===idx);s.classList.toggle('done',i<idx)});
-  simRod.classList.toggle('on',idx===0);
-  rodSlot.textContent=String(idx+1).padStart(2,'0');
-  rodN.textContent=Math.round(Math.min(Math.max(prog/.92,0),1)*108);
-  [.04,.3,.55,.85].forEach((lim,i)=>lines[i].classList.toggle('on',prog>=lim));
+  const idx=prog>=1?0:(f<.28?0:1+Math.min(38,Math.floor((f-.28)/.72*39)));
+  if(idx!==ultimoIdx){
+    slots.forEach((s,i)=>{s.classList.toggle('on',i===idx);s.classList.toggle('done',i<idx)});
+    simRod.classList.toggle('on',idx===0);rodSlot.textContent=String(idx+1).padStart(2,'0');ultimoIdx=idx;
+  }
+  /* coreografia: fila e telão primeiro, contador depois, frases por último */
+  const n=Math.round(gsap.utils.clamp(0,1,gsap.utils.mapRange(.12,.95,0,1,prog))*108);
+  if(n!==ultimoN){rodN.textContent=n;ultimoN=n}
+  [.06,.32,.58,.86].forEach((lim,i)=>lines[i].classList.toggle('on',prog>=lim));
 }
-
-/* pico encosta nos blocos vizinhos: tira o vazio do palco acima e abaixo do conteúdo */
-function ajustaPico(){
-  if(reduz){rod.style.margin='';return}
-  const pal=rod.querySelector('.fx-palco'),inner=rod.querySelector('.rod');
-  const m=Math.max(0,(pal.clientHeight-inner.offsetHeight)/2-40);
-  rod.style.marginTop=-m+'px';rod.style.marginBottom=-m+'px';
-}
-ajustaPico();addEventListener('resize',ajustaPico);addEventListener('load',ajustaPico);
-
-/* foto do ponto: aproxima devagar conforme a rolagem */
-const canvas=$('#pontoCanvas'),frame=canvas.parentElement;
-function zoomPonto(){
-  if(reduz)return;
-  const r=frame.getBoundingClientRect(),k=Math.min(Math.max((innerHeight-r.top)/(innerHeight+r.height),0),1);
-  canvas.style.transform='translateY('+((.5-k)*24).toFixed(1)+'px) scale('+(1.14-.14*k).toFixed(3)+')';
-}
-if(!reduz){addEventListener('scroll',()=>requestAnimationFrame(zoomPonto),{passive:true});zoomPonto()}
-
-if(reduz){rodizio()}else{addEventListener('scroll',()=>requestAnimationFrame(rodizio),{passive:true});addEventListener('resize',rodizio);rodizio()}
 
 /* planos */
 const P={mensal:{n:'mensal',m:1,v:590},trimestral:{n:'trimestral',m:3,v:490},semestral:{n:'semestral',m:6,v:390}};
@@ -756,6 +740,67 @@ $('#form').addEventListener('submit',e=>{
   if(f.msg.value.trim())t+=' '+f.msg.value.trim();
   window.open(wa(t),'_blank','noopener');
 });
+</script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script>
+/* Movimento: GSAP + ScrollTrigger. Direção Premium: uma curva, 3 durações, sem repique. */
+if(!window.gsap){document.documentElement.classList.remove('anim')}
+gsap.registerPlugin(ScrollTrigger);
+const EASE='power2.out', D={rapido:.2, padrao:.45, destaque:.7};
+gsap.defaults({ease:EASE,duration:D.padrao});
+const mm=gsap.matchMedia();
+
+mm.add({movimento:'(prefers-reduced-motion: no-preference)',reduz:'(prefers-reduced-motion: reduce)',celular:'(max-width: 900px)'},ctx=>{
+  const {reduz,celular}=ctx.conditions;
+  if(reduz){rodizio(1);return}
+
+  /* topo: entra em sequência ao abrir (total < 0,5 s entre o primeiro e o último) */
+  const topo=gsap.timeline({defaults:{duration:D.destaque}});
+  topo.fromTo('.hero .label',{autoAlpha:0,y:12},{autoAlpha:1,y:0})
+      .fromTo('.hero h1',{autoAlpha:0,y:24},{autoAlpha:1,y:0},'-=.55')
+      .fromTo('.hero .lead',{autoAlpha:0,y:16},{autoAlpha:1,y:0},'-=.55')
+      .fromTo('.hero .ctas',{autoAlpha:0,y:16},{autoAlpha:1,y:0},'-=.55')
+      .fromTo('.hero .facts div',{autoAlpha:0,y:12},{autoAlpha:1,y:0,stagger:.06},'-=.5');
+  $$('[data-count]').forEach(el=>{
+    const fim=+el.dataset.count,o={v:0};
+    topo.to(o,{v:fim,duration:.9,ease:'power1.out',snap:{v:1},onUpdate:()=>el.textContent=o.v},'-=.5');
+  });
+
+  /* entradas: quem chega junto entra em sequência; o conteúdo do card chega um instante depois (camada secundária) */
+  const alvos=$$('[data-rv]').filter(el=>!el.closest('.hero'));
+  gsap.set(alvos,{autoAlpha:0,y:20});
+  ScrollTrigger.batch(alvos,{start:'top 88%',once:true,onEnter:lote=>{
+    gsap.to(lote,{autoAlpha:1,y:0,stagger:.08,overwrite:true});
+    lote.filter(el=>el.classList.contains('depth')).forEach((card,i)=>
+      gsap.from(card.children,{autoAlpha:0,y:8,duration:D.padrao,stagger:.04,delay:.1+i*.08,clearProps:'all'}));
+  }});
+
+  /* telão: cresce de leve ao entrar */
+  gsap.from('.billboard .panel',{scale:.96,duration:D.destaque,scrollTrigger:{trigger:'.billboard',start:'top 85%',once:true}});
+
+  /* pico: o rodízio fica preso só pelo tamanho do conteúdo, com rolagem amortecida */
+  const prog={p:0};
+  gsap.to(prog,{p:1,ease:'none',onUpdate:()=>rodizio(prog.p),
+    scrollTrigger:{trigger:'#rodizio',pin:true,scrub:1,
+      start:()=>rod.offsetHeight>innerHeight-60?'top top':'center center',
+      end:()=>'+='+Math.round(innerHeight*(celular?2.2:2.6)),
+      invalidateOnRefresh:true,anticipatePin:1}});
+  rodizio(0);
+  /* fundo puxa para o preto quente enquanto o rodízio está na tela */
+  ScrollTrigger.create({trigger:'#rodizio',start:'top 60%',end:'bottom 40%',
+    onToggle:s=>gsap.to(document.body,{backgroundColor:s.isActive?'#0c0a06':'#050505',duration:D.destaque,overwrite:true})});
+
+  /* foto do ponto: aproxima devagar enquanto está na tela; brilho só roda quando visível */
+  gsap.fromTo('#pontoCanvas',{scale:1.14,y:14},{scale:1,y:-14,ease:'none',
+    scrollTrigger:{trigger:'.ponto-frame',start:'top bottom',end:'bottom top',scrub:.6}});
+  ScrollTrigger.create({trigger:'.ponto-frame',start:'top bottom',end:'bottom top',toggleClass:{targets:'.ponto-frame',className:'vivo'}});
+
+  return()=>{document.body.style.backgroundColor=''};
+});
+/* fontes e imagens mudam alturas: recalcula as posições depois que carregam */
+addEventListener('load',()=>ScrollTrigger.refresh());
+document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
 </script>
 </body>
 </html>
